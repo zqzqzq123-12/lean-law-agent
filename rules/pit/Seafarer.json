@@ -1,0 +1,63 @@
+{
+  "id": "cn.pit.seafarer",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "远洋船员在船工作日数、登记身份与工资薪金减按一半计入的条件",
+  "effective_from": "2019-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "财政部 税务总局公告2019年第97号第一至六条，适用2019—2023年",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202250/content.html"
+    ],
+    [
+      "财政部 税务总局公告2023年第31号第一至六条，政策延续至2027年末",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211522/content.html"
+    ]
+  ],
+  "keywords": [
+    "远洋船员",
+    "在船航行时间",
+    "远洋渔业",
+    "海员",
+    "船员个税",
+    "国际航行",
+    "工资减计",
+    "在船工作",
+    "船员免税",
+    "航行天数"
+  ],
+  "symbol": "CN.PIT.Seafarer.eligible",
+  "fields": {
+    "year": "Nat，公历纳税年度。",
+    "reg": "Option Registration。国际航行船舶船员须向海事管理部门依法登记，远洋渔业船员须向渔业管理部门依法登记。neither 是已排除两者，none 表示未查明。",
+    "days": "Option Nat，当年在规定的国际航行或作业船舶、远洋渔业船舶上工作的累计天数。",
+    "wage": "included 另需 Option Nat，已核定单独审查本优惠的工资金额，分。"
+  },
+  "result": "eligible 返回有资格、无资格或待核。included 返回仅考虑本项政策时计入的工资，单位分。不能整分时不自行舍入。",
+  "mapping": [
+    "两类依法登记的船员任一符合身份条件。其一不能确定且另一已排除，应传入未知。",
+    "按一个纳税年度内的合计天数判断，达到183天才满足天数要求。身份和日数中任一已明确不满足，即可排除。",
+    "有资格时工资减按50%计入，税款需结合其他项目另算。各期间适用依据按年度选取。"
+  ],
+  "boundary": "仅审查该项减计。船籍、登记资质、在船工作天数、不同工资的归属由经办人核清。对相互矛盾的证明先核查，不计算具体预扣、年度税款、处罚和滞纳金。跨年天数逐年分配。",
+  "tests": [
+    "CN.PIT.Seafarer.unregistered",
+    "CN.PIT.Seafarer.noReliefKeepsPay",
+    "CN.PIT.Seafarer.oldRule",
+    "CN.PIT.Seafarer.shortOfLimit",
+    "CN.PIT.Seafarer.atLimit",
+    "CN.PIT.Seafarer.noStatus",
+    "CN.PIT.Seafarer.missingStatus",
+    "CN.PIT.Seafarer.missingDays",
+    "CN.PIT.Seafarer.insufficientDays",
+    "CN.PIT.Seafarer.invalidDay",
+    "CN.PIT.Seafarer.leapDay",
+    "CN.PIT.Seafarer.afterSunset",
+    "CN.PIT.Seafarer.beforeStart",
+    "CN.PIT.Seafarer.halfPay",
+    "CN.PIT.Seafarer.oddFen",
+    "CN.PIT.Seafarer.unknownPay"
+  ]
+}

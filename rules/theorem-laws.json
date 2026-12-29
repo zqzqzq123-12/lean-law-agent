@@ -1,0 +1,2114 @@
+{
+  "CN.PIT.atThreshold": [
+    1,
+    3
+  ],
+  "CN.PIT.belowThreshold": [
+    1,
+    3
+  ],
+  "CN.PIT.zeroDays": [
+    1,
+    3
+  ],
+  "CN.PIT.domesticDomicile": [
+    1,
+    2
+  ],
+  "CN.PIT.yearInProgress": [],
+  "CN.PIT.alreadyEnough": [
+    1,
+    3
+  ],
+  "CN.PIT.missingDomicile": [],
+  "CN.PIT.missingDays": [],
+  "CN.PIT.invalidDays": [],
+  "CN.PIT.leapYear": [
+    1,
+    3
+  ],
+  "CN.PIT.wrongPeriod": [
+    3
+  ],
+  "CN.Individual.Business.firstBand": [
+    1
+  ],
+  "CN.Individual.Business.aboveCap": [
+    4,
+    5
+  ],
+  "CN.Individual.Business.otherExcluded": [
+    4
+  ],
+  "CN.Individual.Business.duplicateRejected": [
+    3
+  ],
+  "CN.Individual.Business.unverifiedRejected": [],
+  "CN.Individual.Business.booksExample": [
+    1,
+    2,
+    3
+  ],
+  "CN.Individual.Business.severalBusinesses": [
+    1,
+    4,
+    5,
+    6
+  ],
+  "CN.Individual.Business.lowIncomeExample": [
+    1,
+    4,
+    5,
+    6
+  ],
+  "CN.Individual.Business.highIncomeExample": [
+    1,
+    4,
+    5,
+    6
+  ],
+  "CN.Individual.Business.atCap": [
+    1,
+    4,
+    5
+  ],
+  "CN.Individual.Business.otherBusiness": [
+    1,
+    4
+  ],
+  "CN.Individual.Business.uncertainKind": [],
+  "CN.Individual.Business.zeroBase": [
+    1,
+    4,
+    5
+  ],
+  "CN.Individual.Business.inconsistentRelief": [],
+  "CN.Individual.Business.fractionalResults": [],
+  "CN.Individual.Business.outsideYears": [
+    4
+  ],
+  "CN.Individual.Business.missingInputs": [],
+  "CN.Individual.Classified.unverifiedExcluded": [],
+  "CN.Individual.Classified.specialExcluded": [],
+  "CN.Individual.Classified.fullIncome": [
+    1,
+    2
+  ],
+  "CN.Individual.Classified.repairLimit": [
+    3
+  ],
+  "CN.Individual.Classified.transferNoGain": [
+    1,
+    2
+  ],
+  "CN.Individual.Classified.plainReceipts": [
+    1,
+    2
+  ],
+  "CN.Individual.Classified.transferExample": [
+    1,
+    2
+  ],
+  "CN.Individual.Classified.rentBoundary": [
+    1,
+    4,
+    5
+  ],
+  "CN.Individual.Classified.housingDistinction": [
+    1,
+    6
+  ],
+  "CN.Individual.Classified.subletWithRepairs": [
+    1,
+    3,
+    4,
+    5
+  ],
+  "CN.Individual.Classified.missingEvidence": [],
+  "CN.Individual.Classified.rejectRounding": [],
+  "CN.Individual.Classified.tooEarly": [],
+  "CN.Individual.CrossBorder.atMostNinety": [
+    2,
+    4
+  ],
+  "CN.Individual.CrossBorder.aboveNinety": [
+    1,
+    2,
+    4
+  ],
+  "CN.Individual.CrossBorder.noTreatyDefault": [],
+  "CN.Individual.CrossBorder.monthlyThreshold": [
+    1,
+    4
+  ],
+  "CN.Individual.CrossBorder.monthFirstBand": [
+    1,
+    6
+  ],
+  "CN.Individual.CrossBorder.noResidentMonthlyTax": [
+    1,
+    4
+  ],
+  "CN.Individual.CrossBorder.beforeSixYears": [
+    2,
+    3
+  ],
+  "CN.Individual.CrossBorder.sixYears": [
+    2,
+    3
+  ],
+  "CN.Individual.CrossBorder.longExit": [
+    2,
+    3
+  ],
+  "CN.Individual.CrossBorder.shortYear": [
+    2,
+    3
+  ],
+  "CN.Individual.CrossBorder.wrongYears": [],
+  "CN.Individual.CrossBorder.missingYear": [],
+  "CN.Individual.CrossBorder.unknownHistory": [],
+  "CN.Individual.CrossBorder.missingFiling": [],
+  "CN.Individual.CrossBorder.yesHome": [
+    1,
+    2
+  ],
+  "CN.Individual.CrossBorder.unknownHome": [],
+  "CN.Individual.CrossBorder.day182": [
+    1,
+    3
+  ],
+  "CN.Individual.CrossBorder.day183": [
+    1,
+    3
+  ],
+  "CN.Individual.CrossBorder.outOfRange": [],
+  "CN.Individual.CrossBorder.leapYear": [
+    1,
+    3
+  ],
+  "CN.Individual.CrossBorder.halfDay": [
+    2,
+    4,
+    5
+  ],
+  "CN.Individual.CrossBorder.invalidPay": [],
+  "CN.Individual.CrossBorder.missingDays": [],
+  "CN.Individual.CrossBorder.taxAtFiveThousand": [
+    1,
+    4
+  ],
+  "CN.Individual.CrossBorder.taxAtEightThousand": [
+    1,
+    4,
+    6
+  ],
+  "CN.Individual.CrossBorder.fractionalTax": [],
+  "CN.Individual.CrossBorder.fractionalSource": [],
+  "CN.Individual.CrossBorder.day90": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "CN.Individual.CrossBorder.day91": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "CN.Individual.CrossBorder.withRelief": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Individual.CrossBorder.worldwideAfterSix": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Individual.CrossBorder.oncePerMonth": [
+    1,
+    4,
+    6
+  ],
+  "CN.Individual.CrossBorder.treatyOutside": [],
+  "CN.Individual.CrossBorder.foreignChoice": [
+    1,
+    8
+  ],
+  "CN.Individual.CrossBorder.cannotCombine": [
+    8
+  ],
+  "CN.Individual.CrossBorder.cannotSwitch": [
+    8
+  ],
+  "CN.Individual.CrossBorder.expiredChoice": [
+    8
+  ],
+  "CN.Individual.CrossBorder.nonresidentNotCovered": [
+    1,
+    8
+  ],
+  "CN.Individual.Customs.inLimit": [
+    2
+  ],
+  "CN.Individual.Customs.singleFullBase": [
+    2
+  ],
+  "CN.Individual.Customs.goodsNoAllowance": [
+    1,
+    2
+  ],
+  "CN.Individual.Customs.validLicence": [
+    10
+  ],
+  "CN.Individual.Customs.ordinaryLimit": [
+    2
+  ],
+  "CN.Individual.Customs.nonresidentLimit": [
+    2
+  ],
+  "CN.Individual.Customs.singleGross": [
+    2
+  ],
+  "CN.Individual.Customs.onlyExcess": [
+    2
+  ],
+  "CN.Individual.Customs.hkShop": [
+    3,
+    4
+  ],
+  "CN.Individual.Customs.noShift": [
+    2,
+    4
+  ],
+  "CN.Individual.Customs.minor": [
+    2
+  ],
+  "CN.Individual.Customs.frequent": [
+    2
+  ],
+  "CN.Individual.Customs.missingHome": [],
+  "CN.Individual.Customs.parcelFree": [
+    2
+  ],
+  "CN.Individual.Customs.parcelFull": [
+    2
+  ],
+  "CN.Individual.Customs.parcelOver": [
+    2
+  ],
+  "CN.Individual.Customs.goodsExample": [
+    1,
+    6,
+    7,
+    8
+  ],
+  "CN.Individual.Customs.missingExcise": [],
+  "CN.Individual.Customs.consumer": [
+    7
+  ],
+  "CN.Individual.Customs.importer": [
+    7
+  ],
+  "CN.Individual.Customs.shipRenew": [
+    10
+  ],
+  "CN.Individual.Customs.shipExempt": [
+    10
+  ],
+  "CN.Individual.Customs.nextYear": [
+    11
+  ],
+  "CN.Ind.Housing.vatFromTwo": [
+    1
+  ],
+  "CN.Ind.Housing.fiveYearsNeedOnly": [
+    9,
+    11
+  ],
+  "CN.Ind.Housing.noFiveYears": [
+    9,
+    11
+  ],
+  "CN.Ind.Housing.thirdOrLater": [
+    6
+  ],
+  "CN.Ind.Housing.vatOneYear": [
+    1,
+    2,
+    3
+  ],
+  "CN.Ind.Housing.vatTwoYears": [
+    1
+  ],
+  "CN.Ind.Housing.vatPriorPeriod": [
+    1
+  ],
+  "CN.Ind.Housing.vatExcludedGeneral": [
+    1
+  ],
+  "CN.Ind.Housing.vatNoDate": [],
+  "CN.Ind.Housing.noSilentRounding": [],
+  "CN.Ind.Housing.noVATDeductedWhenExempt": [
+    1,
+    13
+  ],
+  "CN.Ind.Housing.linkedTaxBases": [
+    1,
+    3,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    13
+  ],
+  "CN.Ind.Housing.deedFirstStart": [
+    5,
+    6
+  ],
+  "CN.Ind.Housing.deedBeforeStart": [
+    6
+  ],
+  "CN.Ind.Housing.deedSecondAtLimit": [
+    6
+  ],
+  "CN.Ind.Housing.deedFirstAboveLimit": [
+    5,
+    6
+  ],
+  "CN.Ind.Housing.deedSecondAboveLimit": [
+    5,
+    6
+  ],
+  "CN.Ind.Housing.deedEvidencePending": [],
+  "CN.Ind.Housing.pitFiveOnly": [
+    9,
+    11
+  ],
+  "CN.Ind.Housing.pitBeforeFive": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "CN.Ind.Housing.pitFiveNotOnly": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "CN.Ind.Housing.pitNoGain": [
+    8,
+    10
+  ],
+  "CN.Ind.Housing.pitOnlyUnknown": [],
+  "CN.Ind.Housing.pitNoOriginal": [
+    10
+  ],
+  "CN.Ind.Housing.nonHousing": [],
+  "CN.Ind.Housing.subjectNotConfirmed": [],
+  "CN.Ind.Housing.badMonth": [],
+  "CN.Ind.Property.saleRelief": [
+    10,
+    12
+  ],
+  "CN.Ind.Property.gainUnaffectedByHalf": [
+    14
+  ],
+  "CN.Ind.Property.privatePilotReview": [
+    15,
+    16
+  ],
+  "CN.Ind.Property.homeLease": [
+    11,
+    14
+  ],
+  "CN.Ind.Property.homeLeaseExempt": [
+    11,
+    12
+  ],
+  "CN.Ind.Property.privateUse": [
+    1,
+    15,
+    16
+  ],
+  "CN.Ind.Property.privateLand": [
+    3,
+    4
+  ],
+  "CN.Ind.Property.trade": [
+    1,
+    3,
+    14
+  ],
+  "CN.Ind.Property.stampRates": [
+    7,
+    8,
+    9,
+    14
+  ],
+  "CN.Ind.Property.buyer": [
+    5,
+    10,
+    12
+  ],
+  "CN.Ind.Property.thresholds": [
+    5,
+    6
+  ],
+  "CN.Ind.Property.actualGain": [
+    5,
+    6,
+    14
+  ],
+  "CN.Ind.Property.missing": [],
+  "CN.Ind.Property.edges": [
+    1,
+    14
+  ],
+  "CN.Individual.Relief.waterOutside": [
+    1
+  ],
+  "CN.Individual.Relief.unknownAmount": [],
+  "CN.Individual.Relief.urbanTax": [
+    1
+  ],
+  "CN.Individual.Relief.securitiesExcluded": [
+    1
+  ],
+  "CN.Individual.Relief.missedYear": [
+    1
+  ],
+  "CN.Individual.Relief.endYear": [
+    1
+  ],
+  "CN.Individual.Relief.oddFen": [],
+  "CN.Individual.Relief.eligibilityMissing": [],
+  "CN.Individual.Resources.beforeScope": [],
+  "CN.Individual.Resources.unresolvedHasNoAmount": [],
+  "CN.Individual.Resources.developerUnclear": [],
+  "CN.Individual.Resources.nonOperator": [
+    5
+  ],
+  "CN.Individual.Resources.holderUnknown": [],
+  "CN.Individual.Resources.mineralValue": [
+    1
+  ],
+  "CN.Individual.Resources.mineralVolume": [
+    1
+  ],
+  "CN.Individual.Resources.noRounding": [],
+  "CN.Individual.Resources.continued": [
+    1
+  ],
+  "CN.Individual.Resources.tap": [
+    2
+  ],
+  "CN.Individual.Resources.household": [
+    2
+  ],
+  "CN.Individual.Resources.farmWater": [
+    2
+  ],
+  "CN.Individual.Resources.farmRecords": [],
+  "CN.Individual.Resources.directWater": [
+    2
+  ],
+  "CN.Individual.Resources.namedOther": [
+    4
+  ],
+  "CN.Individual.Resources.homeLimit": [
+    3,
+    4
+  ],
+  "CN.Individual.Resources.homeExceedsLimit": [
+    3,
+    4
+  ],
+  "CN.Individual.Resources.moveEqual": [
+    3,
+    4
+  ],
+  "CN.Individual.Resources.moveExtra": [
+    3,
+    4
+  ],
+  "CN.Individual.Resources.protectedHome": [
+    3,
+    4
+  ],
+  "CN.Individual.Resources.operatorDirect": [
+    5
+  ],
+  "CN.Individual.Resources.operatorIndirect": [
+    5
+  ],
+  "CN.Individual.Resources.operatorMissing": [],
+  "CN.Individual.Resources.seller": [
+    7
+  ],
+  "CN.Individual.Resources.buyer": [
+    7
+  ],
+  "CN.Individual.Subject.companyIndependent": [
+    1
+  ],
+  "CN.Individual.Subject.soleIndependent": [
+    1,
+    3,
+    4
+  ],
+  "CN.Individual.Subject.naturalPartner": [
+    2,
+    3,
+    4
+  ],
+  "CN.Individual.Subject.legalPartner": [
+    1,
+    2
+  ],
+  "CN.Individual.Subject.partnerUnknown": [],
+  "CN.Individual.Subject.noGuess": [],
+  "CN.Individual.Subject.individualTrade": [
+    3,
+    4
+  ],
+  "CN.Individual.Vat.belowExempt": [
+    1,
+    3
+  ],
+  "CN.Individual.Vat.reachedReduced": [
+    1,
+    3
+  ],
+  "CN.Individual.Vat.noSubjectNoThreshold": [],
+  "CN.Individual.Vat.grossStops": [],
+  "CN.Individual.Vat.bothTaxesCount": [
+    8,
+    9,
+    10
+  ],
+  "CN.Individual.Vat.paidRequiresReport": [
+    5,
+    6
+  ],
+  "CN.Individual.Vat.dailyBelow": [
+    1,
+    3,
+    4
+  ],
+  "CN.Individual.Vat.combineDay": [
+    1,
+    3,
+    4
+  ],
+  "CN.Individual.Vat.fullAmount": [
+    1,
+    3
+  ],
+  "CN.Individual.Vat.exactQuarter": [
+    1,
+    3
+  ],
+  "CN.Individual.Vat.monthlyException": [
+    1,
+    3,
+    4
+  ],
+  "CN.Individual.Vat.noRounding": [],
+  "CN.Individual.Vat.waived": [
+    1,
+    3,
+    4
+  ],
+  "CN.Individual.Vat.usedGoods": [
+    1,
+    2
+  ],
+  "CN.Individual.Vat.scopeStops": [
+    1,
+    3,
+    4
+  ],
+  "CN.Individual.Vat.withholdingChange": [
+    5,
+    6
+  ],
+  "CN.Individual.Vat.excludedAmounts": [
+    8,
+    9
+  ],
+  "CN.Individual.Vat.cityRates": [
+    8,
+    11
+  ],
+  "CN.Individual.Vat.stackedCityRelief": [
+    8,
+    11
+  ],
+  "CN.Individual.Vehicle.earlyExemption": [
+    1,
+    3
+  ],
+  "CN.Individual.Vehicle.laterHalf": [
+    1,
+    3
+  ],
+  "CN.Individual.Vehicle.laterCap": [
+    1,
+    3
+  ],
+  "CN.Individual.Vehicle.noRepeat": [
+    1
+  ],
+  "CN.Individual.Vehicle.acquisitionMonthCounts": [
+    7,
+    9
+  ],
+  "CN.Individual.Vehicle.buyerNotRetailTaxpayer": [
+    14,
+    16
+  ],
+  "CN.Individual.Vehicle.standard": [
+    1
+  ],
+  "CN.Individual.Vehicle.earlyCap": [
+    1,
+    3
+  ],
+  "CN.Individual.Vehicle.halfLimit": [
+    1,
+    3
+  ],
+  "CN.Individual.Vehicle.aboveLimit": [
+    1,
+    3
+  ],
+  "CN.Individual.Vehicle.unknownRelief": [],
+  "CN.Individual.Vehicle.nonIntegral": [],
+  "CN.Individual.Vehicle.motorcycleEdge": [
+    1
+  ],
+  "CN.Individual.Vehicle.largeEngine": [
+    7,
+    9
+  ],
+  "CN.Individual.Vehicle.rateMissing": [],
+  "CN.Individual.Vehicle.decemberYacht": [
+    7,
+    9
+  ],
+  "CN.Individual.Vehicle.paidTransfer": [
+    9
+  ],
+  "CN.Individual.Vehicle.oldThreshold": [
+    14,
+    15
+  ],
+  "CN.Individual.Vehicle.newThreshold": [
+    14,
+    15
+  ],
+  "CN.Individual.Vehicle.reform": [
+    16,
+    17
+  ],
+  "CN.Individual.Vehicle.oldInventory": [
+    16,
+    18
+  ],
+  "CN.Individual.Vehicle.oldOrdinaryInventory": [
+    16
+  ],
+  "CN.Individual.Vehicle.unknownInventory": [],
+  "CN.Individual.Vehicle.importedSelf": [],
+  "CN.Individual.Vehicle.outsideYears": [],
+  "CN.PIT.Bonus.firstBracketTie": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Bonus.coveredByDeductions": [
+    1,
+    4
+  ],
+  "CN.PIT.Bonus.unusedAllowance": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Bonus.deductionTie": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Bonus.separateLower": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Bonus.atThreshold": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Bonus.overThreshold": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Bonus.oneFenOver": [
+    1,
+    2
+  ],
+  "CN.PIT.Bonus.fractionalTax": [],
+  "CN.PIT.Bonus.missingDeduction": [],
+  "CN.PIT.Bonus.ineligible": [
+    1,
+    3
+  ],
+  "CN.PIT.Bonus.nonresident": [
+    1
+  ],
+  "CN.PIT.Bonus.expired": [
+    1
+  ],
+  "CN.PIT.Comprehensive.noTaxBelowAllowance": [
+    1
+  ],
+  "CN.PIT.Comprehensive.firstBand": [
+    1
+  ],
+  "CN.PIT.Comprehensive.fourthBand": [
+    1
+  ],
+  "CN.PIT.Comprehensive.increaseInFourthBand": [
+    1
+  ],
+  "CN.PIT.Comprehensive.manuscriptRateGap": [
+    1,
+    3,
+    5
+  ],
+  "CN.PIT.Comprehensive.salaryBelowFourthBand": [
+    1
+  ],
+  "CN.PIT.Comprehensive.crossingBandExample": [
+    1,
+    3
+  ],
+  "CN.PIT.Comprehensive.fourSources": [
+    1,
+    4
+  ],
+  "CN.PIT.Comprehensive.basicAllowance": [
+    1
+  ],
+  "CN.PIT.Comprehensive.excessDeductions": [
+    1
+  ],
+  "CN.PIT.Comprehensive.smallLabor": [
+    1
+  ],
+  "CN.PIT.Comprehensive.rejectFractionalIncome": [],
+  "CN.PIT.Comprehensive.rejectFractionalTax": [],
+  "CN.PIT.Comprehensive.topBand": [
+    1
+  ],
+  "CN.PIT.Employers.sameAnnualBase": [
+    1
+  ],
+  "CN.PIT.Employers.mergeTwo": [
+    1
+  ],
+  "CN.PIT.Employers.fullOverlap": [
+    1,
+    2
+  ],
+  "CN.PIT.Employers.jobChange": [
+    1,
+    2
+  ],
+  "CN.PIT.Employers.partOverlap": [
+    1,
+    2
+  ],
+  "CN.PIT.Employers.impossibleMonth": [],
+  "CN.PIT.Employers.emptyMonths": [],
+  "CN.PIT.Employers.missingMonths": [],
+  "CN.PIT.Employers.belowAllowance": [
+    1
+  ],
+  "CN.PIT.Family.ownConflict": [
+    2
+  ],
+  "CN.PIT.Family.spouseLoanConflict": [
+    2
+  ],
+  "CN.PIT.Family.spouseRentConflict": [
+    2
+  ],
+  "CN.PIT.Family.annualConflict": [
+    2
+  ],
+  "CN.PIT.Family.educationOverWindow": [
+    2,
+    4
+  ],
+  "CN.PIT.Family.sharedOverCap": [
+    5,
+    6
+  ],
+  "CN.PIT.Family.loanOverLimit": [
+    2,
+    4
+  ],
+  "CN.PIT.Family.noPartialTotal": [],
+  "CN.PIT.Family.decemberBirth": [
+    3,
+    4,
+    5
+  ],
+  "CN.PIT.Family.thirdBirthday": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "CN.PIT.Family.noOverlap": [
+    2,
+    4
+  ],
+  "CN.PIT.Family.wrongMonth": [],
+  "CN.PIT.Family.decemberSixty": [
+    2,
+    4,
+    5,
+    6
+  ],
+  "CN.PIT.Family.tooYoung": [
+    2,
+    4
+  ],
+  "CN.PIT.Family.elderCap": [
+    2,
+    4,
+    5,
+    6
+  ],
+  "CN.PIT.Family.oneFenOver": [
+    5,
+    6
+  ],
+  "CN.PIT.Family.siblingOver": [
+    5,
+    6
+  ],
+  "CN.PIT.Family.poolOver": [
+    5,
+    6
+  ],
+  "CN.PIT.Family.cityThreshold": [
+    2
+  ],
+  "CN.PIT.Family.aboveThreshold": [
+    2
+  ],
+  "CN.PIT.Family.sameCityRent": [
+    2
+  ],
+  "CN.PIT.Family.differentCities": [
+    2
+  ],
+  "CN.PIT.Family.lastLoanMonth": [
+    2,
+    4
+  ],
+  "CN.PIT.Family.pastLastLoanMonth": [
+    2,
+    4
+  ],
+  "CN.PIT.Family.premaritalHalf": [
+    2
+  ],
+  "CN.PIT.Family.invalidHalf": [
+    2
+  ],
+  "CN.PIT.Family.sameYearConflict": [
+    2
+  ],
+  "CN.PIT.Family.mixedFamily": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "CN.PIT.Family.beforeRevision": [
+    5
+  ],
+  "CN.PIT.Family.firstYear": [
+    2,
+    4,
+    5,
+    6
+  ],
+  "CN.PIT.Family.explicitZero": [],
+  "CN.PIT.Family.outsideSnapshot": [],
+  "CN.PIT.Family.unknownChildren": [],
+  "CN.PIT.Family.unknownElder": [],
+  "CN.PIT.HistoricalBalance.positive": [
+    1
+  ],
+  "CN.PIT.HistoricalBalance.negative": [
+    2
+  ],
+  "CN.PIT.HistoricalBalance.equal": [
+    2
+  ],
+  "CN.PIT.HistoricalBalance.earlier": [],
+  "CN.PIT.HistoricalBalance.later": [],
+  "CN.PIT.HistoricalBalance.noTaxData": [],
+  "CN.PIT.HistoricalBalance.noPrepaid": [],
+  "CN.PIT.HistoricalBalance.nonresident": [
+    1,
+    3
+  ],
+  "CN.PIT.HistoricalBalance.missingStatus": [],
+  "CN.PIT.Mortgage.usedOtherBlocks": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Mortgage.firstRateAlone": [],
+  "CN.PIT.Mortgage.oldPeriod": [
+    1
+  ],
+  "CN.PIT.Mortgage.firstYear": [
+    1
+  ],
+  "CN.PIT.Mortgage.repeatClaim": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Mortgage.otherRate": [
+    1
+  ],
+  "CN.PIT.Mortgage.missingRate": [],
+  "CN.PIT.Mortgage.missingBoth": [],
+  "CN.PIT.Mortgage.sameHome": [],
+  "CN.PIT.Mortgage.spouses": [],
+  "CN.PIT.Mortgage.unclear": [],
+  "CN.PIT.Seafarer.unregistered": [
+    1,
+    2
+  ],
+  "CN.PIT.Seafarer.noReliefKeepsPay": [
+    1,
+    2
+  ],
+  "CN.PIT.Seafarer.oldRule": [
+    1
+  ],
+  "CN.PIT.Seafarer.shortOfLimit": [
+    1
+  ],
+  "CN.PIT.Seafarer.atLimit": [
+    2
+  ],
+  "CN.PIT.Seafarer.noStatus": [
+    2
+  ],
+  "CN.PIT.Seafarer.missingStatus": [],
+  "CN.PIT.Seafarer.missingDays": [],
+  "CN.PIT.Seafarer.insufficientDays": [
+    2
+  ],
+  "CN.PIT.Seafarer.invalidDay": [],
+  "CN.PIT.Seafarer.leapDay": [
+    2
+  ],
+  "CN.PIT.Seafarer.afterSunset": [
+    2
+  ],
+  "CN.PIT.Seafarer.beforeStart": [
+    1
+  ],
+  "CN.PIT.Seafarer.halfPay": [
+    2
+  ],
+  "CN.PIT.Seafarer.oddFen": [],
+  "CN.PIT.Seafarer.unknownPay": [],
+  "CN.PIT.settlementKeepsBalance": [
+    2
+  ],
+  "CN.PIT.omissionRequiresFiling": [
+    2
+  ],
+  "CN.PIT.refundClaimRequiresFiling": [
+    2
+  ],
+  "CN.PIT.lawfulSmallBalance": [
+    2,
+    3
+  ],
+  "CN.PIT.lawfulLowIncome": [
+    2,
+    3
+  ],
+  "CN.PIT.overLimitsRequiresFiling": [
+    2,
+    3
+  ],
+  "CN.PIT.withholdingFailureRequiresFiling": [
+    2,
+    3
+  ],
+  "CN.PIT.settlementIncomeLimit": [
+    2,
+    3
+  ],
+  "CN.PIT.settlementBalanceLimit": [
+    2,
+    3
+  ],
+  "CN.PIT.settlementOverBoth": [
+    2,
+    3
+  ],
+  "CN.PIT.settlementNotWithheld": [
+    2,
+    3
+  ],
+  "CN.PIT.settlementNoLawfulPrepayment": [
+    2
+  ],
+  "CN.PIT.settlementOmissionDespiteRefund": [
+    2
+  ],
+  "CN.PIT.settlementOmissionDespiteEquality": [
+    2
+  ],
+  "CN.PIT.settlementEqual": [
+    2
+  ],
+  "CN.PIT.settlementClaimed": [
+    2
+  ],
+  "CN.PIT.settlementDeclined": [
+    2
+  ],
+  "CN.PIT.settlementUndecided": [
+    2
+  ],
+  "CN.PIT.settlementUnknownOmission": [],
+  "CN.PIT.settlementUnknownWithholding": [],
+  "CN.PIT.settlementUnknownIncome": [],
+  "CN.PIT.settlementUnknownRelief": [],
+  "CN.PIT.settlementInvalidRelief": [],
+  "CN.PIT.settlementBeforePeriod": [
+    3
+  ],
+  "CN.PIT.settlementAfterPeriod": [
+    3
+  ],
+  "CN.PIT.settlementNonresident": [
+    1,
+    2
+  ],
+  "CN.Individual.ForeignCredit.currentBounds": [
+    1,
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.paidWithinLimit": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.exhaustLimit": [
+    1,
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.roomBalance": [],
+  "CN.Individual.ForeignCredit.otherCountryRejected": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.noSameYear": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.afterFifth": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.fifthYearAllowed": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.drawWithinRoom": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.totalWithinLimit": [
+    1,
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.noResidence": [
+    1,
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.separateRatios": [
+    3
+  ],
+  "CN.Individual.ForeignCredit.newExcess": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Individual.ForeignCredit.rollingBalances": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.noPooling": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignCredit.missingLedger": [],
+  "CN.Individual.ForeignCredit.duplicateOrigin": [],
+  "CN.Individual.ForeignCredit.fractionalShare": [],
+  "CN.Ind.Repurchase.refundCap": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Ind.Repurchase.fullAtOrAbove": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Ind.Repurchase.lowerProportional": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Ind.Repurchase.morePurchaseNoLess": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Ind.Repurchase.zeroPaid": [
+    1,
+    2,
+    3
+  ],
+  "CN.Ind.Repurchase.noOtherCity": [
+    1,
+    2,
+    3
+  ],
+  "CN.Ind.Repurchase.noOtherOwner": [
+    1,
+    2,
+    3
+  ],
+  "CN.Ind.Repurchase.buyBeforeSale": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.Ind.Repurchase.officialFull": [
+    1,
+    4,
+    6
+  ],
+  "CN.Ind.Repurchase.officialLower": [
+    1,
+    4,
+    6
+  ],
+  "CN.Ind.Repurchase.officialHalf": [
+    1,
+    4,
+    6
+  ],
+  "CN.Ind.Repurchase.officialBoth": [
+    1,
+    4,
+    6
+  ],
+  "CN.Ind.Repurchase.continued": [
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "CN.Ind.Repurchase.lastDay": [
+    3,
+    4,
+    5
+  ],
+  "CN.Ind.Repurchase.expired": [
+    3,
+    5
+  ],
+  "CN.Ind.Repurchase.late": [
+    3,
+    4,
+    5
+  ],
+  "CN.Ind.Repurchase.missingEvidence": [
+    3,
+    4,
+    5
+  ],
+  "CN.Ind.Repurchase.papersPending": [
+    4,
+    5
+  ],
+  "CN.Ind.Repurchase.grossUnverified": [
+    4,
+    5
+  ],
+  "CN.Ind.Repurchase.badShare": [],
+  "CN.Ind.Repurchase.preciseFraction": [
+    4
+  ],
+  "CN.PIT.Education.remainingCap": [
+    1,
+    2
+  ],
+  "CN.PIT.Education.exhausted": [
+    1,
+    2
+  ],
+  "CN.PIT.Education.overseas": [
+    1,
+    2,
+    4
+  ],
+  "CN.PIT.Education.parentChoice": [
+    1
+  ],
+  "CN.PIT.Education.ordinaryTraining": [
+    1,
+    5
+  ],
+  "CN.PIT.Education.notListed": [
+    3,
+    4,
+    5
+  ],
+  "CN.PIT.Education.otherYear": [
+    1,
+    2
+  ],
+  "CN.PIT.Education.issueYear": [
+    1,
+    2,
+    5
+  ],
+  "CN.PIT.Education.lastMonth": [
+    1,
+    2
+  ],
+  "CN.PIT.Education.afterLimit": [
+    1,
+    2
+  ],
+  "CN.PIT.Education.chongqingTraining": [
+    4,
+    5,
+    7
+  ],
+  "CN.PIT.Education.twoCertificates": [
+    1,
+    5
+  ],
+  "CN.PIT.Education.bothCategories": [
+    1,
+    2,
+    6
+  ],
+  "CN.PIT.Education.missingProof": [],
+  "CN.PIT.Education.absentInputs": [],
+  "CN.PIT.Education.impossibleMonths": [],
+  "CN.PIT.Education.modelDates": [
+    1,
+    2
+  ],
+  "CN.PIT.Medical.belowThreshold": [
+    2
+  ],
+  "CN.PIT.Medical.betweenLimits": [
+    2
+  ],
+  "CN.PIT.Medical.atOrAboveCap": [
+    2
+  ],
+  "CN.PIT.Medical.individualCap": [
+    2,
+    3
+  ],
+  "CN.PIT.Medical.onlyInCatalog": [
+    2,
+    6
+  ],
+  "CN.PIT.Medical.yearMismatch": [
+    5
+  ],
+  "CN.PIT.Medical.onePatientTwoBills": [
+    2,
+    5
+  ],
+  "CN.PIT.Medical.coupleIndependent": [
+    2,
+    3
+  ],
+  "CN.PIT.Medical.twoCaps": [
+    2,
+    3
+  ],
+  "CN.PIT.Medical.childChoice": [
+    2,
+    3
+  ],
+  "CN.PIT.Medical.childCannotSplit": [
+    3
+  ],
+  "CN.PIT.Medical.pendingStopsTotal": [
+    6,
+    7
+  ],
+  "CN.PIT.Medical.nonresidentOutside": [
+    1
+  ],
+  "CN.PIT.Medical.foreignElection": [
+    1,
+    8,
+    9,
+    10
+  ],
+  "CN.PIT.Medical.shanghaiExample": [
+    2,
+    3,
+    11
+  ],
+  "CN.PIT.Medical.familyExample": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "CN.PIT.Medical.separateThresholds": [
+    2,
+    3
+  ],
+  "CN.PIT.Medical.oneFen": [
+    2
+  ],
+  "CN.PIT.Medical.duplicateChild": [
+    3,
+    7
+  ],
+  "CN.PIT.Medical.badBill": [],
+  "CN.PIT.Medical.deniedAfterReview": [
+    7
+  ],
+  "CN.PIT.Medical.excludedRelation": [
+    3,
+    4
+  ],
+  "CN.PIT.Medical.unknownOrEmpty": [],
+  "CN.PIT.Medical.years": [],
+  "CN.PIT.Pension.contributionTotal": [
+    2,
+    3,
+    5
+  ],
+  "CN.PIT.Pension.nationwideWithdrawal": [
+    2,
+    5
+  ],
+  "CN.PIT.Pension.pilotTaxStart": [
+    1
+  ],
+  "CN.PIT.Pension.beforeLaunch": [
+    4
+  ],
+  "CN.PIT.Pension.firstPilotDay": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Pension.pilotWithdrawal": [
+    1,
+    4
+  ],
+  "CN.PIT.Pension.outsidePilot": [
+    1
+  ],
+  "CN.PIT.Pension.nationwideTaxStart": [
+    2,
+    5
+  ],
+  "CN.PIT.Pension.beforeExpansion": [
+    4,
+    5
+  ],
+  "CN.PIT.Pension.expansionDay": [
+    2,
+    3,
+    5
+  ],
+  "CN.PIT.Pension.aboveCap": [
+    3
+  ],
+  "CN.PIT.Pension.partlyUsed": [
+    2,
+    3
+  ],
+  "CN.PIT.Pension.exhausted": [
+    2,
+    3
+  ],
+  "CN.PIT.Pension.noVoucher": [
+    2
+  ],
+  "CN.PIT.Pension.uncappedReceipt": [
+    2
+  ],
+  "CN.PIT.Pension.unclearEligibility": [],
+  "CN.PIT.Pension.inconsistentClaim": [],
+  "CN.PIT.Pension.unknownPilot": [
+    4,
+    5
+  ],
+  "CN.PIT.Pension.fractionalTax": [],
+  "CN.PIT.Pension.badDate": [],
+  "CN.PIT.Pension.outsideWindow": [],
+  "CN.PIT.Withholding.smallFee": [
+    1
+  ],
+  "CN.PIT.Withholding.largeFee": [
+    1
+  ],
+  "CN.PIT.Withholding.firstBand": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.middleBand": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.highBand": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.atFee": [
+    1
+  ],
+  "CN.PIT.Withholding.atFourThousand": [
+    1
+  ],
+  "CN.PIT.Withholding.aboveFourThousand": [
+    1
+  ],
+  "CN.PIT.Withholding.writingLarge": [
+    1
+  ],
+  "CN.PIT.Withholding.atFirstLimit": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.atSecondLimit": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.aboveSecondLimit": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.monthTogether": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.onePayment": [
+    1,
+    2
+  ],
+  "CN.PIT.Withholding.beforePlatformChange": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Withholding.platformStart": [
+    3
+  ],
+  "CN.PIT.Withholding.excludedCommission": [
+    4
+  ],
+  "CN.PIT.Withholding.studentChoice": [
+    5
+  ],
+  "CN.PIT.Withholding.nonresident": [
+    1
+  ],
+  "CN.PIT.Withholding.unknownRegular": [],
+  "CN.PIT.Withholding.missingKind": [],
+  "CN.PIT.Withholding.emptyMonth": [],
+  "CN.PIT.Withholding.fractionalFen": [],
+  "CN.PIT.Withholding.beforeStart": [
+    1
+  ],
+  "CN.PIT.Withholding.badPeriod": [],
+  "CN.PIT.Platform.gapResets": [
+    1,
+    2
+  ],
+  "CN.PIT.Platform.missingNotGap": [],
+  "CN.PIT.Platform.monthlyAllowance": [
+    1
+  ],
+  "CN.PIT.Platform.firstBand": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.noNegativePayment": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Platform.officialSequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.negativeMonth": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.laterRecovery": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.paidAsRecorded": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.multiplePayments": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.withItems": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.threshold": [
+    1,
+    3
+  ],
+  "CN.PIT.Platform.firstUpper": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.secondBand": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.highestBand": [
+    1,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.freshStart": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.PIT.Platform.priorSegmentCredit": [
+    1,
+    2
+  ],
+  "CN.PIT.Platform.periodBeforeStart": [
+    1
+  ],
+  "CN.PIT.Platform.crossEffectiveDate": [
+    1
+  ],
+  "CN.PIT.Platform.crossYear": [
+    1,
+    3
+  ],
+  "CN.PIT.Platform.badDate": [],
+  "CN.PIT.Platform.notEligible": [
+    1,
+    2
+  ],
+  "CN.PIT.Platform.unknownOrigin": [],
+  "CN.PIT.Platform.unknownMonth": [],
+  "CN.PIT.Platform.missingPaid": [],
+  "CN.PIT.Platform.missingItems": [],
+  "CN.PIT.Platform.emptyPayments": [],
+  "CN.PIT.Platform.excessExemption": [],
+  "CN.PIT.Platform.fractionalTax": [],
+  "CN.PIT.Wage.ordinaryMonths": [
+    2
+  ],
+  "CN.PIT.Wage.newUnit": [
+    2,
+    3
+  ],
+  "CN.PIT.Wage.firstVerified": [
+    4,
+    5
+  ],
+  "CN.PIT.Wage.simpleVerified": [
+    6,
+    7
+  ],
+  "CN.PIT.Wage.firstRate": [
+    2,
+    3
+  ],
+  "CN.PIT.Wage.secondRate": [
+    2,
+    3
+  ],
+  "CN.PIT.Wage.noRefundNow": [
+    2
+  ],
+  "CN.PIT.Wage.morePaidNeverRaisesDue": [
+    2
+  ],
+  "CN.PIT.Wage.nonresident": [
+    1,
+    2
+  ],
+  "CN.PIT.Wage.mayChange": [
+    2,
+    3
+  ],
+  "CN.PIT.Wage.jiangsuJuly": [
+    2,
+    3,
+    8
+  ],
+  "CN.PIT.Wage.jiangsuDecember": [
+    2,
+    3,
+    8
+  ],
+  "CN.PIT.Wage.notMonthlyRate": [
+    2,
+    3,
+    8
+  ],
+  "CN.PIT.Wage.reliefAndPrior": [
+    2,
+    3
+  ],
+  "CN.PIT.Wage.paidExceedsTarget": [
+    2
+  ],
+  "CN.PIT.Wage.firstJuly": [
+    4,
+    5
+  ],
+  "CN.PIT.Wage.priorJobOrLabor": [
+    4,
+    5
+  ],
+  "CN.PIT.Wage.simpleJanuary": [
+    2,
+    6,
+    7
+  ],
+  "CN.PIT.Wage.simpleNovember": [
+    2,
+    3,
+    6,
+    7
+  ],
+  "CN.PIT.Wage.simpleBoundary": [
+    6,
+    7
+  ],
+  "CN.PIT.Wage.simpleContinuity": [
+    6,
+    7
+  ],
+  "CN.PIT.Wage.unconfirmedMethod": [],
+  "CN.PIT.Wage.invalidPeriod": [],
+  "CN.PIT.Wage.priorUnitRejected": [
+    2
+  ],
+  "CN.PIT.Wage.incompleteData": [],
+  "CN.PIT.Wage.fractionalTax": [],
+  "CN.PIT.Correction.unfiledBalance": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Correction.declarationIndependent": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "CN.PIT.Correction.clearedCash": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "CN.PIT.Correction.unknownRefund": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "CN.PIT.Correction.unknownPayment": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Correction.excessRefund": [],
+  "CN.PIT.Correction.feeNeedsConfirmation": [
+    4,
+    5
+  ],
+  "CN.PIT.Correction.fractionalFee": [],
+  "CN.PIT.Correction.failedRequest": [
+    3,
+    7
+  ],
+  "CN.PIT.Correction.returnedTooMuch": [
+    2,
+    4
+  ],
+  "CN.PIT.Correction.noRefundYet": [
+    2
+  ],
+  "CN.PIT.Correction.partialPayment": [
+    3,
+    4
+  ],
+  "CN.PIT.Correction.paidTooMuch": [
+    3,
+    4
+  ],
+  "CN.PIT.Correction.successiveChanges": [
+    3,
+    4
+  ],
+  "CN.PIT.Correction.earlierUnfiled": [
+    1
+  ],
+  "CN.PIT.Correction.insufficientCaseFigures": [
+    2,
+    4,
+    5,
+    8
+  ],
+  "CN.PIT.Correction.historyUnknown": [],
+  "CN.PIT.Correction.periodAndStatus": [
+    1,
+    2,
+    3
+  ],
+  "CN.PIT.Correction.paidOnFirstDay": [
+    3,
+    4,
+    5
+  ],
+  "CN.PIT.Correction.leapWindow": [
+    5
+  ],
+  "CN.PIT.Correction.invalidDates": [
+    5
+  ],
+  "CN.PIT.Correction.smallOrFractional": [
+    6
+  ],
+  "CN.PIT.Correction.tianjinArithmetic": [
+    4,
+    5,
+    9
+  ],
+  "CN.Ind.RepurchaseReturn.balanceConserved": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.balanceCapped": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.paidInFull": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.excessNotSettled": [],
+  "CN.Ind.RepurchaseReturn.cancellationNeedsLoss": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.filingAloneInsufficient": [
+    1,
+    3,
+    4,
+    5
+  ],
+  "CN.Ind.RepurchaseReturn.noLossNoTrigger": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.decemberRollover": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.ordinaryMonth": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.noCalendarNoLateFinding": [
+    1,
+    7,
+    8
+  ],
+  "CN.Ind.RepurchaseReturn.deadlineInclusive": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.pastWithBalance": [
+    1,
+    6
+  ],
+  "CN.Ind.RepurchaseReturn.settledHasNoBalance": [
+    1
+  ],
+  "CN.Ind.RepurchaseReturn.eventMonthNotReceiptMonth": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.filingNotContract": [
+    1,
+    2,
+    3
+  ],
+  "CN.Ind.RepurchaseReturn.contractWithNoLoss": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.missingReceipt": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.noCreditYet": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.missingPayment": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.partialPayment": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.noEventDate": [
+    1,
+    2
+  ],
+  "CN.Ind.RepurchaseReturn.adjustmentChangesStatus": [
+    1,
+    7,
+    8
+  ],
+  "CN.Ind.RepurchaseReturn.crossYearRepayment": [
+    1,
+    2,
+    3
+  ],
+  "CN.Ind.RepurchaseReturn.beforeCreditReview": [],
+  "CN.Individual.Performance.firstYear": [
+    1
+  ],
+  "CN.Individual.Performance.special": [
+    1
+  ],
+  "CN.Individual.Performance.missing": [],
+  "CN.Individual.Performance.earlier": [
+    1
+  ],
+  "CN.Individual.Performance.noForeign": [
+    1
+  ],
+  "CN.Individual.Performance.commercial": [
+    2
+  ],
+  "CN.Individual.Performance.exchange": [
+    2
+  ],
+  "CN.Individual.Performance.treatyUnknown": [],
+  "CN.Individual.Performance.outside": [],
+  "CN.Individual.Penalty.lower": [
+    1
+  ],
+  "CN.Individual.Penalty.upper": [
+    1
+  ],
+  "CN.Individual.Penalty.below": [
+    1
+  ],
+  "CN.Individual.Penalty.above": [
+    1
+  ],
+  "CN.Individual.Penalty.unknown": [],
+  "CN.Individual.Penalty.missing": [],
+  "CN.Individual.Penalty.fractional": [],
+  "CN.Individual.Penalty.period": [],
+  "CN.Individual.Penalty.sumMissing": [],
+  "CN.Individual.Penalty.negative": [],
+  "CN.Individual.Penalty.zeroGap": [],
+  "CN.Individual.OverseasScope.shortYear": [
+    2,
+    3
+  ],
+  "CN.Individual.OverseasScope.overThirty": [
+    2,
+    3
+  ],
+  "CN.Individual.OverseasScope.oneBreak": [
+    3
+  ],
+  "CN.Individual.OverseasScope.noReliefAfterSix": [
+    2,
+    3
+  ],
+  "CN.Individual.OverseasScope.domesticPayment": [
+    2,
+    3
+  ],
+  "CN.Individual.OverseasScope.missingFiling": [
+    2,
+    5
+  ],
+  "CN.Individual.OverseasScope.earlyYears": [
+    3,
+    5
+  ],
+  "CN.Individual.OverseasScope.atBothLimits": [
+    2,
+    3
+  ],
+  "CN.Individual.OverseasScope.firstFullWindow": [
+    3,
+    5
+  ],
+  "CN.Individual.OverseasScope.partialBreak": [
+    2,
+    3
+  ],
+  "CN.Individual.OverseasScope.insufficient": [],
+  "CN.Individual.OverseasScope.currentRejected": [
+    3,
+    5
+  ],
+  "CN.Individual.OverseasScope.duplicate": [],
+  "CN.Individual.OverseasScope.abroadNonresident": [
+    1
+  ],
+  "CN.Individual.OverseasScope.withDomicile": [
+    1,
+    2
+  ],
+  "CN.Individual.OverseasScope.noAccountShortcut": [
+    2,
+    4
+  ],
+  "CN.Individual.OverseasScope.officialWindow": [
+    2,
+    3,
+    5
+  ],
+  "CN.Individual.ForeignHome.situsControls": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignHome.indirectNotDecided": [
+    3
+  ],
+  "CN.Individual.ForeignHome.personalNotProratedAgain": [
+    2
+  ],
+  "CN.Individual.ForeignHome.unknownCost": [
+    2
+  ],
+  "CN.Individual.ForeignHome.noPositiveGain": [
+    1,
+    2
+  ],
+  "CN.Individual.ForeignHome.exactFifth": [
+    1,
+    2
+  ],
+  "CN.Individual.ForeignHome.taxIdentity": [
+    1,
+    2
+  ],
+  "CN.Individual.ForeignHome.scopeNeeded": [],
+  "CN.Individual.ForeignHome.reliefConfirmed": [
+    2,
+    4
+  ],
+  "CN.Individual.ForeignHome.exemptCannotSupplyCredit": [
+    3
+  ],
+  "CN.Individual.ForeignHome.validSale": [
+    1,
+    2,
+    3
+  ],
+  "CN.Individual.ForeignHome.differentShares": [
+    1,
+    2
+  ],
+  "CN.Individual.ForeignHome.badShares": [],
+  "CN.Individual.ForeignHome.fractionalTax": [],
+  "CN.Individual.ForeignHome.missingFees": [],
+  "CN.Individual.ForeignHome.domesticNotIncluded": [
+    2,
+    3
+  ],
+  "CN.Individual.ForeignHome.nonresidentNotIncluded": [
+    1,
+    3
+  ],
+  "CN.Individual.ForeignHome.incompleteStatus": [],
+  "CN.Individual.ForeignHome.noSpecialTreatment": [],
+  "CN.Individual.ForeignHome.scopeDate": [
+    3
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "cn.pit.medical",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人大病医疗专项附加扣除的年度逐人计算与申报人选择",
+  "effective_from": "2022-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一条、第六条第一款第一项及第四款",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "《个人所得税专项附加扣除暂行办法》第十一条，年度目录内个人负担、起扣和限额",
+      "https://app.www.gov.cn/govdata/gov/201812/22/433342/article.html"
+    ],
+    [
+      "《个人所得税专项附加扣除暂行办法》第十二条，扣除人选择和分别计算",
+      "https://app.www.gov.cn/govdata/gov/201812/22/433342/article.html"
+    ],
+    [
+      "《个人所得税专项附加扣除暂行办法》第二十九条，亲子及监护关系",
+      "https://app.www.gov.cn/govdata/gov/201812/22/433342/article.html"
+    ],
+    [
+      "《个人所得税专项附加扣除操作办法（试行）》（国家税务总局公告2022年第7号）第三条第三项、第四条、第三十一条，费用归属及申报期间",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    ],
+    [
+      "《个人所得税专项附加扣除操作办法（试行）》第十七条、第二十四条，费用信息与凭证留存",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    ],
+    [
+      "《个人所得税专项附加扣除操作办法（试行）》第二十八条、第三十条，补充佐证与防止重复享受",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    ],
+    [
+      "财税〔2018〕164号第七条第一项，外籍居民年度选择，延续期间见后续公告",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html"
+    ],
+    [
+      "财政部 税务总局公告2021年第43号，外籍个人津补贴优惠延至2023年末",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202058/content.html"
+    ],
+    [
+      "财政部 税务总局公告2023年第29号第一、二条，外籍个人两种政策年度互斥及延续至2027年末",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211526/content.html"
+    ],
+    [
+      "上海税务《关于大病医疗专项附加扣除有关问题的备忘录》2025年夫妻算例，仅用于数值核验",
+      "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zhl/yhysgj/nbzy/jsbwl/202511/t478356.html"
+    ],
+    [
+      "《个人所得税专项附加扣除暂行办法》第十三、三十、三十二条，票据备查、不结转及施行日期",
+      "https://app.www.gov.cn/govdata/gov/201812/22/433342/article.html"
+    ]
+  ],
+  "keywords": [
+    "大病医疗",
+    "大病医疗专项附加扣除",
+    "专项附加扣除",
+    "医保目录",
+    "医保报销",
+    "个人自付",
+    "未成年子女",
+    "医药费",
+    "医疗费用",
+    "看病",
+    "住院费",
+    "夫妻扣除",
+    "15000元",
+    "8万元",
+    "国发〔2018〕41号"
+  ],
+  "symbol": "CN.PIT.Medical.annual",
+  "fields": {
+    "year": "Nat，公历纳税年度，2022至2027。按医保系统记录的实际支出年度归集，跨年以结算记录核实，不能仅按住院开始日。",
+    "claimant": "Claimant，.resident 为不涉及外籍津补贴选择的居民个人。.foreignDeduction 为已选专项附加扣除的外籍居民，.foreignAllowance 为已选相关津补贴免税的外籍居民，.nonresident 为非居民，.unknown 为身份或年度选择未核。仅前两类进入计算。",
+    "data": "Option (List Patient)，本人拟申报范围及已确认分配的完整年度清单。未知传 none，核明确无项目传 some []。一名患者一行，先将其全部去重记录归至同一行。",
+    "Patient": "⟨relation, choice, evidence, expenses⟩。relation 用 .myself、.spouse、.minor i（已核定符合条件的未成年子女，i 为家庭内稳定的匿名 Nat 编号）、.excluded（确认不适格，如为自己的父母或成年子女申报）或 .unknown。",
+    "Choice": "从申报人视角，.here 表示唯一选择由本人扣，.elsewhere 表示由另一适格人扣，.split 为同一患者拆给多人，.unknown 为选择未核。本人或配偶支出可由二者之一扣，未成年子女由其父母一方扣。",
+    "Evidence": "仅对拟由本人扣除的患者核验。.confirmed 已有充分佐证，.pending 暂缺或待核，.failed 限税务机关核查后仍不能提供充分佐证，不能仅因手头无纸质票据就填 .failed。",
+    "expenses": "Option (List Expense)，金额均为人民币分。用 .paid 年度 目录内自付额，或 .bill 年度 总额 目录外金额 医保报销额。后者仅限其余部分恰为目录内个人自付且各项不重叠。不能重复录入年度汇总与对应单据，数据不全传 none。"
+  },
+  "result": "some n 为按逐人限额和分配计算的本人本年度大病医疗可申报金额，单位分，尚未受本人可扣所得余额限制。none 表示超出范围、资料不足或冲突，不推断为零。仅在汇算时从相应所得扣除一次，不直接抵税。",
+  "mapping": [
+    "居民身份按个税法第一条另核。仅用于居民个人综合所得年度汇算，外籍居民须核实当年两项政策的唯一选择，不得年中更换。不得在工资预扣环节办理。",
+    "personal 和 accumulate 按医保系统归属年度汇总一位患者的目录内自付额。跨年或金额矛盾停止。目录外自费、医保已报销部分均不计入。deductible 对每人每年分别减15000元，正余额以80000元为限。",
+    "amountFor 按亲属关系和申报选择取本人份额。生父母、继父母、养父母，婚生、非婚生、继子女、养子女按法定范围核定。其他依法担任未成年人监护人者经核实可比照。关系不明、拆分申报或选择不明须停下核查。",
+    "combine 对本人、配偶和每名未成年子女分别计额后再求和，拒绝同一患者重复出现。年内不得把不同人的费用合并起扣。不同患者不共享一个8万元上限。",
+    "核对患者身份和关系、基本医保相关费用总额及目录内自付额。留存收费及医保报销票据原件或复印件、医保部门出具的年度清单等，自法定汇算清缴期结束后保存五年。待补证不出总额，核查后仍缺充分佐证则该患者不计。",
+    "2025年上海税务算例中夫妻各自目录内自付6万和10万元，由一方扣除4.5万与8万元，合计12.5万元。验证以身份、凭证和选择已确认为条件。"
+  ],
+  "boundary": "2022至2027是本版合并适用范围，大病医疗基本规则自2019年施行，2027年末是所引外籍政策的执行期限。未成年人资格、监护或婚姻变化、申报人资格、非标准报销项目、凭证真实性和跨家庭重复申报均须外部核实。同年经营所得与综合所得不可重复申报，经营所得路径另核。未计算税额、汇算退补、可用所得上限或申报期限例外。年度未扣完不得结转。",
+  "tests": [
+    "CN.PIT.Medical.belowThreshold",
+    "CN.PIT.Medical.betweenLimits",
+    "CN.PIT.Medical.atOrAboveCap",
+    "CN.PIT.Medical.individualCap",
+    "CN.PIT.Medical.onlyInCatalog",
+    "CN.PIT.Medical.yearMismatch",
+    "CN.PIT.Medical.onePatientTwoBills",
+    "CN.PIT.Medical.coupleIndependent",
+    "CN.PIT.Medical.twoCaps",
+    "CN.PIT.Medical.childChoice",
+    "CN.PIT.Medical.childCannotSplit",
+    "CN.PIT.Medical.pendingStopsTotal",
+    "CN.PIT.Medical.nonresidentOutside",
+    "CN.PIT.Medical.foreignElection",
+    "CN.PIT.Medical.shanghaiExample",
+    "CN.PIT.Medical.familyExample",
+    "CN.PIT.Medical.separateThresholds",
+    "CN.PIT.Medical.oneFen",
+    "CN.PIT.Medical.duplicateChild",
+    "CN.PIT.Medical.badBill",
+    "CN.PIT.Medical.deniedAfterReview",
+    "CN.PIT.Medical.excludedRelation",
+    "CN.PIT.Medical.unknownOrEmpty",
+    "CN.PIT.Medical.years"
+  ]
+}

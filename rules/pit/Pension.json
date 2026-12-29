@@ -1,0 +1,97 @@
+{
+  "id": "cn.pit.pension",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "个人养老金缴存税前扣除余额与领取单独计税（先行地区及全国实施）",
+  "effective_from": "2022-01-01",
+  "effective_to": "2026-12-31",
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "财政部 税务总局公告2022年第34号第一、二、六条，先行城市及原税延商业养老保险衔接",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202211/t464823.html"
+    ],
+    [
+      "财政部 税务总局公告2024年第21号第一、二、六条，全国范围递延纳税及先行地区衔接",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5237110/content.html"
+    ],
+    [
+      "《个人养老金实施办法》第八、九、二十六条，自然年度缴费上限与超限不予受理",
+      "https://jdjc.mof.gov.cn/fgzd/202211/t20221109_3850485.htm"
+    ],
+    [
+      "人社部中国就业网《个人养老金制度在先行城市（地区）启动实施》首段，2022年11月25日启动",
+      "https://chinajob.mohrss.gov.cn/c/2022-11-29/364938.shtml"
+    ],
+    [
+      "人社部发〔2024〕87号第一条第一、二项，全国实施时间与参加方式",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5236500/content.html"
+    ],
+    [
+      "湖南省人社厅《参加个人养老金，如何享受税收优惠？》缴费环节公开算例，作为复算对照",
+      "https://rst.hunan.gov.cn/rst/qta/202505/t20250513_33669584.html"
+    ]
+  ],
+  "keywords": [
+    "个人养老金",
+    "养老金缴费",
+    "养老金缴存",
+    "领取个人养老金",
+    "个人养老金账户",
+    "养老金扣除",
+    "养老金税前扣除",
+    "个人养老金资金账户",
+    "养老金个税",
+    "递延纳税",
+    "先行城市",
+    "税延养老",
+    "12000元",
+    "养老金领取",
+    "个人养老金抵税",
+    "养老金单独计税",
+    "2022年第34号",
+    "2024年第21号"
+  ],
+  "symbol": "CN.PIT.Pension.assess",
+  "fields": {
+    "date": "Nat，实际缴费或领取日 YYYYMMDD，限2022至2026年公历日期。累计缴费按最后一笔实际缴费日传入，逐笔核实当日有效资格。不能以汇算日、报告日替代。",
+    "pilot": "Option Bool。按当时基本养老保险参保情况、先行地区和平台记录核实是否适用先行制度，资格延续或转移需另核。不能只看户籍。2024年12月15日前未知传 none，此后不再依赖此项。",
+    "eligible": "Option Bool。已核实本人合法参加、涉案资金为普通个人养老金资金账户的合规缴费或获准领取，并适用该项国内税收政策时为 some true。实际参加与领取条件、跨地延续、扣除所得项目及有效凭证事实由外部核实。未知传 none。",
+    "event": "Event。缴费用 .contribution paidFen voucher usedFen，领取用 .withdrawal grossFen。两个分支均用分，结果性质不同，不能相加。",
+    "paidFen": "Option Nat，同一人自然年度内截至该日经核实的累计实际缴费分，不含账户投资收益、转移和往年余额。超限记录须查银行受理情况。不明传 none。",
+    "voucher": "Option Bool，个人养老金信息管理服务平台出具的有效扣除凭证或同步信息已核实为 some true，未知传 none。",
+    "usedFen": "Option Nat，已在本次计算中计入的同年同一缴费扣除分。若从头重算全年且基数尚未扣减此项，明确传 some 0。预扣与汇算同一扣除不重复累计，综合所得与经营所得不重复扣除。未知传 none。",
+    "grossFen": "Option Nat，按规定领取的单笔税前总额分，含随本次领取支付的收益，须为正数。不得填账户余额、税后到账额或仅收益额。未知传 none。"
+  },
+  "result": "Option Nat。缴费分支 some n 表示尚可计入扣除的额度分，未按所得余额截断，不能当成节税或退税额。领取分支 some n 表示该笔独立计算的个人所得税分。none 表示资料不足、条件不满足、输入冲突或超出支持范围，不能推断税额为零。",
+  "mapping": [
+    "第34号公告第一、六条及第21号公告第一、六条对应 taxCoverage。2022年1月1日起适用于先行地区，2024年1月1日起税收优惠扩至全国。36个先行地区自第21号公告发布日起统一依该公告执行，前后限额与税率相同。此函数仅标识税收覆盖范围。",
+    "先行启动信息与人社部发〔2024〕87号第一条对应 access。普通个人养老金账户自2022年11月25日先行，2024年12月15日起全国实施。assess 同时检查日期、税收范围、制度开放及外部资格，不能用税收追溯日期推定已可实际缴存。",
+    "两公告第一、二条及实施办法第八、九、二十六条对应 contribution。综合所得或经营所得凭证据实扣除，每人每自然年最多12000元，不按参与月份折算。超过上限银行不予受理，异常实缴须复核。以凭证实缴减同年已计入额，次年额度重新计算。",
+    "两公告第一、二条对应 withdrawal。领取额不并入综合所得，整笔单独按3%计税，归入工资薪金所得项目，由开户所在市的商业银行机构代扣代缴。投资环节计入该账户的收益暂不征税，未单设投资收益计算分支。"
+  ],
+  "boundary": "仅核对2022至2026年普通个人养老金资金账户。结束日为本版核验窗口，不表示政策到期。原个人税收递延型商业养老保险试点衔接另核，不用普通账户启用日期否定其政策。排除基本养老金、企业年金、职业年金、普通商业保险、继承和跨境特殊待遇。不判定参保、提前领取资格、扣除时点选择、所得分配、实际节税与补退税。年内多笔需先核同年凭证并去重。领取税款出现不足一分尾数时暂不作舍入。",
+  "tests": [
+    "CN.PIT.Pension.contributionTotal",
+    "CN.PIT.Pension.nationwideWithdrawal",
+    "CN.PIT.Pension.pilotTaxStart",
+    "CN.PIT.Pension.beforeLaunch",
+    "CN.PIT.Pension.firstPilotDay",
+    "CN.PIT.Pension.pilotWithdrawal",
+    "CN.PIT.Pension.outsidePilot",
+    "CN.PIT.Pension.nationwideTaxStart",
+    "CN.PIT.Pension.beforeExpansion",
+    "CN.PIT.Pension.expansionDay",
+    "CN.PIT.Pension.aboveCap",
+    "CN.PIT.Pension.partlyUsed",
+    "CN.PIT.Pension.exhausted",
+    "CN.PIT.Pension.noVoucher",
+    "CN.PIT.Pension.uncappedReceipt",
+    "CN.PIT.Pension.unclearEligibility",
+    "CN.PIT.Pension.inconsistentClaim",
+    "CN.PIT.Pension.unknownPilot",
+    "CN.PIT.Pension.fractionalTax",
+    "CN.PIT.Pension.badDate",
+    "CN.PIT.Pension.outsideWindow"
+  ]
+}

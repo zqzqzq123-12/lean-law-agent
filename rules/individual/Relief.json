@@ -1,0 +1,55 @@
+{
+  "id": "cn.ind.relief",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "六税两费减半的项目范围和叠加顺序",
+  "effective_from": "2023-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "财政部 税务总局公告2023年第12号第二、四条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+    ]
+  ],
+  "keywords": [
+    "六税两费",
+    "附加减半",
+    "减半征收",
+    "个体工商户",
+    "小规模纳税人",
+    "小型微利企业",
+    "城建税",
+    "城市维护建设税",
+    "教育费附加",
+    "水资源税",
+    "房产税",
+    "印花税",
+    "耕地占用税",
+    "资源税",
+    "城镇土地使用税"
+  ],
+  "symbol": "CN.Individual.Relief.payable",
+  "fields": {
+    "year": "所属年份 Nat，限2023至2027。",
+    "levy": "Levy，资源税（非水）、水资源税、城建税、房产税、城镇土地使用税、普通印花税、证券交易印花税、耕占税、教育费附加、地方教育附加或其他。",
+    "eligible": "Option Bool，核定是否属于增值税小规模纳税人、小型微利企业、个体工商户中任一类。",
+    "remainingFen": "Option Nat，本项适用其他减免后、本次减半之前的余额，分。"
+  },
+  "result": "返回本政策作用后的金额。未覆盖税目或已核定不符合资格时保留原余额。none 为缺证、期间不符或不足分。",
+  "mapping": [
+    "第二条列举六税两费，水资源税和证券交易印花税除外。",
+    "第四条准予叠加，按每项其他减免后的余额计算，仅减半一次。"
+  ],
+  "boundary": "不判断资格、不计算原始税额、优惠先后尚不清楚时停用。不得对已含本项优惠的结果重复减半。",
+  "tests": [
+    "CN.Individual.Relief.waterOutside",
+    "CN.Individual.Relief.unknownAmount",
+    "CN.Individual.Relief.urbanTax",
+    "CN.Individual.Relief.securitiesExcluded",
+    "CN.Individual.Relief.missedYear",
+    "CN.Individual.Relief.endYear",
+    "CN.Individual.Relief.oddFen",
+    "CN.Individual.Relief.eligibilityMissing"
+  ]
+}

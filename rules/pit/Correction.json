@@ -1,0 +1,121 @@
+{
+  "id": "cn.pit.correction",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民综合所得年度汇算更正后的税款本金差额与已核定期间的滞纳金试算",
+  "effective_from": "2022-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "国家税务总局公告2023年第3号第一、五、十项，2022年度汇算及退补税",
+      "https://www.chinatax.gov.cn/chinatax/n810341/n810765/c102408/202302/c5196128/content.html"
+    ],
+    [
+      "国家税务总局公告2024年第2号第一、五、六、十项，2023年度汇算、更正及退补税",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5221099/content.html"
+    ],
+    [
+      "《个人所得税综合所得汇算清缴管理办法》第三至八、二十一至二十九、三十七条，国家税务总局令第57号，自2025年2月26日起施行",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100011/c5238560/content.html"
+    ],
+    [
+      "《税收征收管理法》第三十一、三十二、五十一、五十二条，缴纳、加收、退还、追征及例外",
+      "https://shanxi.chinatax.gov.cn/zcfg/detail/sx-11400-3815-1698071"
+    ],
+    [
+      "《税收征收管理法实施细则》第七十五、八十至八十三、一百零九条，滞纳起止及期限核实",
+      "https://www.chinatax.gov.cn/chinatax/n810214/c102374/c102377/c102378/c3575330/content.html"
+    ],
+    [
+      "国家税务总局公告2012年第25号，主管税务机关开具缴税凭证的1元以下税款和滞纳金处理",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5195170/content.html"
+    ],
+    [
+      "《个人所得税综合所得汇算清缴提示案例》案例二，申请退税300元因银行卡校验未通过而未成功",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcjd/202502/t475330.html"
+    ],
+    [
+      "《重庆税务公布个人所得税合规申报典型案例》案例三，2023年度更正及补缴结果，未列金额明细",
+      "https://www.chinatax.gov.cn/chinatax/c103110/c5250600/content.html"
+    ],
+    [
+      "天津税务公开文书，2018年10月增值税滞纳金实例，仅交叉核验计日和算术，不作个税舍入规则",
+      "https://tianjin.chinatax.gov.cn/11200000000/0100/010014/20220415152913083.shtml"
+    ]
+  ],
+  "keywords": [
+    "个税更正",
+    "更正申报",
+    "更正汇算",
+    "更正后",
+    "更正退税",
+    "综合所得汇算更正",
+    "已退款",
+    "已退税额",
+    "实际退库",
+    "退税失败",
+    "退税申请",
+    "补缴税款",
+    "多退少缴",
+    "实补",
+    "已补税",
+    "未办理汇算",
+    "汇算差额",
+    "应退税额",
+    "应补税额",
+    "滞纳金",
+    "滞纳天数",
+    "万分之五",
+    "重庆典型案例三",
+    "年度汇算",
+    "税收征管法第三十二条"
+  ],
+  "symbol": "CN.PIT.Correction.balance",
+  "fields": {
+    "year": "Nat，取得综合所得的公历年。适用2022至2026年度，不能用原申报年、更正年或公告发布日期替代。申报和收付应处于同一税款所属期。",
+    "resident": "Option Bool，已核定该所得年度为居民个人填 some true。非居民或身份不明均暂停。只处理普通境内综合所得。",
+    "finalTax": "Option Nat，更正后全年最终应纳税额，人民币分。应先核定税基和适用减免。不能传入撤销的扣除数、原申报税额或应补数。",
+    "prepaid": "Option Nat，当年已预缴及已扣缴税款合计，人民币分，按同一口径核准。不包括历次年度汇算补缴和退款，不得使用已扣减退库的净数。",
+    "history": "Option History。none 表示记录未查。some .unfiled 限已核实未办且无历次汇算补退。已申报用 some (.filed declared paid refunded)，未发生的实补或实退必须有明确依据才传 some 0，未知传 none。",
+    "declared": "Option Int，原申报表应补为正、应退为负，单位分。只供对照，可未知。原申报数或退税申请数不能替代实缴、退库。",
+    "paid, refunded": "两个 Option Nat，各为截至本次更正前同一年度历次汇算实际补缴入库、实际退库的税款本金合计，人民币分。按税务收付明细、完税凭证、退库结果核对，剔除滞纳金、罚款、利息及冲正。退库失败、未申请或仍在审核不得按应退数计入，状态不确定保留未知。",
+    "lateFee year confirmed principal deadline first paidOn": "单独调用，返回 Option Nat，人民币分。confirmed 为 Option Bool，仅已核定居民普通汇算、确须计征、税款期限及顺延、责任归属、追征期、计征本金、单段无变动和实际起止日时取 some true。其余均不试算。",
+    "principal": "Option Nat，该段已查明确实滞纳的本金，人民币分。不得把全年税额、原申请退税额或当前补税差额直接当作计征本金。不得由发现时间反推。",
+    "deadline, first, paidOn": "各为 Option Nat，公历 YYYYMMDD。依次是实际适用的缴纳期限最后一日、已确认的起算日、实际缴清该笔本金之日。仅知年月、提醒日、申报日或政策一般截止日不能填入。"
+  },
+  "result": "balance 返回 Option Int，单位分。正为尚差本金，负为尚多缴本金，零为持平。仅为结算差额，另核免办、退税申请、期限、抵欠及实际征退。lateFee 仅在独立证据齐全时返回滞纳金试算额，不并入本金。none 表示不能确定或超出范围，不得解读为零。",
+  "mapping": [
+    "2022和2023所得年按各年度公告第一、五、十项复核。2024年度起普通汇算按办理时有效的第57号令复核。旧年度更正还需查实际办理日期及届时程序，不能用后来的门槛倒推旧年义务。",
+    "先算更正后的最终应纳税额减去平时预缴。依据实际入库和退库记录，再减历次实补、加历次实退。这是同一税款本金的收付核对等式。仅有申报或申请无法证明已收付，累计退库超过累计税款入库时须查明口径。",
+    "征管法第三十二、五十二条及细则第七十五条。期满次日为首日，实缴日计入。核对日序、闰年及起止关系，滞纳金按恒定滞纳本金乘实际日数乘万分之五。程序只接受普通期限不早于次年6月30日的情形，具体顺延及延期另核。首违不罚本身不能证明免滞纳金。",
+    "按整个已核定期间计至分，非整分不自行舍入。缴税凭证小额处理需另核，试算本金或滞纳金不超过100分即暂停。天津文书列增值税28137.94元、12天、滞纳金168.83元，精确乘积168.82764元，仅核验日数和余数。",
+    "提示案例二的300元只作申请数。重庆案例三为2023年取得证书、2024年办理汇算、2026年自查后更正，通报仅能确认已补税及缴纳滞纳金，无法推定原退库记录、补税数或滞纳天数。"
+  ],
+  "boundary": "2022至2026年为核验范围，不表示政策到期。只核对同年度普通境内综合所得的税款本金，未完结年度限条件测算。不处理跨年抵缴、境外抵免、税局错退责任归属、免办认定、多段变动本金、未缴清估算、处罚、追征期限判断或特殊延期裁量。单独的 reconcile、overdueDays 和 exactFee 仅作算术辅助，不得跳过年度、资格及适用性检查。除注明出处的案例外数字均为人工测试。",
+  "tests": [
+    "CN.PIT.Correction.unfiledBalance",
+    "CN.PIT.Correction.declarationIndependent",
+    "CN.PIT.Correction.clearedCash",
+    "CN.PIT.Correction.unknownRefund",
+    "CN.PIT.Correction.unknownPayment",
+    "CN.PIT.Correction.excessRefund",
+    "CN.PIT.Correction.feeNeedsConfirmation",
+    "CN.PIT.Correction.fractionalFee",
+    "CN.PIT.Correction.failedRequest",
+    "CN.PIT.Correction.returnedTooMuch",
+    "CN.PIT.Correction.noRefundYet",
+    "CN.PIT.Correction.partialPayment",
+    "CN.PIT.Correction.paidTooMuch",
+    "CN.PIT.Correction.successiveChanges",
+    "CN.PIT.Correction.earlierUnfiled",
+    "CN.PIT.Correction.insufficientCaseFigures",
+    "CN.PIT.Correction.historyUnknown",
+    "CN.PIT.Correction.periodAndStatus",
+    "CN.PIT.Correction.paidOnFirstDay",
+    "CN.PIT.Correction.leapWindow",
+    "CN.PIT.Correction.invalidDates",
+    "CN.PIT.Correction.smallOrFractional",
+    "CN.PIT.Correction.tianjinArithmetic"
+  ]
+}

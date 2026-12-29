@@ -1,0 +1,60 @@
+{
+  "id": "cn.ind.subject",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "自然人、个人独资、合伙企业与公司的所得税归属",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "企业所得税法第一条",
+      "https://gtm-cn-2r42yzjvn0s.jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1724.html"
+    ],
+    [
+      "财税〔2008〕159号第二至五条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203416/content.html"
+    ],
+    [
+      "个人所得税法第二、三条",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "个人所得税法实施条例第六条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194444/content.html"
+    ]
+  ],
+  "keywords": [
+    "企业所得税",
+    "合伙企业",
+    "个人独资",
+    "一人公司",
+    "合伙人",
+    "股东",
+    "个体户",
+    "个体工商户",
+    "有限公司",
+    "先分后税",
+    "经营主体"
+  ],
+  "symbol": "CN.Individual.Subject.route",
+  "fields": {
+    "form": "Form，境内主体的登记类型，以营业执照及登记记录为准。自然人、个体、个人独资、合伙、公司或未知。",
+    "naturalPartner": "Option Bool，仅在合法境内合伙企业下核定指定合伙人。some true 为自然人，some false 为法人或其他组织，未核为 none。"
+  },
+  "result": "personalReview 转入个人所得税规则。partnerCIT 由法人或其他组织合伙人审查企业所得税。companyCIT 公司自身所得单独审查。unresolved 需查登记或合伙人身份。",
+  "mapping": [
+    "企业所得税法第一条排除个人独资企业、合伙企业本身。一人有限责任公司与个人独资企业的法律形式有别。",
+    "财税〔2008〕159号按合伙人分别处理，按规定先分后税。个人股东取得分红另审个税，不能把公司的收入直接记入个人名下。"
+  ],
+  "boundary": "仅识别境内主体及合伙人所得税路径，不计算分配比例、应缴额、实际分红、扣缴或税收协定。使用2019年起组合口径，需查核适用年度。",
+  "tests": [
+    "CN.Individual.Subject.companyIndependent",
+    "CN.Individual.Subject.soleIndependent",
+    "CN.Individual.Subject.naturalPartner",
+    "CN.Individual.Subject.legalPartner",
+    "CN.Individual.Subject.partnerUnknown",
+    "CN.Individual.Subject.noGuess",
+    "CN.Individual.Subject.individualTrade"
+  ]
+}

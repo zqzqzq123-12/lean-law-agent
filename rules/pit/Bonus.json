@@ -1,0 +1,51 @@
+{
+  "id": "cn.pit.bonus",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人全年一次性奖金单独计税与并入综合所得的年度总税额比较",
+  "effective_from": "2024-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    ["《财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告》（财政部 税务总局公告2023年第30号）第一至三条及附件", "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html"],
+    ["财政部 税务总局公告2023年第30号附件《按月换算后的综合所得税率表》", "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/5211524/files/%E6%8C%89%E6%9C%88%E6%8D%A2%E7%AE%97%E5%90%8E%E7%9A%84%E7%BB%BC%E5%90%88%E6%89%80%E5%BE%97%E7%A8%8E%E7%8E%87%E8%A1%A8.pdf#page=1"],
+    ["《国家税务总局关于调整个人取得全年一次性奖金等计算征收个人所得税方法问题的通知》（国税发〔2005〕9号）第一、三、五条及第二条废止注释", "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5193660/content.html"],
+    ["《中华人民共和国个人所得税法》第一、二、三、六、十一条及税率表一", "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"],
+    ["《个人所得税综合所得汇算清缴管理办法》（国家税务总局令第57号）第三、四条，自2025年2月26日施行，辅助核对年度计算口径", "https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/grsds/202502/t475327.html"],
+    ["广东税务综合所得年适用税率表与速算扣除数，PDF 第21页", "https://guangdong.chinatax.gov.cn/gdsw/sszc123/2026-12/04/7f1fee10ced74f71abdd263049462de8/files/96958eaca2e542c3b5a3f1291d82d623.pdf#page=21"]
+  ],
+  "keywords": ["年终奖", "全年一次性奖金", "年终奖金", "奖金单独计税", "并入综合所得", "合并计税", "单独计税", "36,000", "36000", "临界点", "年终奖个税", "奖金计税方式", "奖金怎么计税", "奖金选择计税", "按月换算", "全年一次性奖金个人所得税", "2023年第30号"],
+  "symbol": "CN.PIT.Bonus.compareTax",
+  "fields": {
+    "year": "Nat，实际取得奖金的公历纳税年度。本版选择覆盖 2024 至 2027 年，两端均含。",
+    "resident": "Option Bool，经外部核实的该年度中国个税居民身份。可以接同年 CN.PIT.residentStatus 的结果。未知传 none。",
+    "eligible": "Option Bool，已查明本笔符合全年一次性奖金条件，且当年本人没有对另一笔使用单独计税时传 some true。未核实传 none，不符合传 some false。",
+    "otherIncomeFen": "Option Nat，分。排除本笔奖金的全年综合所得收入额，已按所得种类换算且剔除免税收入，尚未减 6 万元或其他扣除。不得传已归零的应纳税所得额。未知传 none。",
+    "extraDeductionsFen": "Option Nat，分。两方案均适用的专项扣除、专项附加扣除及依法确定的其他扣除合计额度，未按剩余收入截断，不含 6 万元。确认为零才传 some 0，未知传 none。",
+    "bonusFen": "Option Nat，分。由本人负担税款的一笔含税全年一次性奖金，须大于零。未知传 none。"
+  },
+  "result": "some (单独方案总税额分, 并入方案总税额分)。两数均只含本笔奖金和该年综合所得，未减减免、抵免及预缴。较小者在这个范围内税额较低，相等则持平。none 表示条件不满足、信息不足、超出版本范围或需核实不足一分的处理，不能据此判断方案优劣。",
+  "mapping": [
+    "第30号公告第一至三条及国税发〔2005〕9号第一、三、五条对应 compareTax 的 year、resident、eligible。登记起日为本模块选定的年度下界。结束日为公告执行期限。资格和每人每年限用一次由外部核定，季度奖等不自动适用。旧第二条自2019年起废止，不从单独计税的奖金中减发放月工资与费用的差额。",
+    "第30号公告第一条及月表对应 bracket 和 bonusTax100。奖金与月档上限的 12 倍比较，等号归低档。整笔奖金乘对应百分比，减一次月速算扣除数。月速算扣除数依次为 0、210、1410、2660、4410、7160、15160 元。",
+    "个税法第三、六条与税率表一对应 annualTax100。年档税率为 3%、10%、20%、25%、30%、35%、45%，年速算扣除数为 0、2520、16920、31920、52920、85920、181920 元，各为月表的 12 倍。",
+    "个税法第二、六、十一条及第30号公告第二条对应 compareTax。单独方案对其他收入减 6 万和额外扣除后的非负余额算年税，再加奖金税。并入方案先把奖金加到其他收入，再减去同一扣除总额，对非负余额算年税。这样保留未用足的扣除。",
+    "内部按百分之一分精确计算。其他综合所得税、单独奖金税和并入后的年税中任一项含不足一分的尾数即返回 none，不擅自设定申报舍入规则。"
+  ],
+  "boundary": "仅对可以完整减除 6 万元的居民个人，在两方案扣除口径相同时试算一笔已核定合规的境内奖金。未完成年度数据只能作假设试算。未判断居民身份、奖金性质、扣除资格及分配，不支持多笔奖金择优、雇主负担税款、境外所得、股权激励、捐赠限额及随方案而变的扣除、经营所得分摊、税收协定或其他特殊计税。结果不含税额减免、抵免、代扣预缴、补退税和申报义务。辅助算式不检查适用性，个案须调用 compareTax。后续年度应复核政策变化。",
+  "tests": [
+    "CN.PIT.Bonus.firstBracketTie",
+    "CN.PIT.Bonus.coveredByDeductions",
+    "CN.PIT.Bonus.unusedAllowance",
+    "CN.PIT.Bonus.deductionTie",
+    "CN.PIT.Bonus.separateLower",
+    "CN.PIT.Bonus.atThreshold",
+    "CN.PIT.Bonus.overThreshold",
+    "CN.PIT.Bonus.oneFenOver",
+    "CN.PIT.Bonus.fractionalTax",
+    "CN.PIT.Bonus.missingDeduction",
+    "CN.PIT.Bonus.ineligible",
+    "CN.PIT.Bonus.nonresident",
+    "CN.PIT.Bonus.expired"
+  ]
+}

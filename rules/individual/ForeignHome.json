@@ -1,0 +1,86 @@
+{
+  "id": "cn.ind.foreign_home",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人直接出售境外不动产的所得来源、分人计税和抵免前税额",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一、二条，第三条第三项，第六条第一款第五项，第七、十二条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "《中华人民共和国个人所得税法实施条例》第三、四、六、十六至十八、二十至二十二、三十二条",
+      "https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3963364/content.html"
+    ],
+    [
+      "《关于境外所得有关个人所得税政策的公告》（财政部、税务总局公告2020年第3号）第一条第七项、第二条第三项、第三条、第四条第五项、第六、九、十、十四条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207136/content.html"
+    ],
+    [
+      "《关于在中国境内无住所的个人居住时间判定标准的公告》（财政部、税务总局公告2019年第34号）第一至三条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html"
+    ]
+  ],
+  "keywords": [
+    "境外房产",
+    "海外房产",
+    "海外卖房",
+    "境外卖房",
+    "出售境外住房",
+    "国外卖房",
+    "境外不动产",
+    "境外房屋",
+    "境外财产转让",
+    "转让境外房产",
+    "境外售房",
+    "卖掉国外的房子",
+    "境外房产转让",
+    "外国房产",
+    "境外房子"
+  ],
+  "symbol": "CN.Individual.ForeignHome.assess",
+  "fields": {
+    "year": "Nat，中国所得所属年度，自2019年起。纳税年度与收款、申报年度分开核定。",
+    "direct": "Option Bool，实际交易为自然人直接转让其名下不动产。股权、信托受益权等间接转让不在范围。",
+    "abroad": "Option Bool，房屋等不动产的实际坐落地在中国境外。依据产权登记和合同，不以买方身份、币种或银行账户判断。",
+    "resident": "Option Bool，按本年税收住所和合规居住天数核实的居民个人身份。与 cn.ind.overseas_scope 使用同一输入。",
+    "inScope": "Option Bool，取同一年度同一人的 CN.Individual.OverseasScope.assess 返回值。已确认居民时，some true 为按国内法纳入征税范围，some false 为已核豁免。未核为 none。不得仅凭国籍、境外售房或收款地点判定。",
+    "ordinary": "Option Bool，已核对本次直接转让适用通常据实征税口径，排除协定另行限制、房屋特殊优惠、经营性开发、特殊核定、赠与等。无住所境外所得豁免由 inScope 单独审查。",
+    "price": "Entry，按中国规则核定并折合人民币分的一次转让收入额。个人金额用 .personal 分值，整体额按核定比例分配用 .shared 整体分值 分子 分母，未明用 .unknown。零对价另核。",
+    "cost": "Entry，按凭证确定或由主管税务机关核定的本人财产原值。建筑物看建造费或购进价格以及其他有关费用。原值凭证不完整且尚未核定用 .unknown。",
+    "fees": "Entry，卖出时按规定可扣的有关税费。已确认无费用才用 .personal 0。外币项目先核适用折算口径，不能将拟作所得税抵免的同一税款重复冲减。"
+  },
+  "result": "Result 的 .amount base tax 分别给出本次个人应纳税所得额与抵免前中国税额，单位均为分。.exempt 表示已核居民境外所得豁免，.fractional base 表示税额待核舍入，.pending 表示必要条件、金额、比例或分配精度待核，.outside 表示本模块不适用。taxBeforeCredit 仅从 .amount 提取税额。",
+  "mapping": [
+    "foreignSource year direct abroad 根据直接转让的不动产坐落地判定来源。将该结果传入 cn.ind.overseas_scope。无住所居民需另核以前六个年度、单次离境、实际支付主体、备案。只从海外汇至中国不能推断境外支付人。",
+    "已确认适用时，按一名自然人的一次转让核算。每笔金额独立核定，收入、原值、费用可采用不同的已证实分配比例。不得默认与产权份额相同，也不得对个人自身金额再分配。分母须为正、分子须在1与分母之间、结果须为整分。",
+    "单次转让收入减去原值和合理费用。正余额按20%计税，不足零按本次无正收益处理。与境内收入或其他转让不合并，不用境外缴税金额直接冲减。",
+    "将 taxBeforeCredit 的确定值按同一人、同一来源国（地区）、同一年度与其他已核分类税额相加，作为 cn.ind.foreign_credit 的 Local.classifiedTax。尚未核实的项目不能填零。境外实缴和以前年度余额另核，免税所得负担的境外税额不参加抵免。"
+  ],
+  "boundary": "仅限2019年度起中国居民个人直接出售境外不动产的普通情形。税收居民、无住所豁免、权属与所得归属、原值、各项分配、税收协定、币种折算和可扣税费均需核实。原值不明时先取主管机关核定值。不判断境内售房、持有期优惠、境外当地税制、分期交易、登记转移争议和最终应补退金额。",
+  "tests": [
+    "CN.Individual.ForeignHome.situsControls",
+    "CN.Individual.ForeignHome.indirectNotDecided",
+    "CN.Individual.ForeignHome.personalNotProratedAgain",
+    "CN.Individual.ForeignHome.unknownCost",
+    "CN.Individual.ForeignHome.noPositiveGain",
+    "CN.Individual.ForeignHome.exactFifth",
+    "CN.Individual.ForeignHome.taxIdentity",
+    "CN.Individual.ForeignHome.scopeNeeded",
+    "CN.Individual.ForeignHome.reliefConfirmed",
+    "CN.Individual.ForeignHome.exemptCannotSupplyCredit",
+    "CN.Individual.ForeignHome.validSale",
+    "CN.Individual.ForeignHome.differentShares",
+    "CN.Individual.ForeignHome.badShares",
+    "CN.Individual.ForeignHome.fractionalTax",
+    "CN.Individual.ForeignHome.missingFees",
+    "CN.Individual.ForeignHome.domesticNotIncluded",
+    "CN.Individual.ForeignHome.nonresidentNotIncluded",
+    "CN.Individual.ForeignHome.incompleteStatus",
+    "CN.Individual.ForeignHome.noSpecialTreatment",
+    "CN.Individual.ForeignHome.scopeDate"
+  ]
+}

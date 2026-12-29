@@ -1,0 +1,98 @@
+{
+  "id": "cn.ind.vat",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "境内自然人及小规模个体工商户增值税起征点、简易计税、单位扣缴与城市维护建设税",
+  "effective_from": "2026-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国增值税法》第三至九、十一至十五、十七、十八、二十三、二十四、二十六至二十八、三十、三十八条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html"
+    ],
+    [
+      "《中华人民共和国增值税法实施条例》（国务院令第826号）第三、四、六、七、十六、二十六、三十五至三十七、四十三、四十四、五十四条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html"
+    ],
+    [
+      "《财政部 税务总局关于增值税法施行后增值税优惠政策衔接事项的公告》（2026年第10号）第一条、第二条第（一）项第1点、第三条第（三）项第6点",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+    ],
+    [
+      "《国家税务总局关于起征点标准等增值税征管事项的公告》（2026年第4号）第一至五条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html"
+    ],
+    [
+      "财政部 税务总局公告2026年第28号所附《境内单位代扣代缴自然人增值税管理办法》第一至六、十四、十五条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5252181/content.html"
+    ],
+    [
+      "《境内单位代扣代缴自然人增值税管理办法》附件全文（广东省税务局）",
+      "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2026-09/07/fc40891db31648e584c3ed1a5c023381/files/8316fdf3022b4079849b0c26d197b48f.pdf"
+    ],
+    [
+      "国家税务总局《境内单位代扣代缴自然人增值税政策即问即答》第10、12、15至17、20至25问",
+      "https://www.chinatax.gov.cn/chinatax/c102414/c5253526/5253526/files/%E5%A2%83%E5%86%85%E5%8D%95%E4%BD%8D%E4%BB%A3%E6%89%A3%E4%BB%A3%E7%BC%B4%E8%87%AA%E7%84%B6%E4%BA%BA%E5%A2%9E%E5%80%BC%E7%A8%8E%E6%94%BF%E7%AD%96%E5%8D%B3%E9%97%AE%E5%8D%B3%E7%AD%94-20261113161625338.pdf"
+    ],
+    [
+      "《中华人民共和国城市维护建设税法》第一至五、七、八、十一条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+    ],
+    [
+      "《财政部 税务总局关于城市维护建设税计税依据确定办法等事项的公告》（2021年第28号）第一条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5194989/content.html"
+    ],
+    [
+      "《国家税务总局关于城市维护建设税征收管理有关事项的公告》（2021年第26号）第一至六、八条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194992/content.html"
+    ],
+    [
+      "《财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告》（2023年第12号）第二、四条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+    ]
+  ],
+  "keywords": [
+    "增值税", "增值税法", "VAT", "起征点", "自然人增值税", "外籍个人增值税", "个体户", "个体工商户",
+    "小规模", "简易计税", "按次", "按期", "按日", "按月", "按季", "月销售额", "1000元", "10万元", "30万元",
+    "3%减按1%", "减按1%", "放弃免税", "专票", "自产农产品", "自用物品", "平台代办", "代开",
+    "单位扣缴", "代扣代缴增值税", "七类服务", "2026年第28号", "2026年第10号", "2026年第4号",
+    "城建税", "城市维护建设税", "六税两费", "进口货物", "增值税附加"
+  ],
+  "symbol": "CN.Individual.Vat.assess",
+  "fields": {
+    "year": "Nat，纳税义务所属公历年，限2026、2027年。与申报年度分开。",
+    "seller": "Seller，natural 为已认定的境内自然人，smallBusiness 为已确认适用小规模简易计税的境内个体工商户。generalBusiness 一般纳税人个体户、overseas 境外主体、unknown 身份待核均停止。不按国籍推定，外籍个人符合境内条件同样适用。",
+    "period": "Period，day 为按次按日合并，naturalMonthly 为自然人依法适用月标准，month、quarter 为个体工商户经核定的月、季，unknown 待核。按次个体户也须核实适用条件。",
+    "sales": "Sales，net [金额明细] 是该日、月或季同一主体全部已核实的不含增值税销售额，以人民币分计。仅适用一种交易待遇，明细无遗漏和重复。差额征税须先依规定扣除并换算。gross 金额为含税价，incomplete 代表未知、未满期或不完整，两者及空表均不计算。",
+    "treatment": "Treatment，ordinary 为全部适用普通简易征收且未放弃优惠，waiveExemption 为未达点仅放弃免税，waiveReduction 为已达点放弃减税，waiveBoth 为未达点两项均放弃。须先核实有效选择和专票条件。ownUsed 为自然人销售自己使用过的物品，selfProducedFarm 为符合条件的农业生产者销售自产初级农产品，均须确认未放弃免税。realEstate 为销售或出租不动产，landRight 为转让土地使用权，mixed 为混合待遇或部分放弃，unknown 为待核，均停止。",
+    "month": "withholding 的 Nat 参数，符合规定交易发生月，1至12。发生、收款等时点跨政策边界且归属未确认时停止。",
+    "payment": "Payment，仅用于 withholding。coveredUnpaid 表示同一境内单位作为购买方支付规定七类服务价款、无免税或已缴情形。coveredExempt、coveredAlreadyPaid 分别指该批交易全部免征或已经缴清。outside 表示确认不属该办法，unknown 表示待核。不同待遇并存时先另核。",
+    "singleBuyerDay": "Sales，仅用于 withholding。限同一自然人与同一购买单位当次（日）全部符合规定服务的不含税销售额，单位分。免税或已缴足时无需依金额判断是否仍申报。",
+    "place": "Place，city、countyOrTown、other 分别为核定所在地在市区、县城或镇、三者以外，unknown 为待核。按省级规定及当期行政区划查明。",
+    "source": "TaxSource，domestic vat consumption 表示该地点当期已按法定口径确认的境内简易计税增值税额、消费税额，均为直接减免后人民币分。无消费税须查明才填0。importedGoods 指仅进口货物，offshoreServicesOrIntangibles 指仅境外单位或个人向境内销售劳务、服务、无形资产，unknown 为待核。混合来源先分离排除项。",
+    "otherCityRelief": "Option Nat，分，城建税先行适用的其他优惠合计，明确无其他优惠才填 some 0。不得包含六税两费本次减半，也不得重复扣两税本身的减免。"
+  },
+  "result": "assess year seller period sales treatment 返回 some (起征点分, 合计销售额分, 实征百分数, 税额分选项)。0表示免征，不作零税率。withholding year month seller period payment singleBuyerDay 返回 some outsideMeasure、reportOnly 或 withholdAndReport，依次表示本办法不适用、仍应扣缴申报但无需代扣、支付时应扣并申报。cityBase source 为本来源计入城建税的金额。cityTax year seller place source otherCityRelief 返回 some (税基分, 法定百分数, 已减半税额分选项)。税额选项 none 表示有分以下尾数，须另核舍入。所有外层 none 均表示事实不足、矛盾或超出范围。",
+  "mapping": [
+    "增值税法第三至九条及实施条例第三、七、三十六条区分自然人和个体工商户。自然人属小规模。个体户须核查年应征销售额500万元标准及一般纳税人登记、生效时间等，不凭单笔金额推定。受雇取得工资薪金的服务和存款利息不计入应税交易。境外主体依第十五条另核。",
+    "第4号公告第二、三条决定自然人期间。除法定例外外按次，同日多笔合计。取得规定的2025年8月8日起新发行债券利息、出租不动产，或平台服务、反向开票报废产品、保险代理及比照行业符合代办条件并实际代办等，按当月全部应税交易判断。一次收取利息或租金应先按对应期月均分摊。另查总局规定的其他情形。个体工商户依增值税法第三十条和条例第四十三条核定期间。",
+    "第10号公告第一条及增值税法第二十三条对应 threshold 和 assess。每次（日）1000元、月10万元、季30万元。普通适用者仅严格小于时免征，等于或超过即按全部销售额计。第七、十七、十八条及条例第十六条要求使用人民币不含税口径。不可把含税价直接与起征点比较。",
+    "增值税法第十一、十四、二十六、二十七条及第10号公告第三条第（三）项第6点对应 chargePercent。2026至2027年范围内按3%减按1%，销售或出租不动产、转让土地使用权不能套用。第4号公告第一、四条允许全部或部分放弃免税、减税，适用减税按1%开票。部分放弃或兼营不得拆散整体起征点，本版暂停另核。",
+    "增值税法第二十四条第一款第一、三项及条例第二十六条对应 selfProducedFarm、ownUsed。核实直接种植、收割、饲养、捕捞和初级农产品范围，外购及外购后加工不套自产免税。个体户经营资产不得套自然人自用物品免税。",
+    "条例第三十五、四十四条及2026年第28号公告附件对应 withholding。2026年11月1日起按次境内自然人向境内购买单位提供研发、软件、设计、咨询、广播影视节目（作品）制作、文化、教育服务，按单一扣缴义务人同日规定服务合计判断，达到1000元且未免未缴时支付环节代扣并一并扣缴附加。未达、免征或已缴足仍申报。单位次月起十五日内办理。月标准自然人及合规平台代办不适用。2026年前十个月按办法第十五条自行申报。已征、已扣与个人当日全部交易另行核对，避免重缴或漏报。",
+    "城建税法第二至五条及2021年第28、26号公告对应 cityBase 和 cityTax。依法实际缴纳的两税排除进口及指定境外销售，直接减免已扣，先征后返、先征后退、即征即退不得当作直接减免。涉及加计免抵或扣除留抵退税等一般计税调整另核。税基按所在地乘7%、5%、1%，先减其他城建税优惠，再按2023年第12号公告第二、四条减半。此结果不得再调用 cn.ind.relief 减半。"
+  ],
+  "boundary": "有效区间取起征点及减按1%政策交集，不说明上位法到期。只处理境内自然人及小规模简易计税个体户的同待遇完整期间。一般计税、出口跨境、房地产及土地使用权计税、混合项目、部分放弃、预缴、核定征收、退补税和舍入规则均另核。主体、地点、交易性质、免税条件、代办与扣缴身份、专票选择及归属期间由外部核实。扣缴仅判断2026年第28号办法下义务，不计算个人全年待补金额。城建税仅处理已核准两税口径并适用六税两费减半者，不含教育费附加、地方教育附加。不得用增值税试算值自动代替城建税计税依据。",
+  "tests": [
+    "CN.Individual.Vat.belowExempt", "CN.Individual.Vat.reachedReduced",
+    "CN.Individual.Vat.noSubjectNoThreshold", "CN.Individual.Vat.grossStops",
+    "CN.Individual.Vat.bothTaxesCount", "CN.Individual.Vat.paidRequiresReport",
+    "CN.Individual.Vat.dailyBelow", "CN.Individual.Vat.combineDay",
+    "CN.Individual.Vat.fullAmount", "CN.Individual.Vat.exactQuarter",
+    "CN.Individual.Vat.monthlyException", "CN.Individual.Vat.noRounding",
+    "CN.Individual.Vat.waived", "CN.Individual.Vat.usedGoods", "CN.Individual.Vat.scopeStops",
+    "CN.Individual.Vat.withholdingChange", "CN.Individual.Vat.excludedAmounts",
+    "CN.Individual.Vat.cityRates", "CN.Individual.Vat.stackedCityRelief"
+  ]
+}

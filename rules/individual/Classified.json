@@ -1,0 +1,93 @@
+{
+  "id": "cn.ind.classified",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "个人利息股息红利、财产租赁、财产转让和偶然所得按次计税",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第二至四条、第六条、第十二条、第十八条",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "《中华人民共和国个人所得税法实施条例》第六、十四、十六至十八条",
+      "https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3963364/content.html"
+    ],
+    [
+      "《征收个人所得税若干问题的规定》（国税发〔1994〕089号，2016年修正）第六条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100011/c5216297/content.html"
+    ],
+    [
+      "国税函〔2009〕639号第一至三条，转租成本及扣除次序",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194098/content.html"
+    ],
+    [
+      "《关于个人转租房屋取得收入征收个人所得税问题解读稿》，以先行扣除后的余额判断费用标准",
+      "https://shanghai.chinatax.gov.cn/tax/zcfw/zcjd/200912/t291158.html"
+    ],
+    [
+      "财税〔2008〕24号第二条第一项，个人出租住房减按10%计征个人所得税",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203346/content.html"
+    ],
+    [
+      "财税〔2016〕43号第四、五条，房屋转让与出租所得的增值税口径",
+      "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2016-04/27/content_4de1d76792144cd7840f0a8333a5fe3f.shtml"
+    ]
+  ],
+  "keywords": [
+    "分类所得",
+    "利息",
+    "股息",
+    "红利",
+    "利息股息红利",
+    "分红",
+    "财产租赁",
+    "租金",
+    "个人出租住房",
+    "出租房屋",
+    "转租",
+    "修缮费",
+    "财产转让",
+    "财产原值",
+    "偶然所得",
+    "中奖",
+    "按次计税"
+  ],
+  "symbol": "CN.Individual.Classified.assess",
+  "fields": {
+    "year": "Nat，所得所属年度，自2019年起，需核对当年规则。",
+    "ordinary": "Option Bool，仅已确认中国境内应税、按次归属及金额、据实征收、已排除免税或特殊处理（下列住房10%除外）时为 some true。未核为 none，不适用为 some false。",
+    "item": "Item，金额项均为 Option Nat，人民币分，未知必须填 none，确认为零才填 some 0。按指定自然人逐次输入。",
+    "item.investment": ".investment payment，利息、股息、红利一次支付的应税收入。",
+    "item.windfall": ".windfall receipt，每次取得的普通应税偶然所得收入。",
+    "item.transfer": ".transfer income cost fees，一次转让应税收入、经凭证或主管机关核定的原值及已准予扣除的合理费用。",
+    "item.rent": ".rent housing income taxes headRent repairs。housing 为 Option Bool，some true 已核实适用个人出租住房10%，some false 为其他普通租赁20%。其后依次为一月应税租赁收入、可扣税费、凭合同和合法支付凭据准予扣除的转租成本、凭证核定当次准予使用的修缮费用（含可用结转，每次最多800元）。"
+  },
+  "result": "some (base, tax) 为本次应纳税所得额及税额，均为人民币分。none 表示适用性或事实未核、金额须另核舍入或超出本模型，不能按零计。",
+  "mapping": [
+    "利息、股息、红利按支付时一次，偶然所得按每次取得，分别以当次应税收入全额乘20%。",
+    "财产转让以一次收入扣原值和合理费用，正余额乘20%，本次无正收益则税额为零。不跨次抵销。原值不明时不能按零处理。",
+    "财产租赁每月一次，rentBase 依次减去允许的税费、转租成本、当次准予扣除的修缮费。修缮费每次上限800元，余款另行记录后续扣除，勿将全部发生额直接作为当次扣除。",
+    "按国税函〔2009〕639号及税务机关解读，扣除上述各项后余额不超过4000元再减800元，超过则减20%，税基最低为零。普通租赁适用20%，已核实的个人出租住房适用10%。",
+    "房屋转让或出租的收入及相应可扣税费均不含该次缴纳的增值税。免征增值税时不得从收入中虚扣增值税额。房屋购入原值含购入价款中的增值税，准予扣除的房屋转租成本包括支付给出租方的租金及相应增值税。",
+    "各项仅接受普通据实计税。税基或税额非整分时停止，不用截尾替代征管舍入。"
+  ],
+  "boundary": "限个人普通境内应税所得。外籍身份不能自行决定征税权或税率。先排除税收协定、境外所得、免税国债利息、储蓄存款利息特殊政策、股息差别化优惠、房产及证券转让特殊政策、特定奖金或彩票优惠、核定征收、捐赠及其他额外减免。住房优惠适用性、租赁计税月份、原值及费用凭证、共有财产份额、修缮结转均由外部核定。不判断代扣、申报和其他税种。",
+  "tests": [
+    "CN.Individual.Classified.unverifiedExcluded",
+    "CN.Individual.Classified.specialExcluded",
+    "CN.Individual.Classified.fullIncome",
+    "CN.Individual.Classified.repairLimit",
+    "CN.Individual.Classified.transferNoGain",
+    "CN.Individual.Classified.plainReceipts",
+    "CN.Individual.Classified.transferExample",
+    "CN.Individual.Classified.rentBoundary",
+    "CN.Individual.Classified.housingDistinction",
+    "CN.Individual.Classified.subletWithRepairs",
+    "CN.Individual.Classified.missingEvidence",
+    "CN.Individual.Classified.rejectRounding",
+    "CN.Individual.Classified.tooEarly"
+  ]
+}

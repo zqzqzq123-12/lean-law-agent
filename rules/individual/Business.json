@@ -1,0 +1,87 @@
+{
+  "id": "cn.ind.business",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "经营所得个人所得税五级税率及个体工商户200万元以内部分减半",
+  "effective_from": "2023-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第二、三、六、十二条及税率表二",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "《中华人民共和国个人所得税法实施条例》第六、十五条",
+      "https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3963364/content.html"
+    ],
+    [
+      "《个人所得税综合所得汇算清缴管理办法》第十条，自2025年2月26日起施行，核对现行扣除分配",
+      "https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/grsds/202502/t475327.html"
+    ],
+    [
+      "财政部 税务总局公告2023年第12号第一条，政策期限和叠加范围",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5210453/content.html"
+    ],
+    [
+      "国家税务总局公告2023年第12号第一至三、五、七条，合并计算与减免公式",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468183.html"
+    ],
+    [
+      "国家税务总局《用3个案例告诉你：个体工商户如何享受个人所得税优惠政策》例1至3，算例核验",
+      "https://www.chinatax.gov.cn/chinatax/n810356/n3010387/c5211347/content.html"
+    ]
+  ],
+  "keywords": [
+    "经营所得",
+    "经营所得个税",
+    "个体户",
+    "个体工商户",
+    "个人独资",
+    "合伙人",
+    "经营所得减半",
+    "税率表二",
+    "200万元",
+    "200万",
+    "经营所得应纳税所得额",
+    "经营所得汇算",
+    "经营所得优惠",
+    "个人所得税法第十二条"
+  ],
+  "symbol": "CN.Individual.Business.annual",
+  "fields": {
+    "year": "Nat，经营所得所属纳税年度，本版本仅支持2023至2027年。",
+    "kind": "Kind，.individual 表示仅个体工商户经营所得，.other 表示已确定仅有其他经营所得（如个人独资投资人或合伙企业自然人合伙人已分得的经营所得）。.mixed 混合来源和 .unknown 身份未核均停止。",
+    "verified": "Option Bool，仅在中国境内征税权及所得分类已明确、全年已按自然人汇总、税基及优惠已核定、未与综合所得或其他经营主体重复扣除且适用本政策时填 some true。仅有营业额、存在争议或不适用时填 none 或 some false。",
+    "taxable": "Option Nat，人民币分，已确认的经营所得年应纳税所得额。不填营业额、收入总额或未调整的会计利润，不再扣一次6万元。未知填 none。",
+    "otherRelief": "Option Nat，人民币分，已核定可叠加的其他政策减免税额合计，不含个体工商户本项减半、费用扣除或预缴税款。无其他优惠填 some 0，未知填 none。"
+  },
+  "result": "some (tax, cut, net) 依次为减免前税额、个体工商户本项减免税额、扣除其他减免及本项减免后的年度税额，均为人民币分。none 表示超出范围、证据不足、输入冲突或须另核舍入，不表示免税。",
+  "mapping": [
+    "按个人所得税法第六、十二条及实施条例第十五条，经营所得按年计税，收入总额须先减除准许的成本、费用、损失和适用扣除。多处个体工商户由同一自然人年度汇总后共用一次限额。",
+    "可选辅助函数 booksBase income costsExpensesLosses otherDeductions allocation 限全年查账且调整完毕的简单余额，前三项为人民币分。otherDeductions 不含6万元。无综合所得时按 .business 在经营所得减除6万元；同时有综合所得时按核准归属选 .business 或 .comprehensive，后者在经营所得不再扣6万元。.unknown 和 .repeated 返回 none。其余扣除由外部逐项核对。负余额按本年零税基处理，不据此认定可结转亏损。",
+    "税率表二对应 taxHundredths，3万、9万、30万、50万元为分界，依次适用5%、10%、20%、30%、35%的超额累进税率。按下限累计税额加超出部分税额，内部单位为百分之一分。",
+    "个体工商户不区分征收方式。eligibleBase 取年税基和200万元中较小者。reduction 从该部分适用五档税率的税额中减去按该部分占全年税基比例分摊的其他减免，再乘50%。其他经营者不适用本项减半。",
+    "零税基且无其他减免时税额为零。非整数分的原税额、分摊额或减半额不擅自舍入，分摊后为负或合计减免超过税额时停止。三则官方算例分别检查多户合并、8万元税基和240万元税基。"
+  ],
+  "boundary": "仅计算2023至2027年度普通境内经营所得。年度和纳税人范围须外部查证，外籍自然人须先核实境内纳税义务、经营主体资格、税收协定和特殊政策。排除混合经营来源、2023年公告发布前已注销而不得追溯享受的情形。不核定营业额、成本凭证、合伙分配、征收方式、亏损结转、减免资格或预缴补退。",
+  "tests": [
+    "CN.Individual.Business.firstBand",
+    "CN.Individual.Business.aboveCap",
+    "CN.Individual.Business.otherExcluded",
+    "CN.Individual.Business.duplicateRejected",
+    "CN.Individual.Business.unverifiedRejected",
+    "CN.Individual.Business.booksExample",
+    "CN.Individual.Business.severalBusinesses",
+    "CN.Individual.Business.lowIncomeExample",
+    "CN.Individual.Business.highIncomeExample",
+    "CN.Individual.Business.atCap",
+    "CN.Individual.Business.otherBusiness",
+    "CN.Individual.Business.uncertainKind",
+    "CN.Individual.Business.zeroBase",
+    "CN.Individual.Business.inconsistentRelief",
+    "CN.Individual.Business.fractionalResults",
+    "CN.Individual.Business.outsideYears",
+    "CN.Individual.Business.missingInputs"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "cn.ind.customs",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "个人进境行李、寄递物品综合征税、一般进口货物三税、消费税主体及船舶吨税执照（2026）",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国关税法》第二至五、二十三、二十四、三十二条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5234556/content.html"
+    ],
+    [
+      "《进境物品关税、增值税、消费税征收办法》（税委会公告2024年第11号）第二至十六、十八、二十至二十二条及附表1",
+      "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_1e3054b72cf8471abeed5b224eda0c8d.html"
+    ],
+    [
+      "财政部、海关总署、税务总局公告2024年第7号，香港澳门进境居民旅客免税额度第一至四条",
+      "https://gss.mof.gov.cn/gzdt/zhengcefabu/202406/t20240627_3938233.htm"
+    ],
+    [
+      "财政部等五部门公告2016年第19号《关于口岸进境免税店政策的公告》第二至六项",
+      "https://www.mof.gov.cn/gp/xxgkml/gss/201602/t20160222_2510679.htm"
+    ],
+    [
+      "财关税〔2026〕2号第一项，横琴口岸进境免税店的专门安排",
+      "https://ah.mof.gov.cn/tongzhitonggao/202611/t20261102_4003845.htm"
+    ],
+    [
+      "《中华人民共和国增值税法》第三、十、十四、三十八条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html"
+    ],
+    [
+      "《中华人民共和国消费税暂行条例》第一、二、四、五、九、十二条",
+      "https://www.chinatax.gov.cn/chinatax/n810341/n810765/n812171/n812680/c1190924/content.html"
+    ],
+    [
+      "《中华人民共和国海关进出口货物征税管理办法》（海关总署令第272号）第十一、十三、十四、十七、十九条",
+      "https://www.mct.gov.cn/preview/whhlyqyzcxxfw/ss/202411/t20241106_956082.html"
+    ],
+    [
+      "财政部、海关总署公告2024年第17号《关于一票货物免征关税额度的公告》",
+      "https://gss.mof.gov.cn/gzdt/zhengcefabu/202411/t20241129_3948542.htm"
+    ],
+    [
+      "《中华人民共和国船舶吨税法》（2018年修正）第一至十二、二十一条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193036/content.html"
+    ],
+    [
+      "财政部、海关总署、税务总局公告2026年第31号第一、二、六、七项，2027年调整消费税，作为版本边界",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5254256/content.html"
+    ]
+  ],
+  "keywords": [
+    "关税",
+    "海关",
+    "进口",
+    "进口货物",
+    "个人进口",
+    "进口增值税",
+    "进口环节增值税",
+    "进口消费税",
+    "消费税",
+    "进境物品",
+    "行邮税",
+    "综合税率",
+    "行李",
+    "旅客",
+    "居民旅客",
+    "非居民旅客",
+    "外籍旅客",
+    "进境",
+    "入境",
+    "回国",
+    "海淘",
+    "寄递",
+    "邮包",
+    "邮寄",
+    "快件",
+    "免税店",
+    "免税额度",
+    "港澳",
+    "香港",
+    "澳门",
+    "横琴",
+    "口岸",
+    "纳税人",
+    "消费者",
+    "船舶吨税",
+    "吨税执照",
+    "吨税",
+    "游艇",
+    "船舶",
+    "5000元",
+    "2000元",
+    "12000元",
+    "15000元"
+  ],
+  "symbol": "CN.Individual.Customs.luggage",
+  "fields": {
+    "year": "Nat，2026年。行李按进境日，寄递按完成申报日，货物按适用税率确定日，吨税按入港或续缴事项发生日，国内消费税按相应纳税义务发生时间。未知不得代填。",
+    "t": "Traveller。returnsHomeInside 为 Option Bool，出境居留后仍回境内通常定居地为 true，进境居留后仍回境外通常定居地为 false。未知用 none。国籍、护照和个税183天标准均不能直接替代。",
+    "t.journey": "Option Journey。ordinary 普通口岸路线，hkMacao 自港澳进境且适用第7号公告的路线，含符合条件的横琴二线。special 另核，含横琴一线、其他特殊区域及特殊人员。非居民长期旅客优先另核。",
+    "t.age / t.entries15 / t.crew": "Option Nat 周岁、Option Nat 法定15日内含本次进境次数、Option Bool 是否为进境运输工具工作人员。次数0无效。",
+    "kind": "Option Treatment。personal 已核准进境、经审核个人合理自用且适用普通简易办法。goods 已确认超过合理自用数量，或应税自用汽车、摩托车及其配附件等第十五条情形。separate 另有规定或不适用。未核实传 none。",
+    "outside / shop": "Option Nat，分。居民在境外获取的行李总值，含该次分离运输，非居民只计拟留在境内者。剔除海关核准免税复进境物品。shop 为符合条件的口岸进境免税店购物额，仅用于 shopWithin。",
+    "value / single / ratePct": "value 为 Option Nat，一次个人寄递物品总值，分。single 为 Option Bool，true 为唯一一件不可分割物品，false 时行李须能明确按超出金额拆分。ratePct 为 Option Nat，按海关归类核定的单一综合税率百分数13、20或50。仅在海关确认总值与计税价格口径一致时使用金额计算。",
+    "ordinaryConsignee / price": "Option Bool，确认自然人为一般进口货物收货人、适用单一税号从价计征且无特殊减免传 true。price 为 Option Nat，海关核定的关税计税价格，分，包含依法计入的运输、保险等调整项。",
+    "dutyBP / exciseBP / vatBP": "均为 Option Nat，按核定归类、原产地、适用日期等输入基点，100基点为1%。经核定关税为零税率或无进口消费税才可分别传0。消费税须低于10000基点。一般进口增值税仅支持900或1300基点。",
+    "role": "Option Role。domesticBuyerOnly 仅为境内普通购买消费者。producer、commissioningParty、importer、designatedSeller 分别为相应应税环节的生产者、委托加工方、进口者、国务院确定的特定销售者。涉税范围不明用 none。",
+    "fromForeignPort / licence / otherExemption": "Option Bool，是否自境外港口进入境内港口。Option Licence，valid 有效执照、newEntry 进境无有效执照、expiredInPort 到期后尚未离港。Option Bool，吨税法第九条第二至十项免税事由已确认或已排除，含期满24小时内不上下客货等。续缴前须核查延期及免税证明。",
+    "netTons / fenPerTon": "均为 Option Nat。吨位证明上的正整数净吨及核定的每净吨税率（分），按船籍、最惠国条款、净吨位级距和申领期限确认。限无需折算且税率为整分的情形。"
+  },
+  "result": "allowance 返回境外限额和可选合计限额，或仅限旅途、服务必需品。shopWithin 仅核两道金额条件。luggage 与 parcel 返回 free 免税、combined 计税价格及三税合征金额（分）、goodsRules 转进口货物、needsOnly 仅限必需品、overPostalLimit 超出寄递简易范围、review 另核。goodsTaxes 返回关税、进口消费税、进口增值税，按此顺序，单位分。excisePayer 返回是否为该环节消费税纳税人。tonnage 返回 verify 交验、claimExemption 核办免税、apply 申领、renew 续领，后两项附吨税分值。none 表示信息不足、范围不符或需另核，不能解释为免税。",
+  "mapping": [
+    "关税法第三、五条及进境办法第四、六、十五条区分一般进口收货人与物品携带人或收件人。进境简易征税已合并关税、增值税、消费税，不再加算 goodsTaxes。转货物口径须另核申报及主体。",
+    "办法第十一、十二、二十、二十一条对应 allowance、luggage。进境工作人员只限服务期间必需品，15日内进境超过一次者或未满18周岁者只限旅途必需品。普通居民5000元、非居民2000元，含本数。可拆分的超出部分计税，超限单件不可分割的全额计税。",
+    "第7号公告及第19号公告对应 shopWithin。普通居民境外和合计上限分别为5000、8000元，符合港澳条件的成年居民分别为12000、15000元。不能把合计限额直接用于境外购买。特殊口岸及短期多次往返另核。",
+    "办法第六至十、十三、二十条对应 parcel 和 combined。一次个人寄递物品总值2000元以内或超限不可分割单件方可适用。应征税额不超过50元免税，超过则全额计税。行李不享此寄递税额免征。",
+    "关税法第二十三条、消费税暂行条例第九条、增值税法第十四条及海关总署令第272号第十七、十九条对应 goodsTaxes。关税依计税价格乘税率，消费税按价格加关税后除以一减消费税率再乘消费税率，增值税按价格加前两税乘税率。各税四舍五入至分。小额正税率税款另核一票起征点。",
+    "消费税暂行条例第一、四条对应 excisePayer。境内普通消费者可能承担价格中的税负，仅因购买无直接申报义务。确认是应税消费品进口者时按进口环节核定。主体判断不等于税额或最终税负归属。",
+    "船舶吨税法第一至十一条对应 tonnage。船舶负责人申领或交验吨税执照，可申请电子核验。按净吨位乘核定税率。执照期满仍在港且无例外，自期满次日续缴。负责人身份不由乘船、国籍或所有权推定。",
+    "按增值税法施行日和2026年第31号公告切换日限定组合规则为2026年。未断言其他单项规范于年末失效。"
+  ],
+  "boundary": "限2026年中国大陆普通场景，含符合条件的外籍自然人。未判断准入、申报渠道、个人合理自用认定、归类估价、税则税率选择、外汇折算或税收优惠。排除跨境电商零售进口、烟酒限量、特殊药品、特殊人员及区域、混合税率及不可分割物品组合。简易税款非整分另核。一般货物不算从量、复合、特别关税、一票多项或任一正税率税额不超过50元的情形。吨税正好50元留待复核，未处理功率折算、延期、担保、滞纳金。没有单独计算国内生产、委托加工或销售消费税，2027年起消费税调整另核。",
+  "tests": [
+    "CN.Individual.Customs.inLimit",
+    "CN.Individual.Customs.singleFullBase",
+    "CN.Individual.Customs.goodsNoAllowance",
+    "CN.Individual.Customs.validLicence",
+    "CN.Individual.Customs.ordinaryLimit",
+    "CN.Individual.Customs.nonresidentLimit",
+    "CN.Individual.Customs.singleGross",
+    "CN.Individual.Customs.onlyExcess",
+    "CN.Individual.Customs.hkShop",
+    "CN.Individual.Customs.noShift",
+    "CN.Individual.Customs.minor",
+    "CN.Individual.Customs.frequent",
+    "CN.Individual.Customs.missingHome",
+    "CN.Individual.Customs.parcelFree",
+    "CN.Individual.Customs.parcelFull",
+    "CN.Individual.Customs.parcelOver",
+    "CN.Individual.Customs.goodsExample",
+    "CN.Individual.Customs.missingExcise",
+    "CN.Individual.Customs.consumer",
+    "CN.Individual.Customs.importer",
+    "CN.Individual.Customs.shipRenew",
+    "CN.Individual.Customs.shipExempt",
+    "CN.Individual.Customs.nextYear"
+  ]
+}

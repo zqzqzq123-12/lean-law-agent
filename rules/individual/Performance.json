@@ -1,0 +1,56 @@
+{
+  "id": "cn.ind.performance",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "境内表演劳务来源与中加协定活动地征税权（2019至2020）",
+  "effective_from": "2019-01-01",
+  "effective_to": "2020-12-31",
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《个人所得税法实施条例》第三条第一项、第四条、第六条第一款第二项、第三十六条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194444/content.html"
+    ],
+    [
+      "中加税收协定第四条、第十七条、第二十六条",
+      "https://www.chinatax.gov.cn/chinatax/n810341/n810770/c1153140/5027003/files/11531401.pdf"
+    ]
+  ],
+  "keywords": [
+    "表演家",
+    "境内劳务",
+    "演艺",
+    "支付地点",
+    "第十七条"
+  ],
+  "symbol": "CN.Individual.Performance.domestic",
+  "fields": {
+    "year": "Nat，适用年度。组合版本核对期2019至2020，国内法函数仅排除2019年前。",
+    "personalService": "Option Bool，已查实个人履约劳务报酬",
+    "performedInCN": "Option Bool，该笔劳务在中国境内完成",
+    "specialRule": "Option Bool，是否有财政、税务主管部门特殊来源规定适用",
+    "_paidOffshore": "Option Bool，境外支付地点，不影响来源",
+    "sourceCN": "Option Bool，前项判定结果",
+    "canadianTreatyResident": "Option Bool，按第四条解决身份后系加方协定居民",
+    "coveredInCN": "Option Bool，在华个人表演活动所得，已确认属于第十七条第一或二款",
+    "officialExchange": "Option Bool，双方官方文化交流计划内活动"
+  },
+  "result": "domestic 与 failsForeignSource 仅肯定或留空。mayTax 真为中方可征，假为第三款免税，未知或不在范围返回 none。",
+  "mapping": [
+    "实施条例第三条，个人境内劳务且无另规时，支付地点不改变境内来源。无法证实时不倒推境外来源。",
+    "第四条的境外来源条件与境内来源互斥，仅检查必要条件。",
+    "协定居民与活动范围由外部核定。第十七条第一、二款容许活动地征税，第三款例外优先。"
+  ],
+  "boundary": "不判定身份、所得归属、混合合同、协定待遇手续或实际税额。适用窗口只指校核年度，不代表协定生效或失效年份。",
+  "tests": [
+    "CN.Individual.Performance.firstYear",
+    "CN.Individual.Performance.special",
+    "CN.Individual.Performance.missing",
+    "CN.Individual.Performance.earlier",
+    "CN.Individual.Performance.noForeign",
+    "CN.Individual.Performance.commercial",
+    "CN.Individual.Performance.exchange",
+    "CN.Individual.Performance.treatyUnknown",
+    "CN.Individual.Performance.outside"
+  ]
+}

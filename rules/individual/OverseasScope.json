@@ -1,0 +1,89 @@
+{
+  "id": "cn.ind.overseas_scope",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "自然人境外来源非工资所得的征税范围、无住所个人此前六年与境外支付免税",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一条，居民身份与境内外所得范围",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "《中华人民共和国个人所得税法实施条例》第二条、第四条、第三十六条，无住所居民境外所得备案免税",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194444/content.html"
+    ],
+    [
+      "财政部、税务总局公告2019年第34号《关于在中国境内无住所的个人居住时间判定标准的公告》第一至三条，此前六年与居住天数",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html"
+    ],
+    [
+      "财政部、税务总局公告2020年第3号《关于境外所得有关个人所得税政策的公告》第一、十四条，境外来源的分类认定",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207136/content.html"
+    ],
+    [
+      "财政部、税务总局有关负责人就个人所得税183天居住时间判定标准答记者问，张先生年度对照算例（非真实个案）",
+      "https://www.chinatax.gov.cn/chinatax/n810356/n3010387/c4163940/content.html"
+    ]
+  ],
+  "keywords": [
+    "六年规则",
+    "连续六年",
+    "此前六年",
+    "无住所个人",
+    "境外支付",
+    "境外来源",
+    "境外所得",
+    "境外所得免税",
+    "单次离境",
+    "30天",
+    "居民个人",
+    "境外付款人",
+    "境外房产",
+    "境外不动产",
+    "外籍人士",
+    "备案免税",
+    "离境超过30天",
+    "境外股息"
+  ],
+  "symbol": "CN.Individual.OverseasScope.assess",
+  "fields": {
+    "year": "Nat，处理单笔所得所属公历年，自2019年起。只将前六年记录放入 history。",
+    "foreignSource": "Option Bool，仅在按所得类别认定为境外来源时填 some true。支付地、付款人、收款账户、外币不能单独证明来源。直接境外售房可接 ForeignHome.foreignSource。",
+    "domicile": "Option Bool，按户籍、家庭、经济利益等核实是否在中国境内习惯性居住。国籍不是住所。",
+    "resident": "Option Bool，本年度国内法居民身份，可直接用 CN.PIT.residentStatus。无住所者按满24小时的居住日核算，全年未结束且尚未达标时不能按非居民填报。",
+    "foreignPayer": "Option Bool，就该笔所得负有支付义务并实际支付的单位或个人是否在境外。境外账户、代付路径或境外汇款不足以确认。不同支付人逐笔拆分。",
+    "filed": "Option Bool，是否核实已就相应豁免向主管税务机关备案。未知或未备案时不直接判为免税。",
+    "history": "List Prior，允许缺年和无序，未知传 []。每项依次为年 Nat、当年满24小时居住天数 Option Nat、当年最长单次离境天数 Option Nat。窗口从 max(2019, year−6) 至 year−1。跨年离境先按主管机关口径核准年度和天数，不能用全年累计离境代替最长单次。"
+  },
+  "result": "assess 返回 Option Bool。some true 为纳入国内法征税范围，尚须查专项规定、协定、税基与抵免。some false 须用 explain 区分非居民境外来源 nonresident 和备案豁免 exempt。none 为不适用、输入异常或待核，explain 给出下一步核实事项。",
+  "mapping": [
+    "所得来源按2020年第3号公告另核。来源未定返回 needSource，境内来源和2019年前转其他规则。税收居民、来源地、支付人分别核查。",
+    "个税法第一条区分有住所居民及非居民。已确认境外来源时，非居民不纳入范围。有住所与非居民结论冲突时返回 invalid。",
+    "无住所居民以此前六年逐年检查，起算年不早于2019年。当年有单次离境超过30天，在下一年度回看时才计入。此前任一年不满183天或单次离境超过30天，已可否定连续性。其余不足六年或关键数据未知时不得推定连续达标。",
+    "实施条例第四条要求来源、付款人均在境外且经备案。居民非境外付款或此前六年连续达标的，无需依靠备案情况判定该项豁免不适用。满足其他条件但未核实备案，返回 needFiling，另查补办及个案处理。",
+    "张先生算例仅校验跨年窗口逻辑，31天为超过30天的测试值，非对当事人实际出入境天数的认定。"
+  ],
+  "boundary": "仅处理自然人单笔经核实的境外来源普通非工资所得在国内法下的范围。适用日前、工资薪金、来源混合未拆分、历史期间住所变化未核准、税收协定和特别政策另核。本人居民身份、实际支付人、来源地、备案均为外部核查项。只录入互不冲突的已核定年度数据。未计算应纳税所得额、税额和境外抵免。豁免及非居民境外所得不直接进入境外抵免计算。",
+  "tests": [
+    "CN.Individual.OverseasScope.shortYear",
+    "CN.Individual.OverseasScope.overThirty",
+    "CN.Individual.OverseasScope.oneBreak",
+    "CN.Individual.OverseasScope.noReliefAfterSix",
+    "CN.Individual.OverseasScope.domesticPayment",
+    "CN.Individual.OverseasScope.missingFiling",
+    "CN.Individual.OverseasScope.earlyYears",
+    "CN.Individual.OverseasScope.atBothLimits",
+    "CN.Individual.OverseasScope.firstFullWindow",
+    "CN.Individual.OverseasScope.partialBreak",
+    "CN.Individual.OverseasScope.insufficient",
+    "CN.Individual.OverseasScope.currentRejected",
+    "CN.Individual.OverseasScope.duplicate",
+    "CN.Individual.OverseasScope.abroadNonresident",
+    "CN.Individual.OverseasScope.withDomicile",
+    "CN.Individual.OverseasScope.noAccountShortcut",
+    "CN.Individual.OverseasScope.officialWindow"
+  ]
+}

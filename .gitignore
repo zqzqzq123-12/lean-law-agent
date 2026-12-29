@@ -1,0 +1,40 @@
+# Local rule stores and derived indexes
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.compile-*/
+.theorems-*
+local-lean.txt
+
+# Generated matter files and credentials
+/build/
+/cases/
+/output/
+/private/
+/tmp/
+.pit-*/
+*.pdf
+*.log
+*.zip
+.env
+.env.*
+*.key
+*.pem
+
+# Python and Lean
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.lake/
+*.olean
+*.ilean
+
+# Local development
+.DS_Store
+.vscode/
+.idea/

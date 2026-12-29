@@ -1,0 +1,33 @@
+{
+  "id":"cn.pit.mortgage", "version":"1", "jurisdiction":"CN",
+  "title":"个人所得税住房贷款利息专项附加扣除：换房时一次限制与首套利率两项筛查",
+  "effective_from":"2019-01-01", "effective_to":null, "checked_on":"2026-12-26",
+  "law":[
+    ["《个人所得税专项附加扣除暂行办法》（国发〔2018〕41号）第十四条、第十五条、第十六条、第二十条、第三十二条","https://fgk.chinatax.gov.cn/zcfgk/c102440/c5209858/content.html"],
+    ["国家税务总局广西壮族自治区税务局2021年9月9日换房答复（第十四条适用说明）","https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202109/t20210915_348958.html"],
+    ["国家税务总局天津市税务局2026年7月20日换房答复（第十四条适用说明）","https://tianjin.chinatax.gov.cn/11200000000/0500/050008/20260720143057552.shtml"]
+  ],
+  "keywords":["个人所得税专项附加扣除暂行办法","第十四条","首套住房贷款","首套利率","房贷","住房贷款利息","住房贷款利息专项附加扣除","换房","二套房","第二套房","首套房","只能享受一次","还清贷款","重复扣除"],
+  "symbol":"CN.PIT.Mortgage.screen",
+  "fields":{
+    "year":"Nat，拟扣除所属公历年度。核对有效版本后传入，不用申报日代替。",
+    "question":"Question，按争点选 differentHome（同一纳税人就不同住房申请）、sameHome（同一住房）、premaritalSplit（婚前各购住房的婚后分配问题）或 unclear（关系待查）。",
+    "usedOther":"Option Bool，该纳税人先前是否已就其他住房享受过该扣除。依据申报扣除记录等核实。仅知购房、还清、填过表或配偶曾扣，不能代替认定。未核实或记录有争议填 none。",
+    "firstRate":"Option Bool，拟扣除的住房贷款是否享受首套住房贷款利率，由贷款资料或贷款机构核实。购房顺序不能替代，未知填 none。"
+  },
+  "result":"Screen.blocked 表示这两项至少一项已足以排除，passesBoth 表示两项通过但资格尚需审查，unknown 表示证据不足，outside 表示本规则不处理。",
+  "mapping":[
+    "第三十二条规定2019年1月1日起施行。此前年度返回 outside。未来适用应重新核实版本。",
+    "第十四条的一次限制以既往实际享受情况为判断依据。换购另一住房时，usedOther 为真即排除，旧贷还清和新贷利率均不重置次数。",
+    "第十四条以首套住房贷款利率界定首套住房贷款。firstRate 为假即排除。仅在确认未对其他住房享受过且本次满足首套利率时两项通过。",
+    "第十五条规定夫妻婚前分别购买住房发生首套住房贷款的婚后扣除选择。该分配问题和同一住房续扣、转贷均返回 outside，不作否定判定。",
+    "利率、既往享受与住房关系由外部核实。缺少证据且无已知排除事由时返回 unknown。"
+  ],
+  "boundary":"仅筛查同一纳税人换购另一套住房的两项必要条件。暂行办法第十四至十六条、第二十条涉及的其他要求，包括贷款类型、购房主体及境内住房、实际利息、每月1000元与最长240个月、夫妻年度选择、留存凭证及租金冲突均须另核。不裁判更正撤销、夫妻间历史归属、同一住房转贷及利率变更生效月份。不计算税额。",
+  "tests":[
+    "CN.PIT.Mortgage.usedOtherBlocks","CN.PIT.Mortgage.firstRateAlone","CN.PIT.Mortgage.oldPeriod",
+    "CN.PIT.Mortgage.firstYear","CN.PIT.Mortgage.repeatClaim","CN.PIT.Mortgage.otherRate",
+    "CN.PIT.Mortgage.missingRate","CN.PIT.Mortgage.missingBoth","CN.PIT.Mortgage.sameHome",
+    "CN.PIT.Mortgage.spouses","CN.PIT.Mortgage.unclear"
+  ]
+}

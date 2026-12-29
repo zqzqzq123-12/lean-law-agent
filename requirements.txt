@@ -1,0 +1,2 @@
+# Optional for PDF rendering and the full test suite.
+reportlab>=4.2,<5

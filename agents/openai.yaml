@@ -1,0 +1,4 @@
+interface:
+  display_name: "法律推理与自然人涉税分析"
+  short_description: "就自然人涉税问题出具法律分析，按条对照法规与案情，附正式原文。"
+  default_prompt: "请用 $lean-law-agent 按我提供的事实分析争点，先给结论，再把每条规定的具体内容和本案适用讲清楚，附上原文链接，技术文件单独保存。"

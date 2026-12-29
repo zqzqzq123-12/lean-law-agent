@@ -1,0 +1,100 @@
+{
+  "id": "cn.pit.withholding",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人劳务报酬、稿酬、特许权使用费按次或按月常规预扣预缴",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《个人所得税扣缴申报管理办法（试行）》（国家税务总局公告2018年第61号）第二、八、九、十一、二十一条及附件个人所得税预扣率表二",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html"
+    ],
+    [
+      "安徽省税务局个人所得税办税资料，第16页劳务报酬预扣率及速算扣除数表",
+      "https://anhui.chinatax.gov.cn/module/download/downfile.jsp?classid=0&filename=c883ca227ce7428180737dabc640ee05.pdf#page=16"
+    ],
+    [
+      "国家税务总局公告2025年第16号第一、五条，平台内从业人员劳务报酬自2025年10月1日起适用累计预扣法",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5241472/content.html"
+    ],
+    [
+      "财税〔2018〕164号第三条，保险营销员、证券经纪人佣金收入",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html"
+    ],
+    [
+      "国家税务总局公告2020年第13号第二、三条及施行日期，全日制学历教育学生实习劳务可采用累计预扣法",
+      "https://12366.chinatax.gov.cn/bzds/068/068-4-10.html"
+    ],
+    [
+      "《个人所得税法》第二、六、十一条，年度综合所得与预扣预缴",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "江苏省税务局《个人所得税计算案例》其他综合所得预扣预缴部分，六月按分项算式确认特许权使用费，汇总句误作稿酬",
+      "https://jiangsu.chinatax.gov.cn/art/2019/2/14/art_8353_215639.html"
+    ]
+  ],
+  "keywords": [
+    "劳务报酬预扣",
+    "劳务报酬",
+    "稿酬",
+    "特许权使用费",
+    "劳务费",
+    "稿费",
+    "预扣预缴",
+    "预扣率表二",
+    "同一项目",
+    "连续性收入",
+    "按次预扣",
+    "平台劳务",
+    "学生实习",
+    "预扣个税",
+    "速算扣除数"
+  ],
+  "symbol": "CN.PIT.Withholding.assess",
+  "fields": {
+    "period": "Nat，支付取得收入的公历年月 YYYYMM。普通规则自201901起，平台特别规定自202510起。",
+    "resident": "Option Bool，已核居民个人为 some true，非居民为 some false，未知为 none。",
+    "regular": "Option Bool。仅在已核国内支付方扣缴义务、收入定性、完整归次、适用常规预扣且无额外扣除、减免或特殊规则时传 some true。已排除传 some false，待查传 none。",
+    "kind": "Option Kind。labor 普通非平台劳务，writing 稿酬，royalty 特许权使用费，platformLabor 为从业人员从互联网平台企业取得的劳务报酬。commission 限保险营销员和证券经纪人佣金，studentCumulative 是符合条件并采用累计预扣的学生实习劳务，special 为其他特殊情形，未知传 none。",
+    "batch": "Option Batch。once n 指已核实的一次性完整收入，month parts 指同一项目同一月连续收入的完整正数清单。每笔为人民币分，按费用减除前、预扣前的已核实收入填写，不能用实收净额。缺项或归次不清传 none。"
+  },
+  "result": "Option Nat，整次或整月应预扣预缴税额，人民币分。some 0 是确算为零。none 表示范围外、待核、无有效收入记录或税额非整分。若月内已扣过款项，另核已扣金额，不可再全额扣收。",
+  "mapping": [
+    "第十一条对应 grossOf。一次性收入按该项计一次，同一项目连续性收入先合计一个月再减费。不同项目或月份分别调用，不能按每次到账机械分拆。",
+    "第八条对应 net100。每次不超过4000元减800元，负余额按零计税。超过4000元减20%。稿酬再乘70%。net100 的单位是百分之一分，稿酬折算在此精度下恰可整除。",
+    "表二对应 labor10000。计费后税基不超过2万元、超过2万至5万元、超过5万元依次按20%、30%、40%，速算扣除0、2000、7000元。稿酬及特许权使用费均按20%。中间税额单位为万分之一分。",
+    "自2025年10月起，平台内从业人员从平台企业取得的劳务报酬由平台累计预扣，本模块不计算。此前也须确认确属常规预扣。佣金及已选择累计法的实习劳务另核。自2020年7月起符合条件的全日制学生实习可选累计法，未选且已确认常规方法时用 labor。",
+    "预扣与年度汇算分别计算。汇算按个税法以三类收入各减20%费用，稿酬再按70%计入，不沿用每次800元减费。使用 cn.pit.comprehensive 时传折算前年度收入，各项实际已预缴税额在汇算环节另抵。"
+  ],
+  "boundary": "仅限2019年起居民个人三类普通收入的扣缴义务人预扣。核验身份、合同、项目、支付月份、金额、平台资格及特殊预扣方法后使用。未自动认定所得性质或连续性，不处理非居民代扣、平台累计预扣、佣金、特殊实习、税收协定、税费代负、境外所得、公益捐赠、特殊减免及年度补退。未指定期末舍入，未来期间另核法规。",
+  "tests": [
+    "CN.PIT.Withholding.smallFee",
+    "CN.PIT.Withholding.largeFee",
+    "CN.PIT.Withholding.firstBand",
+    "CN.PIT.Withholding.middleBand",
+    "CN.PIT.Withholding.highBand",
+    "CN.PIT.Withholding.atFee",
+    "CN.PIT.Withholding.atFourThousand",
+    "CN.PIT.Withholding.aboveFourThousand",
+    "CN.PIT.Withholding.writingLarge",
+    "CN.PIT.Withholding.atFirstLimit",
+    "CN.PIT.Withholding.atSecondLimit",
+    "CN.PIT.Withholding.aboveSecondLimit",
+    "CN.PIT.Withholding.monthTogether",
+    "CN.PIT.Withholding.onePayment",
+    "CN.PIT.Withholding.beforePlatformChange",
+    "CN.PIT.Withholding.platformStart",
+    "CN.PIT.Withholding.excludedCommission",
+    "CN.PIT.Withholding.studentChoice",
+    "CN.PIT.Withholding.nonresident",
+    "CN.PIT.Withholding.unknownRegular",
+    "CN.PIT.Withholding.missingKind",
+    "CN.PIT.Withholding.emptyMonth",
+    "CN.PIT.Withholding.fractionalFen",
+    "CN.PIT.Withholding.beforeStart",
+    "CN.PIT.Withholding.badPeriod"
+  ]
+}

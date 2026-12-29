@@ -1,0 +1,99 @@
+{
+  "id": "cn.pit.education",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人继续教育专项附加扣除：境内学历学位、48个月期限、职业资格目录和取证年度",
+  "effective_from": "2022-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《个人所得税专项附加扣除暂行办法》（国发〔2018〕41号）第八至十条、第三十二条",
+      "https://app.www.gov.cn/govdata/gov/201812/22/433342/article.html"
+    ],
+    [
+      "《个人所得税专项附加扣除操作办法（试行）》（国家税务总局公告2022年第7号）第三条第二项及第二款、第十三条，自2022年1月1日起施行",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    ],
+    [
+      "人力资源社会保障部公布2021年版《国家职业资格目录》，核实两类职业资格及适用目录",
+      "https://chinajob.mohrss.gov.cn/c/2021-12-03/333838.shtml"
+    ],
+    [
+      "上海税务2022年12月8日直播答疑，14时31至34分，按发证或批准时点核目录、境外教育和两类并用",
+      "https://shanghai.chinatax.gov.cn/ftzs/202212/t465350.html"
+    ],
+    [
+      "天津税务答复单位培训结业证，目录范围、取得年度和多证年度定额",
+      "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20250519150307818.shtml"
+    ],
+    [
+      "天津税务答复学历与职业资格同年扣除，全年合计8400元示例",
+      "https://tianjin.chinatax.gov.cn/11200000000/0500/050008/20250701143513330.shtml"
+    ],
+    [
+      "重庆税务公布个人所得税合规申报典型案例三，2026年6月29日发布，涉及2023年度目录外培训证",
+      "https://www.chinatax.gov.cn/chinatax/c103110/c5250600/content.html"
+    ]
+  ],
+  "keywords": [
+    "继续教育",
+    "继续教育专项附加扣除",
+    "学历继续教育",
+    "学历学位",
+    "学位继续教育",
+    "职业资格",
+    "国家职业资格目录",
+    "职业资格目录",
+    "证书",
+    "取证年度",
+    "发证时间",
+    "技能人员",
+    "专业技术人员",
+    "培训合格证",
+    "培训结业证书",
+    "营养指导能力提升技能培训合格证书",
+    "48个月",
+    "3600元",
+    "每月400元",
+    "专项附加扣除",
+    "国发〔2018〕41号第八条",
+    "重庆典型案例三"
+  ],
+  "symbol": "CN.PIT.Education.annual",
+  "fields": {
+    "year": "Nat，居民个人综合所得所属年度，按2022年起操作办法核验2022至2026年，非次年申报日或后续更正年度。年份未知不得代填。",
+    "study": "Option Study，none 为学历情况待查。some .skip 表示明确不申报，.abroad 为境外学历继续教育，.parents 为符合条件的本科及以下教育已合法选择父母扣除，.domestic prior months 为已确认本人申报的境内学历（学位）继续教育。父母与本人重复申报有争议时填 none。",
+    "prior, months": "Nat，单位月。prior 为同一学历学位自2019年起截至上年末已计入扣除期限的月数，不因未填报或跨年清零。months 为本年教育期间去重月数（0至12），未截断48个月上限。由学籍与实际起止月份核定，未知时整个 study 传 none。",
+    "certs": "Option (List Cert)，some [] 明确不申报职业资格，none 表示证书情况不明。每项按已核实的证书或培训分别填入，不能用报名或参加考试代替取得证书。",
+    "Cert": "仅有普通培训、学时或年审且确认没有新职业资格时填 .training。对申报为职业资格的凭证用 .qualification issued listed，名称含培训二字本身不足以认定。证书真实性、支出和主体条件由外部核定。",
+    "issued, listed": "issued 为 Option Nat，证书载明的发证或批准年份。listed 为 Option Bool，核对该时点适用的国家职业资格目录，确认境内技能人员或专业技术人员的相应资格填 some true，明确未纳入填 some false，未查清填 none。不能按培训机构自述或现时目录倒推。"
+  },
+  "result": "annual 返回 some n 为本人本年度两类继续教育合计可扣金额，单位人民币分。some 0 为明确无可扣额，none 指待查、越界或参数冲突。单证用 certFen，单学历用 studyFen，范围限相同年度，均只说明对应项目。扣除额不得直接充作减免税额或补税额。",
+  "mapping": [
+    "暂行办法第八、九条及操作办法第三条。境内学历学位从入学当月计至结束当月，含学校规定假期及非主观原因休学且保留学籍期间。按本年核定月数与同一学历48个月剩余期限的较小值，每月400元。已合法选择父母扣除时本人不重复扣除。",
+    "暂行办法第八、十条及操作办法第三、十三条。按职业资格名称、编号、发证机关和发证或批准时间核对目录并留存证书。仅取证当年可扣3600元，同年多张符合条件的证书仍按一次。未列入目录、普通培训或跨年均不能凭该项扣除。",
+    "同年一项学历继续教育与一项职业资格可合计，全年最多8400元。已存在确定合规证书，另一证待查不改变年度定额。单证已有排除条件则无须推定其他未知要件。",
+    "重庆典型案例三仅核对2023年该培训证书未列入目录的后果。2024年办理汇算、2026年更正均不改变所得年度，通报没有披露具体补税和滞纳金。"
+  ],
+  "boundary": "仅处理已核实居民个人本人综合所得口径，2022至2026为版本核验范围，不代表政策在2026年底终止。未完结年度注明测算。多学历只接收已按规定选择的一项。校方资质、学籍与跨期记录、支出归属、父母扣除资格、证书真伪、动态目录增删及涉外选择均需另核。辅助函数只作年度内分项判断，不独立校验适用年份。无所得额及预缴明细不推算补退税、滞纳金或处罚。",
+  "tests": [
+    "CN.PIT.Education.remainingCap",
+    "CN.PIT.Education.exhausted",
+    "CN.PIT.Education.overseas",
+    "CN.PIT.Education.parentChoice",
+    "CN.PIT.Education.ordinaryTraining",
+    "CN.PIT.Education.notListed",
+    "CN.PIT.Education.otherYear",
+    "CN.PIT.Education.issueYear",
+    "CN.PIT.Education.lastMonth",
+    "CN.PIT.Education.afterLimit",
+    "CN.PIT.Education.chongqingTraining",
+    "CN.PIT.Education.twoCertificates",
+    "CN.PIT.Education.bothCategories",
+    "CN.PIT.Education.missingProof",
+    "CN.PIT.Education.absentInputs",
+    "CN.PIT.Education.impossibleMonths",
+    "CN.PIT.Education.modelDates"
+  ]
+}

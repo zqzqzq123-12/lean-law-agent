@@ -1,0 +1,80 @@
+{
+  "id": "cn.ind.foreign_credit",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人境外所得分国抵免限额、当年抵免与五年结转补扣",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第七条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "《中华人民共和国个人所得税法实施条例》第二十至二十二条，分国合计及五年内同国补扣",
+      "https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3963364/content.html"
+    ],
+    [
+      "《财政部 税务总局关于境外所得有关个人所得税政策的公告》（2020年第3号）第二至六、九、十、十四条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207136/content.html"
+    ],
+    [
+      "山西税务登载《2021年度个人所得税综合所得年度汇算政策百问百答—境外所得篇》境外工资抵免算例（仅校验金额）",
+      "https://shanxi.chinatax.gov.cn/web/detail/sx-11400-548-1752090"
+    ]
+  ],
+  "keywords": [
+    "居民个人",
+    "境外所得",
+    "境外税收抵免",
+    "境外所得抵免",
+    "境外所得税抵免",
+    "抵免限额",
+    "个税法第七条",
+    "境外已纳税额",
+    "分国不分项",
+    "国别限额",
+    "五年结转",
+    "结转补扣",
+    "境外工资",
+    "境外经营所得"
+  ],
+  "symbol": "CN.Individual.ForeignCredit.assess",
+  "fields": {
+    "year": "Nat，中国纳税年度（2019年起）。境外年度不一致时按其最后一日所属公历年，需先核定。",
+    "resident": "Option Bool，已核实中国居民个人才传 some true。",
+    "world": "Option World，按中国税法核定的境内外全年总数。依次为综合所得收入额、综合所得应纳税额、经营所得应纳税所得额、经营所得应纳税额，税额均为抵免前。全部金额 Nat 人民币分。",
+    "source": "Option Local，一国或地区当年汇总。依次为唯一正整数国别编号、该国综合所得收入额、经营所得应纳税所得额、按中国税法逐项核定的其他分类所得应纳税额合计、该国已核定可抵的当年实缴所得税额。金额 Nat 人民币分。",
+    "history": "Option (List Carry)，同国全部有效待补扣余额，按外部核准的使用顺序排列。每笔依次为国别编号、原所得年度、未用余额（Nat，人民币分）。每年汇总一条。确认无余额传 some []。次序影响分年结果且未核准时传 none。"
+  },
+  "result": "Option Result，依次为该国限额、本年税款抵免、往年补扣、两项合计、年末到期作废额、可供次年追踪的同国分年余额。金额为分。none 表示不适用、缺资料、台账异常或计算有不足分尾数，不能作零抵免处理。",
+  "mapping": [
+    "个税法第七条及条例第二十至二十二条以居民个人为主体。assess 只处理同一人同一年度的一国（地区），各国分别运行，限额不能互借。",
+    "第3号公告第二、三条对应 share 和 limit。综合所得按收入额占比分摊境内外合并税额，经营所得按应纳税所得额占比分摊经营税额，加上该国其他分类所得单独计算的中国税额。全球某类收入与税额均为零时该类贡献为零。",
+    "第四、五、十条的资格与证据需在输入前核准。实缴额排除错缴、协定不应征税、利息滞纳金罚款、退赔及中国免税所得所负担税额。税收饶让另核，本模块不计。",
+    "条例第二十一条及第六条对应 useNow、eligible、draw 和 settle。当年实缴与本国限额取小，剩余额度才能补扣原年度之后第一至第五年的同国余额。多余实缴按本年新增，旧余额保留原年，第五年未用部分到期。不得将凭证追溯调整期限用作结转期限。",
+    "第九、十四条适用年度由外部核定。2019年起可传仍在期限内的以前年度余额。算例按官方金额另设年度及编号。"
+  ],
+  "boundary": "仅用 assess 作完整入口。须先核实居民身份、来源地、归属年度、税基、币种折算、凭证、境外税款资格、历史实际使用及抵扣顺序。国别编号仅作一致性标记，调用人须保证各国分配不重不漏且全球总数一致。不自动计算国内原税、亏损弥补、单独计税特殊项目、协定待遇、追溯调整或汇算补退。未将优先使用最旧余额假定为法定义务。过期或异国旧账拒绝整次输入，应先分离归档。分项限额不足整分不自行舍入。",
+  "tests": [
+    "CN.Individual.ForeignCredit.currentBounds",
+    "CN.Individual.ForeignCredit.paidWithinLimit",
+    "CN.Individual.ForeignCredit.exhaustLimit",
+    "CN.Individual.ForeignCredit.roomBalance",
+    "CN.Individual.ForeignCredit.otherCountryRejected",
+    "CN.Individual.ForeignCredit.noSameYear",
+    "CN.Individual.ForeignCredit.afterFifth",
+    "CN.Individual.ForeignCredit.fifthYearAllowed",
+    "CN.Individual.ForeignCredit.drawWithinRoom",
+    "CN.Individual.ForeignCredit.totalWithinLimit",
+    "CN.Individual.ForeignCredit.noResidence",
+    "CN.Individual.ForeignCredit.separateRatios",
+    "CN.Individual.ForeignCredit.newExcess",
+    "CN.Individual.ForeignCredit.rollingBalances",
+    "CN.Individual.ForeignCredit.noPooling",
+    "CN.Individual.ForeignCredit.missingLedger",
+    "CN.Individual.ForeignCredit.duplicateOrigin",
+    "CN.Individual.ForeignCredit.fractionalShare"
+  ]
+}

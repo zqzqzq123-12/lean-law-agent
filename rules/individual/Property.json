@@ -1,0 +1,61 @@
+{
+  "id":"cn.ind.property","version":"1","jurisdiction":"CN",
+  "title":"境内自然人不动产的房产税、城镇土地使用税、土地增值税及印花税",
+  "effective_from":"2023-01-01","effective_to":"2027-12-31","checked_on":"2026-12-26",
+  "law":[
+    ["《中华人民共和国房产税暂行条例》第一至五条、第七条","https://fgk.chinatax.gov.cn/zcfgk/c100010/c5196866/content.html"],
+    ["《财政部 国家税务总局关于对外资企业及外籍个人征收房产税有关问题的通知》财税〔2009〕3号第一、二条","https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203408/content.html"],
+    ["《中华人民共和国城镇土地使用税暂行条例》第二至八条","https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194445/content.html"],
+    ["《关于土地使用税若干具体问题的解释和暂行规定》国税地字〔1988〕15号第十八条第1项","https://fgk.chinatax.gov.cn/zcfgk/c100012/c5193049/content.html"],
+    ["《中华人民共和国土地增值税暂行条例》第二至九条","https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194433/content.html"],
+    ["《中华人民共和国土地增值税暂行条例实施细则》第二、五至七、十、二十条","https://fgk.chinatax.gov.cn/zcfgk/c102416/c5193703/content.html"],
+    ["《中华人民共和国印花税法》第一、二、四至六、八、十、十二、十四、十五、二十条及附表","https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193058/content.html"],
+    ["天津税务对房屋产权转移书据税率的答复","https://tianjin.chinatax.gov.cn/11200000000/0500/050008/20240207162535927.shtml"],
+    ["山西税务对租赁合同税率的答复","https://shanxi.chinatax.gov.cn/web/detail/sx-11400-548-1760001"],
+    ["《财政部 国家税务总局关于调整房地产交易环节税收政策的通知》财税〔2008〕137号第二、三条（第一条已失效，不采用）","https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203534/content.html"],
+    ["《财政部 国家税务总局关于廉租住房经济适用住房和住房租赁有关税收政策的通知》财税〔2008〕24号第二条第（二）、（三）项中的印花税、房产税和城镇土地使用税规定","https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203346/content.html"],
+    ["《财政部 税务总局关于印花税法实施后有关优惠政策衔接问题的公告》2022年第23号第一、四条及附件1第20、21项","https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202008/content.html"],
+    ["《财政部 国家税务总局关于营改增后契税 房产税 土地增值税 个人所得税计税依据问题的通知》财税〔2016〕43号第二、三、五条","https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203730/content.html"],
+    ["《财政部 税务总局关于进一步支持小微企业和个体工商户发展有关税费政策的公告》2023年第12号第二、四条","https://www.mof.gov.cn/jrttts/202308/t20230802_3899936.htm"],
+    ["上海市人民政府关于延长《上海市开展对部分个人住房征收房产税试点的暂行办法》有效期的通知（仅提示地方复核）","https://www.shanghai.gov.cn/nw12344/20230103/34976c6c806e4a18b9796698cc6519cc.html"],
+    ["《重庆市关于开展对部分个人住房征收房产税改革试点的暂行办法》第一、二部分，市政府令第367号修订（仅提示地方复核）","https://www.cq.gov.cn/zwgk/zfxxgkml/szfwj/zfgz/zfgz/202401/W020260320667878878576.pdf"],
+    ["重庆市人民政府办公厅《关于市外人员购买普通住宅免征个人住房房产税的通知》第一条（仅提示2025年起的地方调整）","https://admin.cq.gov.cn/zwgk/zfxxgkml/szfwj/xzgfxwj/szfbgt/202505/W020250527371333786755.pdf"]
+  ],
+  "keywords":["房产税","城镇土地使用税","土地增值税","印花税","外籍个人","个人住房","出租住房","租赁合同","承租住房","住房买卖","个人销售住房","购买住房","非住宅","非住房","商铺","产权转移书据","六税两费","个人自住","营业自用","财税〔2008〕24号","财税〔2008〕137号"],
+  "symbol":"CN.Ind.Property.assess",
+  "fields":{
+    "year":"Nat，各税纳税义务所属公历年度。印花税取书立时点所属年，跨年按税种分别处理。",
+    "tax":"Tax，house 房产税，urbanLand 城镇土地使用税，landGain 土地增值税，stamp 印花税。",
+    "f":"Facts，单一自然人、单项不动产、一个明确环节，各税单独调用。可选字段均默认 none，不据此推定否或零。",
+    "f.action":"Action，privateUse 个人所有非营业自用，businessUse 所有权人营业自用，letOut 个人出租，rentIn 个人承租，sell 个人出售，buy 个人购买，unclear 待查。",
+    "f.standardCase":"Option Bool，须外部核定中国境内不动产、自然人本人角色及普通业务。房产税核产权和纳税主体，土地使用税核实际用地及纳税主体，买卖核国有土地上房屋的有偿转移，印花税核个人书立相应境内书面合同或产权转移书据。存在未编码的特别计征、减免或特殊主体情形填 false，待核填 none。",
+    "f.housing":"Option Bool，法定住房性质。非住房为 false。依不动产权属和用途认定，不能仅据承租方使用方式推定。",
+    "f.inZone":"Option Bool，房产税、城镇土地使用税分别核定是否位于城市、县城、建制镇或工矿区的具体征税范围。",
+    "f.pilot":"Option Bool，个人住房是否需适用地方房产税试点特别规则。排除后才填 false，否则转地方复核。",
+    "f.localExempt":"Option Bool，个人所有的居住房屋及院落用地按所在地当年口径是否免税。仅用于住房非营业自用的土地税。",
+    "f.half":"Option Bool，是否已核实符合且适用当年六税两费减半。核增值税小规模纳税人或个体工商户等身份及所属期间。不得由国籍推断。土地增值税不使用。",
+    "f.rentFen":"Option Nat，房产税对应期间计税租金收入，人民币分，不含增值税，免征增值税时不虚减。",
+    "f.residualFen":"Option Nat，营业自用的计税房产余值，分。按当地规定从原值一次减除10%至30%后核定，限全年。",
+    "f.area100":"Option Nat，全年实际占用的应税土地面积，单位为0.01平方米，不可直接用建筑面积。",
+    "f.annualFenPerM2":"Option Nat，按所在地、土地等级和批准标准核定的每平方米年税额，分。",
+    "f.documentFen":"Option Nat，该当事人涉及的计税凭证金额，分。仅排除列明的增值税税款，未列金额按印花税法第六条另核。",
+    "f.proceedsFen":"Option Nat，非住房转让核准收入，分，含全部相关价款及经济收益，已按规定处理增值税。",
+    "f.deductionsFen":"Option Nat，按土地增值税条例及实施细则核实的扣除项目总额，分，不得用购入价直接替代。"
+  },
+  "result":"Result.amount n 是 n 分，fraction n d 是未舍入的 n/d 分。exempt 免征，temporaryExempt 暂免，notSeller 买方非此次土地增值税转让人，unknown 缺必要事实，localReview 须复核地方政策，invalid 本模型要求正数的计税输入为零，outside 业务、地区或期间不适用。后四种结果不能作为零税额。",
+  "mapping":[
+    "有效区间取2023年第12号公告与其余规则的交集。各税适用期独立核查，区间外不推断旧政策或续期。外籍个人房产税同按条例及配套规定，模型不设国籍减免。",
+    "house 对个人所有非营业用房产免税，住房先排查试点。营业自用按余值年率1.2%，出租住房不区分承租用途按4%，一般非住房出租按12%。",
+    "urbanLand 对个人出租住房免税。个人自住住房及院落先核地方征免，其他一般应税情形按实际土地面积乘当地每平方米年税额。",
+    "landGain 对个人销售住房暂免，购买方不承担本次卖方的土地增值税。非住房的收入减扣除项目金额，不产生正增值时为零。gainHundredths 依实施细则第十条对50%、100%、200%分界含等号取低档，税率30%、40%、50%、60%，速算扣除系数0%、5%、15%、35%。",
+    "stamp 对个人买卖住房暂免，个人出租、承租住房的租赁合同免税。已核对2022年第23号公告附件1第20、21项。非住房产权转让书据按价款万分之五，普通租赁合同按租金千分之一，各自核算。",
+    "reduced 对房产税、城镇土地使用税和本模型非证券印花税在已有优惠后按资格减半。资格未知且会改变金额时返回 unknown。土地增值税不叠加。"
+  ],
+  "boundary":"只处理中国大陆自然人（含外籍）符合指定范围的不动产普通交易和持有使用，境外主体代理扣缴、外币折算和涉外特别豁免另核。地方个人住房试点只分流，不根据城市名称直接免税或征税。非全年从价房产税和土地税、混用、转租、免租期、特殊保障房、征收搬迁、开发清算、核定征收、赠与继承、零基数、特殊合同及未列举印花税税目另核。输入按各税分别取数，不汇总，不代替征管取整或申报。契税、增值税、所得税另核。",
+  "tests":[
+    "CN.Ind.Property.saleRelief","CN.Ind.Property.gainUnaffectedByHalf","CN.Ind.Property.privatePilotReview",
+    "CN.Ind.Property.homeLease","CN.Ind.Property.homeLeaseExempt","CN.Ind.Property.privateUse",
+    "CN.Ind.Property.privateLand","CN.Ind.Property.trade","CN.Ind.Property.stampRates","CN.Ind.Property.buyer",
+    "CN.Ind.Property.thresholds","CN.Ind.Property.actualGain","CN.Ind.Property.missing","CN.Ind.Property.edges"
+  ]
+}

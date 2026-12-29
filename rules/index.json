@@ -1,0 +1,330 @@
+{
+  "upstream": "https://github.com/haraldschilly/austrian-law-lean/blob/8d1e27ee323d96afa28aad776c62326dcf5a958a/",
+  "scope": "中国大陆 2025、2026 年居民综合所得年度试算，奥地利 2026 年普通分档税额及国民议会选举模型。每次只核验一个领域。",
+  "modules": {
+    "tax": {
+      "source": "AustrianLawLean/EStG/Tarif.lean",
+      "sha256": "f9959658e7665861f7169f8a2f89e7758bf61f088d4d6b2f221b7f6bc99f741c",
+      "snapshot": "2026-12-15",
+      "fields": {
+        "taxable_eur": "年度应税所得，非月薪或税前工资。欧元十进制字符串，非负，最多两位小数。"
+      },
+      "boundary": "仅适用抵免前普通分档税额。未处理所得认定、特殊税率、抵免、退补税和工资代扣。仅 tax.rounded 将 §39 取整简化用于抵免前税额。",
+      "keywords": [
+        "税",
+        "收入",
+        "税档",
+        "个税",
+        "年薪",
+        "应税所得",
+        "EStG",
+        "所得税法",
+        "tax",
+        "Einkommen",
+        "Tarif",
+        "Steuer",
+        "§33",
+        "第33条"
+      ],
+      "rules": {
+        "tax.exact": {
+          "title": "抵免前、取整前的分档税额",
+          "keywords": [
+            "精确",
+            "抵免前",
+            "税额",
+            "分档",
+            "取整前",
+            "steuerGenau",
+            "未取整"
+          ],
+          "fn": "steuerGenau",
+          "lines": [
+            99,
+            111
+          ],
+          "law": [
+            [
+              "奥地利 EStG §33(1)",
+              "https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html"
+            ],
+            [
+              "BMF 2026 年税率表",
+              "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html"
+            ]
+          ],
+          "unit": "EUR/10000"
+        },
+        "tax.rounded": {
+          "title": "按模型取整的抵免前分档税额",
+          "keywords": [
+            "整欧元",
+            "四舍五入",
+            "取整后",
+            "取整的",
+            "festgesetzt",
+            "§39",
+            "第39条",
+            "取整"
+          ],
+          "fn": "festgesetzt",
+          "lines": [
+            103,
+            115
+          ],
+          "law": [
+            [
+              "奥地利 EStG §33(1)",
+              "https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html"
+            ],
+            [
+              "BMF 2026 年税率表",
+              "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html"
+            ],
+            [
+              "奥地利 EStG §39(3)",
+              "https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263365/NOR40263365.html"
+            ]
+          ],
+          "unit": "EUR"
+        }
+      },
+      "jurisdiction": "AT",
+      "years": [
+        2026
+      ]
+    },
+    "election": {
+      "source": "AustrianLawLean/NRWO/Wahlrecht.lean",
+      "sha256": "e8caef56fa990747c17c7f490386bccf1a8ea4d7c8148ed895c28977743a80a8",
+      "snapshot": "2026-12-03",
+      "fields": {
+        "citizen_on_record_date": "基准日有奥地利国籍，布尔值",
+        "age_on_election_day": "投票日已满的周岁数，非负整数",
+        "excluded_on_record_date": "基准日被剥夺选举权，布尔值。未被剥夺为 false，没提不等于 false。"
+      },
+      "boundary": "只检验奥地利国民议会选举的模型条件。未处理选民登记、参选特别排除事由、日期推定或法院裁量。",
+      "keywords": [
+        "选举",
+        "投票",
+        "选民",
+        "参选",
+        "候选人",
+        "国民议会",
+        "NRWO",
+        "Wahl",
+        "election",
+        "vote",
+        "竞选",
+        "被选举权",
+        "§21",
+        "第21条"
+      ],
+      "rules": {
+        "election.vote": {
+          "title": "能否投票",
+          "keywords": [
+            "投票",
+            "选民",
+            "wahlberechtigt",
+            "vote",
+            "选举权"
+          ],
+          "fn": "wahlberechtigt",
+          "lines": [
+            47,
+            60
+          ],
+          "law": [
+            [
+              "奥地利 NRWO §21",
+              "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245532/NOR40245532.html"
+            ],
+            [
+              "奥地利 B-VG 第26条",
+              "https://www.ris.bka.gv.at/eli/bgbl/1930/1/A26/NOR40188240"
+            ]
+          ],
+          "unit": "Bool"
+        },
+        "election.stand": {
+          "title": "是否满足参选的已建模条件",
+          "keywords": [
+            "参选",
+            "候选人",
+            "waehlbar",
+            "wählbar",
+            "stand",
+            "竞选",
+            "被选举权",
+            "被选举",
+            "当选",
+            "议员",
+            "candidate"
+          ],
+          "fn": "waehlbar",
+          "lines": [
+            47,
+            64
+          ],
+          "law": [
+            [
+              "奥地利 NRWO §21",
+              "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245532/NOR40245532.html"
+            ],
+            [
+              "奥地利 B-VG 第26条",
+              "https://www.ris.bka.gv.at/eli/bgbl/1930/1/A26/NOR40188240"
+            ]
+          ],
+          "unit": "Bool"
+        }
+      },
+      "jurisdiction": "AT",
+      "years": [
+        2026
+      ]
+    },
+    "cn_taxable": {
+      "jurisdiction": "CN",
+      "years": [
+        2025,
+        2026
+      ],
+      "upstream": "https://github.com/lean-cn-law/lean-cn-law/blob/94f3c852575f2ee70607901de7abab53d03b5631/",
+      "source": "CnLaw/Semantics/Economic/Taxation/IncomeTax.lean",
+      "namespace": "CnLaw.Semantics.IncomeTax",
+      "sha256": "945d5b7109a72d4a0ca0ebf63307b01d680379c318ad4a9d87b0da22915eb868",
+      "snapshot": "94f3c852",
+      "boundary": "只核算中国大陆居民综合所得按年计税、减免前的税额。未核定扣除资格，未减免、未扣预缴，不代表补退税。单独计税奖金、非居民、经营所得均不在此入口内。",
+      "keywords": [
+        "个人所得税法",
+        "个税",
+        "所得税",
+        "税额",
+        "综合所得",
+        "年收入",
+        "税率表一",
+        "税率",
+        "中国个税",
+        "大陆个税",
+        "年度汇算",
+        "年度税额",
+        "税档",
+        "居民个人",
+        "comprehensiveTaxQuickFen",
+        "comprehensiveTaxBracketSumFen"
+      ],
+      "fields": {
+        "resident": "确认按居民个人综合所得年度计税，须为 true",
+        "taxable_cny": "年度综合所得应纳税所得额，人民币元字符串，已经扣除 6 万元和其他扣除。"
+      },
+      "rules": {
+        "cn.annual": {
+          "title": "综合所得年度税额（减免前）",
+          "keywords": [
+            "应纳税所得额",
+            "扣除后",
+            "税基",
+            "计税所得",
+            "综合所得税率",
+            "速算扣除",
+            "逐档"
+          ],
+          "fn": "comprehensiveTaxQuickFen",
+          "lines": [
+            165,
+            189
+          ],
+          "unit": "CNY_FEN",
+          "law": [
+            [
+              "《中华人民共和国个人所得税法》第三条、第六条、第十一条及税率表一",
+              "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+            ],
+            [
+              "《个人所得税综合所得汇算清缴管理办法》第三条",
+              "https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/grsds/202502/t475327.html"
+            ],
+            [
+              "广东税务年度税率及速算扣除数（第 21 页）",
+              "https://guangdong.chinatax.gov.cn/gdsw/sszc123/2026-12/04/7f1fee10ced74f71abdd263049462de8/files/96958eaca2e542c3b5a3f1291d82d623.pdf#page=21"
+            ]
+          ]
+        }
+      }
+    },
+    "cn_salary": {
+      "jurisdiction": "CN",
+      "years": [
+        2025,
+        2026
+      ],
+      "upstream": "https://github.com/lean-cn-law/lean-cn-law/blob/94f3c852575f2ee70607901de7abab53d03b5631/",
+      "source": "CnLaw/Semantics/Economic/Taxation/IncomeTax.lean",
+      "namespace": "CnLaw.Semantics.IncomeTax",
+      "sha256": "945d5b7109a72d4a0ca0ebf63307b01d680379c318ad4a9d87b0da22915eb868",
+      "snapshot": "94f3c852",
+      "boundary": "只核算中国大陆居民综合所得按年计税、减免前的税额。未核定扣除资格，未减免、未扣预缴，不代表补退税。单独计税奖金、非居民、经营所得均不在此入口内。",
+      "keywords": [
+        "个人所得税法",
+        "个税",
+        "所得税",
+        "税额",
+        "综合所得",
+        "年收入",
+        "税率表一",
+        "税率",
+        "中国个税",
+        "大陆个税",
+        "年度汇算",
+        "年度税额",
+        "税档",
+        "居民个人",
+        "comprehensiveTaxQuickFen",
+        "comprehensiveTaxBracketSumFen",
+        "工资",
+        "年薪",
+        "薪金"
+      ],
+      "fields": {
+        "resident": "居民个人，须为 true",
+        "salary_only": "综合所得仅含普通工资薪金，须为 true",
+        "salary_cny": "未减除费用的全年普通工资薪金，元字符串",
+        "additional_deductions_cny": "除基本减除费用 6 万元外，全年已核定的全部可扣除额合计。元字符串，无其他扣除须明确填 0。"
+      },
+      "rules": {
+        "cn.salary": {
+          "title": "仅有普通工资薪金时的年度税额（减免前）",
+          "keywords": [
+            "年薪",
+            "工资",
+            "薪金",
+            "税前",
+            "工资收入"
+          ],
+          "fn": "comprehensiveTaxQuickFen",
+          "lines": [
+            155,
+            189
+          ],
+          "unit": "CNY_FEN",
+          "law": [
+            [
+              "《中华人民共和国个人所得税法》第三条、第六条、第十一条及税率表一",
+              "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+            ],
+            [
+              "《个人所得税综合所得汇算清缴管理办法》第三条",
+              "https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/grsds/202502/t475327.html"
+            ],
+            [
+              "广东税务年度税率及速算扣除数（第 21 页）",
+              "https://guangdong.chinatax.gov.cn/gdsw/sszc123/2026-12/04/7f1fee10ced74f71abdd263049462de8/files/96958eaca2e542c3b5a3f1291d82d623.pdf#page=21"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

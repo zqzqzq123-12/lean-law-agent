@@ -1,0 +1,70 @@
+{
+  "id": "cn.pit.residence",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "中国个人所得税法第一条的居民个人身份判断",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-24",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一条",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "《中华人民共和国个人所得税法实施条例》第二条",
+      "https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3963364/content.html"
+    ],
+    [
+      "财政部 税务总局公告2019年第34号第二、三条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html"
+    ]
+  ],
+  "keywords": [
+    "183天",
+    "一百八十三天",
+    "182天",
+    "居民身份",
+    "居民个人",
+    "中国个税",
+    "个税法第一条",
+    "税收居民",
+    "非居民",
+    "居住天数",
+    "国内居住",
+    "无住所",
+    "税收住所",
+    "居民判定",
+    "纳税居民",
+    "个税居民",
+    "个人所得税法第一条"
+  ],
+  "symbol": "CN.PIT.residentStatus",
+  "fields": {
+    "year": "Nat，单个公历纳税年度，2019 年起。不得合并跨年天数。",
+    "domicile": "Option Bool，按税法认定的中国境内住所。不能按房产、国籍或地址推定。未核定传 none。",
+    "days": "Option Nat，同年境内累计满 24 小时的自然日数。不得用入境次数或小时总和替代。未知传 none。",
+    "yearClosed": "Bool，是否已结束纳税年度且取得了完整年度数据。未结年或不完整时传 false。"
+  },
+  "result": "some true 表示居民个人，some false 表示非居民个人，none 请核查年度、天数上限、材料完整性或未知条件。",
+  "mapping": [
+    "个税法第一条规定有住所或累计满183天。任一条件成立可返回居民。无住所且全年不足183天返回非居民。",
+    "实施条例第二条要求按习惯性居住等事实判定住所。这个判断作为外部输入。",
+    "2019年第34号公告第二条明确无住所人员的天数口径。仅接收已核定的天数，第三条规定施行日期。",
+    "未知、错误或未完结时的 none 是对证据不足的处理，并非法定的第三种身份。"
+  ],
+  "boundary": "仅判断中国国内个税法身份。住所和合规停留天数由外部核实。不处理税收协定、境外所得免税、六年规则、税额和申报义务。适用时重新核对规则版本。",
+  "tests": [
+    "CN.PIT.atThreshold",
+    "CN.PIT.belowThreshold",
+    "CN.PIT.zeroDays",
+    "CN.PIT.domesticDomicile",
+    "CN.PIT.yearInProgress",
+    "CN.PIT.alreadyEnough",
+    "CN.PIT.missingDomicile",
+    "CN.PIT.missingDays",
+    "CN.PIT.invalidDays",
+    "CN.PIT.leapYear",
+    "CN.PIT.wrongPeriod"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "cn.pit.historical_balance",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "2022、2023所得年度居民综合所得汇算差额",
+  "effective_from": "2022-01-01",
+  "effective_to": "2023-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "国家税务总局公告2023年第3号第一项（2022年度）",
+      "https://www.chinatax.gov.cn/chinatax/n810341/n810765/c102408/202302/c5196128/content.html"
+    ],
+    [
+      "国家税务总局公告2024年第2号第一项（2023年度）",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5221099/content.html"
+    ],
+    [
+      "个人所得税法第一、二、六、十一条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ]
+  ],
+  "keywords": [
+    "历史汇算差额",
+    "2022年度",
+    "2023年度",
+    "应补税额",
+    "已预缴税额"
+  ],
+  "symbol": "CN.PIT.HistoricalBalance.balance",
+  "fields": {
+    "year": "Nat，取得综合所得的公历年。",
+    "resident": "Option Bool，按该年核实的税收居民身份。",
+    "finalTax": "Option Nat，人民币分，本年度综合所得最终应纳税额，已考虑适用的减免。",
+    "prepaid": "Option Nat，人民币分，本年度综合所得已预缴税额合计，不含单独计税项目。"
+  },
+  "result": "Option Int，单位分。正为补税差额，负为退税差额，零为持平。none 表示资料不足或不适用。",
+  "mapping": [
+    "按所得期选用2022年度、2023年度汇算公告第一项。有效区间指所得所属期，排除其他年度。",
+    "仅居民个人普通境内综合所得适用。身份不符或未核定则停止。",
+    "当年最终应纳税额减当年已预缴税额，保留符号。未查明的金额不作零处理。"
+  ],
+  "boundary": "不核定税基、分类、减免、预缴、免办条件、特殊申报及境外抵免。正负差额不代表必须办理、已补缴或已退库。不直接用于计算更正后的实际缴款。",
+  "tests": [
+    "CN.PIT.HistoricalBalance.positive",
+    "CN.PIT.HistoricalBalance.negative",
+    "CN.PIT.HistoricalBalance.equal",
+    "CN.PIT.HistoricalBalance.earlier",
+    "CN.PIT.HistoricalBalance.later",
+    "CN.PIT.HistoricalBalance.noTaxData",
+    "CN.PIT.HistoricalBalance.noPrepaid",
+    "CN.PIT.HistoricalBalance.nonresident",
+    "CN.PIT.HistoricalBalance.missingStatus"
+  ]
+}

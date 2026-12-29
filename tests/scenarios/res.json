@@ -1,0 +1,74 @@
+{
+  "name": "居民个人",
+  "rule": "cn.pit.residence",
+  "version": "1",
+  "unit": "是否",
+  "premise": "仅判断当年国内法税收居民身份。居住日已按完整 24 小时统计。年度结束表示是否已取得全年完整记录。null 表示尚不能据此认定。",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一条",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "财政部 税务总局公告2019年第34号第二、三条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "RES-182",
+      "period": "2025-12-31",
+      "input": {
+        "有住所": false,
+        "境内完整天数": 182,
+        "年度结束": true
+      },
+      "output": false,
+      "reason": "无住所，全年仅满 182 天，未达居民门槛。"
+    },
+    {
+      "id": "RES-183",
+      "period": "2025-12-31",
+      "input": {
+        "有住所": false,
+        "境内完整天数": 183,
+        "年度结束": true
+      },
+      "output": true,
+      "reason": "增加一天即满 183 天，门槛含当天。"
+    },
+    {
+      "id": "RES-DOMICILE",
+      "period": "2025-12-31",
+      "input": {
+        "有住所": true,
+        "境内完整天数": 182,
+        "年度结束": true
+      },
+      "output": true,
+      "reason": "已核实在境内有住所，无需再以天数满足居民条件。"
+    },
+    {
+      "id": "RES-MISSING",
+      "period": "2025-12-31",
+      "input": {
+        "有住所": null,
+        "境内完整天数": 182,
+        "年度结束": true
+      },
+      "output": null,
+      "reason": "只有天数不足，住所尚未核定，两种身份均有可能。"
+    },
+    {
+      "id": "RES-NOLOG",
+      "period": "2025-12-31",
+      "input": {
+        "有住所": false,
+        "境内完整天数": null,
+        "年度结束": true
+      },
+      "output": null,
+      "reason": "没有天数记录不能填成零天。"
+    }
+  ]
+}

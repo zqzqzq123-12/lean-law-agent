@@ -1,0 +1,100 @@
+{
+  "id": "cn.pit.platform",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "互联网平台企业为居民从业人员按连续收入月份累计预扣劳务报酬个人所得税",
+  "effective_from": "2025-10-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《国家税务总局关于互联网平台企业为平台内从业人员办理扣缴申报、代办申报若干事项的公告》（2025年第16号）第一、五条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5241472/content.html"
+    ],
+    [
+      "国家税务总局关于2025年第16号公告的解读第二至四问及例1，适格企业、劳务范围、断收重算及负差额",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5241475/content.html"
+    ],
+    [
+      "《个人所得税扣缴申报管理办法（试行）》（国家税务总局公告2018年第61号）第六条及附件个人所得税预扣率表一，按第16号公告引用累计预扣方法",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html"
+    ],
+    [
+      "安徽省税务局办税资料《个人所得税预扣率表一》，仅取七级预扣率和速算扣除数",
+      "https://anhui.chinatax.gov.cn/module/download/downfile.jsp?classid=0&filename=c883ca227ce7428180737dabc640ee05.pdf#page=13"
+    ],
+    [
+      "浙江省税务局《平台为从业人员办理预扣预缴时，能否减除从业人员的专项附加扣除？》援引《个人所得税法实施条例》第二十八条",
+      "https://zhejiang.chinatax.gov.cn/art/2026/2/10/art_26038_654614.html"
+    ]
+  ],
+  "keywords": [
+    "平台劳务报酬",
+    "平台佣金",
+    "互联网平台企业",
+    "平台内从业人员",
+    "平台从业者",
+    "网络主播",
+    "平台配送",
+    "平台劳务",
+    "直播收入",
+    "累计预扣法",
+    "预扣率表一",
+    "平台预扣",
+    "连续取得",
+    "月份中断",
+    "断收",
+    "累计减除费用",
+    "平台个税",
+    "2025年第16号"
+  ],
+  "symbol": "CN.PIT.Platform.assess",
+  "fields": {
+    "period": "Nat，本次计算截止月 YYYYMM。每次仅限同一公历年，最早202510。跨年分别计算。",
+    "eligible": "Option Bool。已确认居民个人从适格平台企业取得适用公告的劳务报酬传 some true。需核实企业已报送平台基本信息表或为其负责结算的相关运营主体，所得确属劳务。已排除传 some false，未知传 none。",
+    "complete": "Option Bool。已核实同一人、同一平台企业、同一年度，自有效累计起点到本月逐月资料完整传 some true。首月按年初、当年首次取得、已确认断档后重起或已核准的政策起算月。不得截去有连续收入的前月。资料不全或不明不能传真。",
+    "months": "List (Option Month)，按时间正序逐月连续列到 period。some .gap 明确该月在该平台无劳务收入，none 为未知。some (.basic [金额...]) 是当月所有正数报酬且确认免税收入、其他扣除、减免税额均为零。some (.adjusted [金额...] exempt other relief) 须传该月新增免税收入、准予其他扣除和减免税额，均为 Option Nat，未核实传 none。金额单位人民币分，收入按税务口径减费前、预扣前金额，非到账净额。",
+    "paid": "Option Nat，本连续段从起始月到上月本平台实际已预扣预缴合计，单位分。首月和无收入月填写经核实的 some 0。不能带入断档以前的税款，不能拿模拟结果冒充实扣。未知传 none。simulate 不接收此项。"
+  },
+  "result": "assess 返回 Option Nat，截止月应预扣额，单位分。simulate 的前四项参数相同，假定历月足额扣缴后返回按输入顺序的 Option (List Nat)，仅用于推演。some 0 是当月无需再扣，负差额暂不退。none 为范围外、资料不足、冲突或正税额非整分。",
+  "mapping": [
+    "第16号公告第一条和解读第二至四问。按同一平台企业归集，不能跨平台合并。月内多笔先合计，只算一个月。按商品销售、运输服务等已判为经营所得的记录应排除。",
+    "advance 遇到核实无收入的整月清空连续段，下一笔从一个月起算。跨年另起，未核实的空白月份不能据此重算。平台持续收款跨越2025年10月施行时点且起算方式未明确时暂停。",
+    "base100 用累计收入减20%费用、累计免税收入、连续月份数乘5000元和累计依法确定的其他扣除。专项附加扣除不在此扣。累计税基最低为零，中间单位百分之一分。",
+    "tax10000 按表一在3.6、14.4、30、42、66、96万元分档，税率依次为3%、10%、20%、25%、30%、35%、45%，速算扣除数为0、2520、16920、31920、52920、85920、181920元。中间税款单位万分之一分。",
+    "payable 减去本段累计减免税额和本月前已预扣税额，非正数当月按零处理，后续保留实扣金额。正税额不能精确到分不自行舍入。assess 按实扣记录，simulate 按历月足额扣缴假设。",
+    "解读第三问例1未指定年份。officialSequence 用2026年6至12月复现调整后算法，两个月断档前应扣18元、30元，断档后为22.80元、0元、36元，共106.80元。11月差额负6元不退。没有将新规追溯到2025年6月。"
+  ],
+  "boundary": "仅核算平台劳务报酬累计预扣个人所得税。平台身份、劳务或佣金性质、取得月份、各笔金额、当月新增调整项目归属和实扣凭证须另核。不含工资、经营所得、普通非平台劳务、保险营销员及证券经纪人佣金、非居民、月内分次实际补扣、冲销更正、增值税、附加税费、年度汇算及退税。多平台各自分开。2025年10月前后衔接不明时不得假定10月首次取得。未来期间复查政策。",
+  "tests": [
+    "CN.PIT.Platform.gapResets",
+    "CN.PIT.Platform.missingNotGap",
+    "CN.PIT.Platform.monthlyAllowance",
+    "CN.PIT.Platform.firstBand",
+    "CN.PIT.Platform.noNegativePayment",
+    "CN.PIT.Platform.officialSequence",
+    "CN.PIT.Platform.negativeMonth",
+    "CN.PIT.Platform.laterRecovery",
+    "CN.PIT.Platform.paidAsRecorded",
+    "CN.PIT.Platform.multiplePayments",
+    "CN.PIT.Platform.withItems",
+    "CN.PIT.Platform.threshold",
+    "CN.PIT.Platform.firstUpper",
+    "CN.PIT.Platform.secondBand",
+    "CN.PIT.Platform.highestBand",
+    "CN.PIT.Platform.freshStart",
+    "CN.PIT.Platform.priorSegmentCredit",
+    "CN.PIT.Platform.periodBeforeStart",
+    "CN.PIT.Platform.crossEffectiveDate",
+    "CN.PIT.Platform.crossYear",
+    "CN.PIT.Platform.badDate",
+    "CN.PIT.Platform.notEligible",
+    "CN.PIT.Platform.unknownOrigin",
+    "CN.PIT.Platform.unknownMonth",
+    "CN.PIT.Platform.missingPaid",
+    "CN.PIT.Platform.missingItems",
+    "CN.PIT.Platform.emptyPayments",
+    "CN.PIT.Platform.excessExemption",
+    "CN.PIT.Platform.fractionalTax"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "cn.ind.repurchase",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民换购住房个人所得税退税资格和按产权份额计算的退税金额",
+  "effective_from": "2022-10-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "财政部 税务总局公告2022年第30号第一至四、第六条，2022年10月至2023年换购住房个税优惠",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201996/content.html"
+    ],
+    [
+      "财政部 税务总局 住房城乡建设部公告2023年第28号第一至四条，2024至2025年延续换购住房个税优惠",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211532/content.html"
+    ],
+    [
+      "财政部 税务总局 住房城乡建设部公告2026年第3号第一至四条，2026至2027年延续换购住房个税优惠",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5246971/content.html"
+    ],
+    [
+      "《国家税务总局关于支持居民换购住房个人所得税政策有关征管事项的公告》（2022年第21号）第一至七条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196822/content.html"
+    ],
+    [
+      "《国家税务总局关于个人所得税有关征管事项的公告》（2026年第12号）第二条，2026至2027年参照2022年第21号公告执行",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5250556/content.html"
+    ],
+    [
+      "税务总局对2022年第21号公告的解读，第一至四问及例2、例3",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200918/content.html"
+    ],
+    [
+      "上海市税务局《有关居民换购住房等个人所得税优惠政策相关热点问答》第一至三问，连续政策期间",
+      "https://shanghai.chinatax.gov.cn/tax/zcfw/rdwd/202601/t479232.html"
+    ],
+    [
+      "佛山市税务局纳税人学堂2025年换购住房问答，延续期间的出售、新购时间及产权份额",
+      "https://guangdong.chinatax.gov.cn/gdsw/fssw_nsrxt_kjxz/2025-10/09/content_0bce2918d5514cbda89f1532a0effcd3.shtml"
+    ]
+  ],
+  "keywords": [
+    "换购住房",
+    "换购退税",
+    "买房退税",
+    "卖房退税",
+    "卖一买一",
+    "先卖后买",
+    "先售后购",
+    "置换住房",
+    "住房置换",
+    "同城换房",
+    "换房退税",
+    "产权份额",
+    "居民换购",
+    "一年内买房",
+    "房屋换购",
+    "购房退税"
+  ],
+  "symbol": "CN.Ind.Repurchase.assess",
+  "fields": {
+    "inScope": "Facts.inScope 为 Option Bool，已核实同一自然人在境内出售自有住房并在市场另购住房，限单次卖出对应单次购买。涉外、特殊交易另核，不能依国籍推定。以下字段均属于 Facts，缺失统一为 none。",
+    "sold": "Option Nat，YYYYMMDD，出售住房时本人个税完税日。",
+    "bought": "Option Nat，YYYYMMDD。新建住房取住建部门交易合同备案日，二手房取契税完税时间或不动产权证登记时间。二者可能改变结论且口径未确认时传 none。",
+    "boundaryOK": "Option Bool，仅同一日或次年对应日需另核是否满足出售后一年内。闰日出售以次年2月28日作为需核边界。确认满足传 some true，确认不满足传 some false。",
+    "sameCity": "Option Bool，两房位于同一直辖市、副省级城市、地级市（地区、州、盟）的行政区划范围，跨区县不当然跨城市。",
+    "owner": "Option Bool，卖房纳税人本人也是新购住房产权人或共有人。仅亲属持有不能替代。",
+    "formalities": "Option Bool，旧房个税依法缴纳且已变更登记，新购二手房契税依法缴纳且已变更登记，或新房已按规定备案。按新房类型核对应适用的手续。",
+    "evidence": "Option Bool，身份、有效售购合同、新购二手房产权证或新房备案合同、申请表及主管税务机关要求的资料是否已齐备。交易已被撤销等不再符合条件的情形不得传 true。",
+    "pricesVerified": "Option Bool，两笔均已核定为不含增值税的整套价格。与核定计税价格不一致用核定价。禁止直接填含税金额并声明已核。",
+    "saleNet": "Option Nat，分，出售住房的整套市场成交金额，按 pricesVerified 口径调整。",
+    "buyNet": "Option Nat，分，整套新房网签备案合同成交金额或二手房成交金额，按 pricesVerified 口径调整。",
+    "saleShare": "Option (Nat × Nat)，本人旧房产权份额的正整数分子和分母，独有为 some (1,1)。",
+    "buyShare": "Option (Nat × Nat)，本人新房产权份额，要求大于零且不超过1。无产权时 owner 传 some false。",
+    "paid": "Option Nat，分，本人已缴纳的该套旧房转让个税，不能填全体共有人合计税额，亦不能再乘产权份额。"
+  },
+  "result": "amount n 表示可申请的计算金额为 n 分，fraction n d 为精确 n/d 分，取整另核。ineligible 表示已确认不符合同城、产权或先售后购期限，pending 表示相关手续或证明材料尚未齐备，unknown 为关键事实待核，invalid 为日期、金额或份额错误，outside 为本版本不适用。任何金额均待主管税务机关审核。",
+  "mapping": [
+    "三期公告第一条和税务机关连续期间解读对应 assess。两笔交易均须落入2022年10月1日至2027年12月31日，期间连续适用。withinYear 按法定日期核对先售后购，跨年不重置期限。对未核定的同日先后或周年边界不作推定。",
+    "三期公告第三条对应 sameCity 和 owner。任一已核不符即不可享受。2022年第21号第三至六条对应日期、登记及材料。2026年第12号第二条明确继续参照该征管公告执行。",
+    "三期公告第二条和2022年第21号第一、二条对应 pricesVerified 和 byShare。两套均用不含增值税价格和本人实际产权份额，将金额乘各自份额并通分。不得先把分数份额舍入为百分数。",
+    "通分后卖出权益为 x，买入权益为 y，已缴个税为 p。退税为 p × min(x,y) / x。numerator 是这个精确分数的分子，refundCap 证明分子不超过 p × x。实际输出只在可整除时化为整数分。",
+    "总局解读例2和例3的四个金额分别由 officialFull、officialLower、officialHalf、officialBoth 复算。其余实例为合成数据。"
+  ],
+  "boundary": "按一名纳税人一次出售与一次重购判断，不处理多笔配对、共有权争议、未核定的计税价格和税额、退税申报时效、后续合同解除或撤销导致的退税缴回。不能据本模块确定最终退库金额。资料冲突须先核实。跨政策期按税务机关连续期间解读处理，周年或同日边界另核。本规则不计算原交易应纳税额。",
+  "tests": [
+    "CN.Ind.Repurchase.refundCap",
+    "CN.Ind.Repurchase.fullAtOrAbove",
+    "CN.Ind.Repurchase.lowerProportional",
+    "CN.Ind.Repurchase.morePurchaseNoLess",
+    "CN.Ind.Repurchase.zeroPaid",
+    "CN.Ind.Repurchase.noOtherCity",
+    "CN.Ind.Repurchase.noOtherOwner",
+    "CN.Ind.Repurchase.buyBeforeSale",
+    "CN.Ind.Repurchase.officialFull",
+    "CN.Ind.Repurchase.officialLower",
+    "CN.Ind.Repurchase.officialHalf",
+    "CN.Ind.Repurchase.officialBoth",
+    "CN.Ind.Repurchase.continued",
+    "CN.Ind.Repurchase.lastDay",
+    "CN.Ind.Repurchase.expired",
+    "CN.Ind.Repurchase.late",
+    "CN.Ind.Repurchase.missingEvidence",
+    "CN.Ind.Repurchase.papersPending",
+    "CN.Ind.Repurchase.grossUnverified",
+    "CN.Ind.Repurchase.badShare",
+    "CN.Ind.Repurchase.preciseFraction"
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "title": "出售境外公寓，离境多一天会少缴多少税？",
+  "question": "无住所外籍工程师在两种离境记录下，出售 A 国公寓能否免税，抵免前和抵免后在中国应缴多少个人所得税？",
+  "topic": "境外财产转让所得",
+  "kind": "模拟咨询",
+  "period": "2025 年度",
+  "as_of": "2026-12-27",
+  "mode": "conditional",
+  "rules": {
+    "cn.pit.residence": "1",
+    "cn.ind.overseas_scope": "1",
+    "cn.ind.foreign_home": "1",
+    "cn.ind.foreign_credit": "1"
+  },
+  "rule_dates": {
+    "cn.pit.residence": [
+      "2025-12-15"
+    ],
+    "cn.ind.overseas_scope": [
+      "2025-12-15"
+    ],
+    "cn.ind.foreign_home": [
+      "2025-12-15"
+    ],
+    "cn.ind.foreign_credit": [
+      "2025-12-15"
+    ]
+  },
+  "decision": "单次离境最长恰好 30 天，本次售房不能免税。您在中国应缴个税 {{amountBefore}}，抵免 {{amountCredit}} 后还需缴 {{amountDue}}。若 2024 年有一次离境 31 天且已依法备案，本次免税，无需在中国缴税。",
+  "scope": "您是外籍工程师，在中国内地任职且无住所。2025 年 12 月 15 日与配偶直接出售 A 国公寓，由 A 国个人买家在境外付款。本次模拟按所得归属中国 2025 年度、适用普通财产转让规则计算，不考虑税收协定及其他优惠。",
+  "facts": [
+    [
+      "身份",
+      "外籍工程师，在中国内地无住所并在境内任职，2025 年有 210 个完整居住日。",
+      "模拟题设"
+    ],
+    [
+      "此前六年",
+      "2019 至 2024 年每年在华满 183 天，最长单次离境恰好 30 天。另设 2024 年单次离境 31 天且已依法备案。",
+      "模拟题设与对照情形"
+    ],
+    [
+      "交易",
+      "2025 年 12 月 15 日夫妻直接转让 A 国公寓，A 国个人买家在境外付款。已合法折算整套售价 340 万元、核准原值 220 万元、合理费用 20 万元，本人三项份额均为 50%。",
+      "模拟题设"
+    ],
+    [
+      "境外抵免",
+      "本人已在 A 国实缴合格所得税 7 万元并有凭证，无其他 A 国所得、以前年度结转或本笔相关预缴。免税时另按排除规定处理。",
+      "模拟题设"
+    ],
+    [
+      "适用范围",
+      "普通财产转让，不适用协定及其他特别优惠。境外纳税年度最后一日按落在 2025 年处理。",
+      "前两项由题设指定，所属年度为本次模拟假设"
+    ]
+  ],
+  "reasons": [
+    [
+      "30 天与 31 天的区别在于六年记录是否中断",
+      "您在 2025 年居住 210 个完整日，两个情形下都是居民个人。按 2019 年第 34 号公告第一条，回看 2019 至 2024 年，您每年均满 183 天。单次离境恰好 30 天未超限，31 天则中断连续年限。公寓在境外且由境外个人付款，中断并备案后可免税。"
+    ],
+    [
+      "只按您取得的份额计算",
+      "整套售价 340 万元、原值 220 万元、合理费用 20 万元，均已折合人民币。三项各取一半，您的收入为 {{amountPrice}}，扣除原值 {{amountCost}} 和费用 {{amountFees}} 后，所得为 {{amountGain}}。按《个人所得税法》第三条、第六条，非免税时按 20% 单独计税。"
+    ]
+  ],
+  "analysis_title": "这笔交易在中国的个人所得税",
+  "compare": true,
+  "before": 2,
+  "heads": [
+    "本人税额",
+    "最长一次 30 天",
+    "31 天且已备案"
+  ],
+  "ledger": [
+    [
+      "抵免前应纳税额",
+      "{{amountBefore}}",
+      "{{amountExemptBefore}}"
+    ],
+    [
+      "本次实际抵免",
+      "{{amountCredit}}",
+      "{{amountExemptCredit}}"
+    ],
+    [
+      "抵免后还需缴纳",
+      "{{amountDue}}",
+      "{{amountExemptDue}}"
+    ]
+  ],
+  "action_title": "为什么免税后不能再抵 7 万元？",
+  "checklist": "您没有其他 A 国所得、往年结转或本次预缴。应税时，A 国抵免限额为 {{amountLimit}}，本人实缴的 7 万元凭证齐全，可全额抵免。免税时，这 7 万元不属于可抵免税款，不能抵减境内工资税款，也不能结转。",
+  "law_title": "哪些规定决定免税资格和抵免金额？",
+  "citations": [
+    {
+      "kind": "法律",
+      "title": "《个人所得税法》第一至三条、第六条第一款第五项、第七条",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html",
+      "rule": "无住所者一年在境内居住满 183 天即为居民。财产转让按收入扣除原值和合理费用后的余额单独计税，税率 20%。居民境外实缴个税可限额抵免。",
+      "application": "全年在华 210 个完整日，境外所得原则上纳税。若无豁免，您的转让所得 {{amountGain}} 乘以 20%，抵免前为 {{amountBefore}}。",
+      "claims": [
+        "caseResident",
+        "caseTransfer",
+        "caseCredit"
+      ]
+    },
+    {
+      "kind": "行政法规",
+      "title": "《个人所得税法实施条例》第四条、第十六至十八条",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5194444/content.html",
+      "rule": "无住所者在境内每年居住满 183 天的连续年度不足六年，经备案，境外来源且由境外单位或个人支付的所得可免税。共同转让财产按人、按次计税。",
+      "application": "买方是境外个人。若符合年限和备案条件，可享受免税。夫妻分别计算，售价、核准原值和合理费用均按您已确认的 50% 份额分配。",
+      "claims": [
+        "caseThirty",
+        "caseThirtyOne",
+        "caseSeparateShares",
+        "caseTransfer"
+      ]
+    },
+    {
+      "kind": "规范性文件",
+      "title": "财政部、税务总局公告 2019 年第 34 号第一至三条",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html",
+      "rule": "从 2019 年起算，境内停留满 24 小时才计一天。此前六年每年满 183 天且没有一年单次离境超过 30 天的，当年满 183 天须就境内外所得纳税。",
+      "application": "2025 年恰可回看 2019 至 2024 年。满 30 天不触发重新起算，即使备案也不能据此免税。若 2024 年一次离境 31 天，连续年限重新起算。",
+      "claims": [
+        "caseNoBreak",
+        "caseEveryContinuousRecord",
+        "caseEveryLongExit",
+        "caseThirty",
+        "caseThirtyOne"
+      ]
+    },
+    {
+      "kind": "规范性文件",
+      "title": "财政部、税务总局公告 2020 年第 3 号第一、二、九、十四条",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207136/content.html",
+      "rule": "自 2019 年度起，直接转让境外不动产属境外来源，财产转让单独计税。境外纳税年度与公历年不同的，按该年度最后一日所在的公历年确定所属期。",
+      "application": "按公寓位于 A 国确定来源，售房所得与境内工资分开计算。若 A 国税年末落在其他年份，应按对应年份重查当年居住及此前六年记录。",
+      "claims": [
+        "caseForeignSource",
+        "caseTransfer"
+      ]
+    },
+    {
+      "kind": "规范性文件",
+      "title": "财政部、税务总局公告 2020 年第 3 号第三、四、六、十条",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207136/content.html",
+      "rule": "抵免限额按国别合计，其他分类所得按中国税额计入。合格实缴税款凭证齐全且低于限额，可据实抵免。第四条第五项排除中国免税所得负担的境外税款。",
+      "application": "A 国只有这笔所得，应税时限额为 {{amountLimit}}。7 万元是您本人实际缴纳的税款，无需再减半。免税时这笔税款不能抵免，也不产生结转余额。",
+      "claims": [
+        "caseZeroShare",
+        "caseAnyWorld",
+        "caseCredit",
+        "caseExclusion"
+      ]
+    }
+  ],
+  "refs": {
+    "reason1": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "reason2": [
+      1,
+      2,
+      4
+    ],
+    "ledger": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "action": [
+      5
+    ]
+  },
+  "proof_scope": "模拟咨询。形式核对国内法居民、来源、此前六年时间门槛、备案分支、本人分摊、税基、税额、分国限额与抵免后余额。无住所、合规天数、有效境外付款人、备案、权属、原值费用、折算、凭证与可抵资格按题设取值。按境外所得对应中国 2025 年推演，未核定 A 国税年、税法或实际申报。限本笔本人，不含配偶和其他交易。案卷各模块法律复核待定。",
+  "bindings": {
+    "taxYear / domesticResident": "模拟按公告 2020 年第 3 号第九条所定中国年度为 2025。taxYear 为 Nat。居民身份由 residentStatus 2025 (some false) (some 210) true 返回 Option Bool，2025 年已完结。题设无住所、210 个完整日，外籍及职务不替代居住条件。",
+    "sourceOfSale / scopeInput": "题设直接出售位于境外的公寓，directSale 与 abroadHome 取 some true，来源用 ForeignHome.foreignSource。A 国买方按负有支付义务的境外个人处理，foreignPayer 为 some true。主情形备案无须查明传 none，对照为 some true。另证已备案也不改变 30 天分支，31 天未核备案时为 needFiling。",
+    "priorRows / OverseasScope.six": "题设只给 2019 至 2024 各年满 183 日和单次上界。caseEveryContinuousRecord 对任意有效完整历史及各年 d≥183、e≤30 证明连续，caseEveryLongExit 对任意有效历史且 2024 年 e=31 证明中断。计算采用 183 和 30 日为等价边界代表，替代情形仅将 2024 年 e 改为 31。代表值不宣称实际逐年天数。",
+    "saleInput / mainSale / exemptSale": "题设为本人的普通财产转让，ordinary 取 some true。两案以 OverseasScope.assess 的实际 Option Bool 为 inScope。price、cost、fees 三项分别为整套人民币 340000000、220000000、20000000 分，Entry.shared 分子和分母各为 1、2。依题设已折算并核准。由 ForeignHome.allocate 逐项分配，ForeignHome.assess 按人按次计税。",
+    "countryInput / assessed": "ForeignHome.taxBeforeCredit 的实际结果为 A 国其他分类所得中国税额。A 国内部编号 1，题设无其他 A 国所得，综合收入与经营税基均为 0。已缴 7000000 分为本人合格实缴额，不再分配或列费用。history 为 some []，无结转。ForeignCredit.assess 返回本国限额、当年及以前年度使用额和结转明细。",
+    "caseAnyWorld / normalizedCredit": "世界总额未给，不按零收入认定。caseZeroShare 及 caseAnyWorld 对任意全球收入与税额证明，当相应收入或税基为零时相应税额也为零，则 A 国两项占比贡献均为零。故选全零向量作等价运算代表，境内工资不受影响。",
+    "amountDue / amountExemptDue": "题设无预缴，dueHere 仅在税额和抵免额已确定且后者不超过前者时算差。免税时 ForeignHome 返回 exempt，不向国别抵免传入本笔境外税款。仅显式免税且排除抵免时列 0，待核或范围外状态不转换为 0。",
+    "复核范围": "caseResident 核身份，caseForeignSource 核直接转让的来源，caseThirty、caseThirtyOne 核征税范围，caseSeparateShares 与 caseTransfer 核分摊计税，caseCredit、caseExclusion 核转让税与抵免结果。原文条款匹配及事实假设另见正文。"
+  },
+  "money": {
+    "amountPrice": "1700000",
+    "amountCost": "1100000",
+    "amountFees": "100000",
+    "amountGain": "500000",
+    "amountBefore": "100000",
+    "amountLimit": "100000",
+    "amountCredit": "70000",
+    "amountDue": "30000",
+    "amountExemptBefore": "0",
+    "amountExemptCredit": "0",
+    "amountExemptDue": "0"
+  }
+}

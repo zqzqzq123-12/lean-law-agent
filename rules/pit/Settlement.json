@@ -1,0 +1,84 @@
+{
+  "id": "cn.pit.settlement",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人综合所得年度汇算的补退差额、退税申请和办理义务（2024至2027所得年度）",
+  "effective_from": "2024-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一、二、六、十、十一、十三、十四条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "《个人所得税综合所得汇算清缴管理办法》（国家税务总局令第57号）第二至七、二十二、二十四至二十六、三十六、三十七条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100011/c5238560/content.html"
+    ],
+    [
+      "《财政部 税务总局关于延续实施个人所得税综合所得汇算清缴有关政策的公告》（2023年第32号）",
+      "https://www.mof.gov.cn/jrttts/202308/t20230828_3904464.htm"
+    ],
+    [
+      "国家税务总局关于《个人所得税综合所得汇算清缴管理办法》的解读，第六条限额与第32号公告的衔接",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5238563/content.html"
+    ]
+  ],
+  "keywords": [
+    "汇算", "汇算清缴", "综合所得汇算", "年度汇算", "补税", "退税", "退补税", "补退税",
+    "应退", "应补", "免办", "免于办理", "需不需要办理", "申报义务", "退税申请",
+    "预缴税额", "未依法预扣", "漏报", "少申报", "未申报", "12万", "十二万", "400元",
+    "四百元", "2023年第32号", "第57号令", "总局令第57号"
+  ],
+  "symbol": "CN.PIT.settlement",
+  "fields": {
+    "year": "Nat，取得综合所得的公历年度，限定2024至2027。普通汇算在次年办理。必须使用完整年度资料。",
+    "resident": "Option Bool，该年度按税法是否为居民个人。仅 some true 适用。",
+    "beforeRelief": "Option Nat，分，已核定的全年综合所得按税率和速算扣除数算得的税额，尚未减免或扣除预缴。可取同年 CN.PIT.Comprehensive.annual 有效结果的第三项。",
+    "relief": "Option Nat，分，依法实际可用的年度减免税额。不得重复扣减或超过减免前税额。",
+    "prepaid": "Option Nat，分，本年度综合所得已预缴税额合计。不能混入单独计税项目。确认为零才传 some 0。",
+    "annualIncome": "Option Nat，分，第32号公告12万元门槛所指年度综合所得收入。须单独核定，不能直接以应纳税所得额、折算后收入额或到手工资替代。口径未核实时传 none。",
+    "lawfullyPrepaid": "Option Bool，是否已满足第57号令第六条依法预缴的前提。不得从已预缴金额正负推定。",
+    "withholdingOK": "Option Bool，核查第32号公告除外情形。确认不存在扣缴义务人未依法预扣预缴情形传 some true，确认存在传 some false，待核传 none。",
+    "omission": "Option Bool，是否因错用所得项目、扣缴义务人未依法履行扣缴义务或无扣缴义务人而少申报、未申报当年综合所得。原因和结果都要核实。不能从补税差额或单一原因推定。",
+    "requestRefund": "Option Bool，出现负差额时是否申请汇算退税。some false 表示明确不申请，意愿未明确传 none。零或正差额时忽略。"
+  },
+  "result": "some (balance, filing) 中 Int 差额按分计。正为补税差额，负数的绝对值为可申请退税的计算金额，零为持平。Filing 的 exemptBalance 为正差额可免办，noDifference 为持平无需办，refundDeclined 为不申请退税无需办，refundChoice 为申请则须办、不申请可不办，mustFile 为必须办理，unknown 为仅能确定差额。none 表示范围不符、居民身份未核定、三项关键金额缺失或减免越界，不代表无需办理。",
+  "mapping": [
+    "生效区间按第32号公告规定的所得取得日期登记。第57号令自2025年2月26日施行。本规则只处理该令施行后各年度的普通汇算，包括2024年度在2025年办理的汇算。",
+    "第57号令第三、四条对应 settlement。用减免前税额减去核定减免和已预缴税额，保留有符号差额。免于办理不把年税额或差额改为零。",
+    "第七条第三项对应 filingFor 的首个分支。所列原因造成少报或未报的，无论差额正负均需办理。即使金额缺失，已核实该项时也不能据 none 排除办理义务。",
+    "第六条第一、二项及第32号公告对应 withinSettlementLimits。正差额时，年度收入不超过12000000分或补税不超过40000分即可满足金额条件。还须依法预缴、无公告除外情形且排除第七条第三项。已知两项均超限、未依法预缴或存在公告除外情形时，依第七条第二项必须办理。",
+    "第六条第三、四项和第七条第一项对应零或负差额。已依法预缴且排除法定少报未报时，持平或符合退税条件而不申请者无需办理。负差额并申请退税者须办理。未明确是否申请时保留分支。仅在正差额的限额政策中单独检查公告除外情形。",
+    "第二十二、二十四至二十六条区分可申请的计算金额和实际退库。以前年度待补税或待更正、账户有效性及审核结果需另行核实。mustFile 不代表自动申请或获准退税。"
+  ],
+  "boundary": "限中国大陆居民个人境内普通综合所得，适用前核对当年法规及年度资料。未结年只能作假设计算。税额、收入口径、合法预缴及少报原因均由外部核定，材料冲突时先核实，未知传 none。排除境外所得、非居民、分类或单独计税项目、特殊提前汇算。未判断其他自行申报义务、逾期责任、更正、减免资格、退税审核和实际缴退。年度界限不表示第57号令本身于2027年到期。",
+  "tests": [
+    "CN.PIT.settlementKeepsBalance",
+    "CN.PIT.omissionRequiresFiling",
+    "CN.PIT.refundClaimRequiresFiling",
+    "CN.PIT.lawfulSmallBalance",
+    "CN.PIT.lawfulLowIncome",
+    "CN.PIT.overLimitsRequiresFiling",
+    "CN.PIT.withholdingFailureRequiresFiling",
+    "CN.PIT.settlementIncomeLimit",
+    "CN.PIT.settlementBalanceLimit",
+    "CN.PIT.settlementOverBoth",
+    "CN.PIT.settlementNotWithheld",
+    "CN.PIT.settlementNoLawfulPrepayment",
+    "CN.PIT.settlementOmissionDespiteRefund",
+    "CN.PIT.settlementOmissionDespiteEquality",
+    "CN.PIT.settlementEqual",
+    "CN.PIT.settlementClaimed",
+    "CN.PIT.settlementDeclined",
+    "CN.PIT.settlementUndecided",
+    "CN.PIT.settlementUnknownOmission",
+    "CN.PIT.settlementUnknownWithholding",
+    "CN.PIT.settlementUnknownIncome",
+    "CN.PIT.settlementUnknownRelief",
+    "CN.PIT.settlementInvalidRelief",
+    "CN.PIT.settlementBeforePeriod",
+    "CN.PIT.settlementAfterPeriod",
+    "CN.PIT.settlementNonresident"
+  ]
+}

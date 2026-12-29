@@ -1,0 +1,70 @@
+{
+  "id": "cn.pit.comprehensive",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人四项综合所得的年度收入额、应纳税所得额和减免前税额",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一至三条、第六条、第十一条及个人所得税税率表一",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "《个人所得税综合所得汇算清缴管理办法》（国家税务总局令第57号）第三、四、六、九、十条，自2025年2月26日起施行，仅用于核对现行口径",
+      "https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/grsds/202502/t475327.html"
+    ],
+    [
+      "《个人所得税扣缴申报管理办法（试行）》（国家税务总局公告2018年第61号）第八、十一条，仅用于单次稿酬预扣对照",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html"
+    ],
+    [
+      "国家税务总局2019年度汇算问答第三至五问，四项所得计算示例，仅供核算对照",
+      "https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/c101627/c5147704/5147704/files/936a47c7c6ee4048947fc8db145cd86b.pdf#page=12"
+    ],
+    [
+      "浙江税务《个人所得税综合所得汇算清缴提示案例》案例四，仅用于检验税率差的前提",
+      "https://zhejiang.chinatax.gov.cn/art/2025/3/14/art_24107_633921.html"
+    ]
+  ],
+  "keywords": [
+    "综合所得", "四项所得", "四项综合所得", "工资薪金", "劳务报酬", "稿酬", "特许权使用费",
+    "综合所得收入额", "应纳税所得额", "减除费用", "6万元", "六万元", "年度税率", "税率表一",
+    "超额累进", "减免前税额", "个税法第六条", "个人所得税法第六条"
+  ],
+  "symbol": "CN.PIT.Comprehensive.annual",
+  "fields": {
+    "salary": "Nat，人民币分，全年应并入的工资薪金，尚未减除6万元和其他扣除，不含已排除的免税收入或单独计税款项。",
+    "labor": "Nat，人民币分，全年应并入的劳务报酬收入，未折算。",
+    "manuscript": "Nat，人民币分，全年应并入的稿酬收入，未折算。",
+    "license": "Nat，人民币分，全年应并入的特许权使用费收入，未折算。",
+    "extraDeductions": "Nat，人民币分，除6万元外已核定归属本年度综合所得的专项扣除、专项附加扣除、依法确定的其他扣除和允许扣除的公益慈善捐赠总额。不含减免税额、预缴税额及三类收入折算费用。"
+  },
+  "result": "some (amount, base, tax) 依次为四项折算后的收入额、扣除后最低为零的应纳税所得额、减免前年度税额，均为人民币分。任一类别折算后或税额不能精确表示为整数分时返回 none，须另核舍入口径，不代表零税额。",
+  "mapping": [
+    "个税法第一、二、十一条规定按公历年合并居民个人的四项综合所得。调用人核定年度、身份、分类、免税范围及完整性。每项均须有已核定数值，确无该项方可填零。",
+    "个税法第六条对应 incomeAmount。工资薪金按输入额，劳务报酬及特许权使用费各取80%，稿酬取80%再乘70%，即56%。不套用按次预扣的800元费用。",
+    "taxable 从收入额中减去6000000分和 extraDeductions，余额最低为零。以6万元全部在综合所得中减除为前提，不得与经营所得重复扣除。",
+    "个税法第三条和税率表一对应 taxHundredths。税基以分输入，各档按下限的累计税额加超出部分计税。年度分界为3.6、14.4、30、42、66、96万元，税率依次为3%、10%、20%、25%、30%、35%、45%。内部金额单位为百分之一分。",
+    "exactFen 逐项检查整分，annual 只输出精确到分的结果。这是保守的计算限制。grossIncome 仅加总四项折算前输入。它、折算后收入额和税基不可混用，尤其不得未经核定直接代入免办汇算等门槛。",
+    "fourSources 对照税务总局问答。manuscriptRateGap 对照浙江税务案例四，仅证明单次2万元稿酬折算为11200元且新增税基全部适用25%时，年度增税比20%预扣多560元。salaryBelowFourthBand 证明只有35万元工资并在此减除6万元时，原税基至多29万元，达不到该前提。crossingBandExample 另设其他扣除为零、工资预缴恰足且无其他差异，此时差额为60元。案例未列齐的扣除和预缴不能据此推定。"
+  ],
+  "boundary": "限2019年起中国大陆居民个人单一纳税年度普通境内综合所得，应用前核对当年法规。年度与身份由调用方确认。金额、分类或扣除未知时停止调用。排除非居民、经营所得、境外所得、单独计税的奖金等特殊项目及需另行分配基本减除费用的情形。不认定扣除资格、捐赠限额、税额减免、预扣预缴总额、补退税或申报义务。示例的预扣率差仅供条件核验。",
+  "tests": [
+    "CN.PIT.Comprehensive.noTaxBelowAllowance",
+    "CN.PIT.Comprehensive.firstBand",
+    "CN.PIT.Comprehensive.fourthBand",
+    "CN.PIT.Comprehensive.increaseInFourthBand",
+    "CN.PIT.Comprehensive.manuscriptRateGap",
+    "CN.PIT.Comprehensive.salaryBelowFourthBand",
+    "CN.PIT.Comprehensive.crossingBandExample",
+    "CN.PIT.Comprehensive.fourSources",
+    "CN.PIT.Comprehensive.basicAllowance",
+    "CN.PIT.Comprehensive.excessDeductions",
+    "CN.PIT.Comprehensive.smallLabor",
+    "CN.PIT.Comprehensive.rejectFractionalIncome",
+    "CN.PIT.Comprehensive.rejectFractionalTax",
+    "CN.PIT.Comprehensive.topBand"
+  ]
+}

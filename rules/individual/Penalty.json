@@ -1,0 +1,52 @@
+{
+  "id": "cn.ind.penalty",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "纳税人偷税罚款幅度及公开金额勾稽",
+  "effective_from": "2016-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《税收征收管理法》第六十三条第一款、第三十二条（2015年修正）",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html"
+    ]
+  ],
+  "keywords": [
+    "偷税",
+    "罚款",
+    "第六十三条",
+    "罚款倍数"
+  ],
+  "symbol": "CN.Individual.Penalty.implied",
+  "fields": {
+    "year": "Nat，核对年度，自2015修法后首个完整年度起",
+    "established": "Option Bool，外部已认定为纳税人偷税并适用通常处罚幅度",
+    "pct": "Option Nat，整百分比，100即1倍",
+    "amount": "Option Nat，已公布单项罚款折分",
+    "a": "Option Nat，第一笔分值",
+    "b": "Option Nat，第二笔分值",
+    "total": "Option Nat，合计分值",
+    "part": "Option Nat，已知部分合计分值"
+  },
+  "result": "rateOK 核验普通幅度。implied 仅返回按列示值反算的整分基数。add 与 residual 为勾稽辅助，负差、缺值等留空。",
+  "mapping": [
+    "税务机关先定性。仅对第六十三条第一款通常幅度核对50%至500%含两端。",
+    "罚款除以倍数，非整分不舍入。合计与非负差额只作同口径算术。",
+    "第三十二条的实际滞纳金需各期欠税额和计日，本模块不把余数定性为核定滞纳金。"
+  ],
+  "boundary": "2016年是模型下限。排除未定性及其他少缴、法定减免和特殊裁量。不决定倍数，不推定公告精度，不重算原税额或实际入库。",
+  "tests": [
+    "CN.Individual.Penalty.lower",
+    "CN.Individual.Penalty.upper",
+    "CN.Individual.Penalty.below",
+    "CN.Individual.Penalty.above",
+    "CN.Individual.Penalty.unknown",
+    "CN.Individual.Penalty.missing",
+    "CN.Individual.Penalty.fractional",
+    "CN.Individual.Penalty.period",
+    "CN.Individual.Penalty.sumMissing",
+    "CN.Individual.Penalty.negative",
+    "CN.Individual.Penalty.zeroGap"
+  ]
+}

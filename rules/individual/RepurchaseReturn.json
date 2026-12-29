@@ -1,0 +1,114 @@
+{
+  "id": "cn.ind.repurchase_return",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "换购住房个税退税后合同解除、撤销或无效导致资格丧失的缴回本金和期限",
+  "effective_from": "2022-10-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《国家税务总局关于支持居民换购住房个人所得税政策有关征管事项的公告》（2022年第21号）第三、六、七条，购房时间、退税审核及缴回已退税款",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196822/content.html"
+    ],
+    [
+      "《国家税务总局关于个人所得税有关征管事项的公告》（2026年第12号）第二条，2026至2027年换购退税征管参照2022年第21号公告",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5250556/content.html"
+    ],
+    [
+      "财政部 税务总局 住房城乡建设部公告2026年第3号第一、四、五条，2026至2027年换购、退税审核及撤销备案信息共享",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5246971/content.html"
+    ],
+    [
+      "财政部 税务总局 住房城乡建设部公告2023年第28号第一、四、五条，2024至2025年换购、退税审核及撤销备案信息共享",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211532/content.html"
+    ],
+    [
+      "财政部 税务总局公告2022年第30号第一、四至六条，2022年10月至2023年换购、退税审核及撤销备案信息共享",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201996/content.html"
+    ],
+    [
+      "国家税务总局对2022年第21号公告的解读，第八问，合同变化后的缴回及逾期处理",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200918/content.html"
+    ],
+    [
+      "《中华人民共和国税收征收管理法实施细则》第一百零九条，适用该法及细则规定期限时的法定休假日处理",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195082/content.html"
+    ],
+    [
+      "《国家税务总局办公厅关于明确2026年度申报纳税期限的通知》（税总办征科函〔2025〕64号），限月度或季度期满后15日内申报纳税的范围",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5245729/content.html"
+    ]
+  ],
+  "keywords": [
+    "换购退税缴回",
+    "换房退税缴回",
+    "换购住房退税",
+    "换购住房",
+    "换房退税",
+    "撤销网签",
+    "撤销备案",
+    "网签撤销",
+    "备案撤销",
+    "合同解除",
+    "解除合同",
+    "合同撤销",
+    "合同无效",
+    "已退税款",
+    "退税缴回",
+    "缴回退税",
+    "退回退税款",
+    "退税后",
+    "退税资格丧失",
+    "次月15日",
+    "次月十五日",
+    "主动缴回"
+  ],
+  "symbol": "CN.Ind.RepurchaseReturn.assess",
+  "fields": {
+    "inScope": "Facts.inScope 为 Option Bool。确认同一纳税人、同一笔境内居民换购退税事项，原换购在对应政策期且适用第21号公告第七条的征管口径。须核实原交易、适用版本和事实先后，不能仅凭原案试算。若仅知同日，先核定收款及事由的先后。未知一律传 none。",
+    "bought": "Option Nat，原换购案核定的购房日，YYYYMMDD。新房取交易合同备案日，二手房取核定的契税完税日或不动产权证登记日。可对接 Repurchase.Facts.bought。",
+    "change": "Change，针对新购住房。released 为合同解除，revoked 为合同撤销，voidContract 为合同无效，otherConfirmed 为已另核适用第七条的其他事由。filingCancelled 仅有网签备案撤销信息。noChange 是已核实无相关变化。unclear 为未知。",
+    "lost": "Option Bool，是否因该事由导致原案不再符合退税条件。须单独核定因果关系。仅撤销备案时先核实合同状态和实际资格，不能直接把备案信息当作合同撤销。",
+    "occurred": "Option Nat，YYYYMMDD，第七条相关事由依法发生的日期。不得用原购房日、退税到账日、获悉日或系统同步日代替。合同无效等时间口径有争议时传 none。",
+    "received": "Option Nat，分，经核实已实际退给本人的本笔换购退税本金。不得用卖房所缴个税、Repurchase.assess 计算的可申请额或申请表金额替代。已确认尚未收到填 some 0。",
+    "receivedOn": "Option Nat，YYYYMMDD，可核实的退税实际到账日，用于检查时序。未填写时必须通过 inScope 另行核实先后关系。多笔到账或先失去资格后到账另查。",
+    "returned": "Option Nat，分，核查时点前已缴回且主管机关确认冲抵本笔的本金，排除滞纳金、其他税款等。核实未缴回任何本金才用 some 0。",
+    "verifiedDeadline": "Option Nat，YYYYMMDD，另行确认适用于本笔的实际截止日，含已核准调整。即使没有顺延也须有依据方填次月15日。未知传 none。早于条文基准日的特殊期限另查。",
+    "asOf": "Option Nat，YYYYMMDD，与已缴回本金同一核查时点，仅在已有实际截止日和确定余额时比较。"
+  },
+  "result": "due principal remaining nominal verified timing 表示已触发该项缴回义务。依次为实退本金、未缴回本金、条文次月15日、已核实际截止日和核查状态。金额为 Option Nat 分，日期为 Option Nat 的 YYYYMMDD。settled 表示本金已清，不能据此认定当初按时缴清。throughDeadline 表示仍有余额且未过已核截止日，pastDeadline 表示超过已核截止日仍有余额，unverified 表示不足以判断。receiptUnknown nominal verified 单列条件性期限，未核实收款，不断定存在应缴本金。nothingReceived 表示尚无已退本金。noTrigger 只排除本项触发。unknown 表示事实不足，invalid 为数据冲突或错误，outside 需另核规则。",
+  "mapping": [
+    "按原换购所属政策核实适用期。第30、28、3号公告第五条规定撤销备案信息共享。第21号公告第七条要求存在相关事由且因而失去资格。trigger 将二者分开。第12号公告第二条明确2026至2027年换购按第21号公告参照执行。",
+    "已触发且实收额已核的，向主管税务机关主动缴回本笔实退本金。balance 校验抵减额不超过实收额后再相减。凭证不全不默认未缴。本金收支核对不创设分期缴纳权。",
+    "nominalDate 以事由发生月为基准，取下一公历月15日，跨年进位。日期缺失时保留已经能够确定的本金。该日不直接认定为经节假日调整的最后期限。",
+    "实施细则第一百零九条有其适用范围，年度申报纳税期通知针对按月或按季的申报纳税。本模块不推定两者直接适用于本次缴回。timing 只比较外部核实的实际截止日，截止日当日不记作超过期限。"
+  ],
+  "boundary": "元数据日期按原换购政策覆盖范围登记。超出2027年底的后续事由应另核届时法规，不能因次月截止日跨年而自动免除。聚焦已退税后完全丧失享受条件的单一事项。原始退税资格、行政决定生效、备案更正与重新签约、部分资格或份额变动、原申报有误、骗税、滞纳金及处罚、假期调整和延期核准均另查。所有测试为通用命题或合成数据。",
+  "tests": [
+    "CN.Ind.RepurchaseReturn.balanceConserved",
+    "CN.Ind.RepurchaseReturn.balanceCapped",
+    "CN.Ind.RepurchaseReturn.paidInFull",
+    "CN.Ind.RepurchaseReturn.excessNotSettled",
+    "CN.Ind.RepurchaseReturn.cancellationNeedsLoss",
+    "CN.Ind.RepurchaseReturn.filingAloneInsufficient",
+    "CN.Ind.RepurchaseReturn.noLossNoTrigger",
+    "CN.Ind.RepurchaseReturn.decemberRollover",
+    "CN.Ind.RepurchaseReturn.ordinaryMonth",
+    "CN.Ind.RepurchaseReturn.noCalendarNoLateFinding",
+    "CN.Ind.RepurchaseReturn.deadlineInclusive",
+    "CN.Ind.RepurchaseReturn.pastWithBalance",
+    "CN.Ind.RepurchaseReturn.settledHasNoBalance",
+    "CN.Ind.RepurchaseReturn.eventMonthNotReceiptMonth",
+    "CN.Ind.RepurchaseReturn.filingNotContract",
+    "CN.Ind.RepurchaseReturn.contractWithNoLoss",
+    "CN.Ind.RepurchaseReturn.missingReceipt",
+    "CN.Ind.RepurchaseReturn.noCreditYet",
+    "CN.Ind.RepurchaseReturn.missingPayment",
+    "CN.Ind.RepurchaseReturn.partialPayment",
+    "CN.Ind.RepurchaseReturn.noEventDate",
+    "CN.Ind.RepurchaseReturn.adjustmentChangesStatus",
+    "CN.Ind.RepurchaseReturn.crossYearRepayment",
+    "CN.Ind.RepurchaseReturn.beforeCreditReview"
+  ]
+}

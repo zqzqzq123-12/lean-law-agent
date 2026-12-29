@@ -1,0 +1,168 @@
+{
+  "id": "cn.ind.vehicle",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "自然人车辆购置税、车船税和车艇零售消费税分项核算（含外籍个人）",
+  "effective_from": "2024-01-01",
+  "effective_to": "2027-12-31",
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国车辆购置税法》第一至九、十二至十五条",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193038/content.html"
+    ],
+    [
+      "财政部 税务总局公告2019年第71号第一至三、七、八条，车辆购置税征税范围与价格",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5194873/content.html"
+    ],
+    [
+      "财政部 税务总局 工业和信息化部公告2023年第10号第一至三条，新能源车购置税减免、换电与目录",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207352/content.html"
+    ],
+    [
+      "工业和信息化部 财政部 税务总局公告2023年第32号第一至三条，2024年车型目录与过渡",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5217984/content.html"
+    ],
+    [
+      "工业和信息化部 财政部 税务总局公告2025年第24号第一至五条，2026—2027年车辆购置税技术要求与目录",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5243525/content.html"
+    ],
+    [
+      "财政部 税务总局 工业和信息化部公告2023年第47号第一至五条，挂车减半",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5214452/content.html"
+    ],
+    [
+      "《中华人民共和国车船税法》第一至九条、税目税额表",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193039/content.html"
+    ],
+    [
+      "《中华人民共和国车船税法》附表，税务总局英文版，交叉核对各档幅度",
+      "https://fgk.chinatax.gov.cn/eng/c102962/c102967/c102997/c103011/c5245831/content.html"
+    ],
+    [
+      "《中华人民共和国车船税法实施条例》第二至十、十五、十七、十九至二十四、二十六条",
+      "https://xzfg.moj.gov.cn/front/law/detail?LawID=336"
+    ],
+    [
+      "国家税务总局公告2013年第42号第三条，保留计量尾数与税额舍入",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194379/content.html"
+    ],
+    [
+      "财税〔2018〕74号第一至五条，节能与新能源车船税优惠和不征范围",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202428/content.html"
+    ],
+    [
+      "工业和信息化部 财政部 税务总局公告2024年第10号，车船税技术条件与目录过渡，2026年起废止并注意衔接",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5232255/content.html"
+    ],
+    [
+      "工业和信息化部 财政部 税务总局公告2025年第25号第一至五条，车船税目录新旧衔接",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5243561/content.html"
+    ],
+    [
+      "财税〔2016〕129号第一至四条，超豪华小汽车零售环节及纳税人，2027年起废止",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203630/content.html"
+    ],
+    [
+      "财政部 税务总局公告2025年第3号第一至四条，2025年7月20日起调整超豪华小汽车范围及二手车处理，2027年起废止",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5241889/content.html"
+    ],
+    [
+      "财政部 海关总署 税务总局公告2026年第31号第一至七条及附件1，2027年1月1日起实施",
+      "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5254256/content.html"
+    ],
+    [
+      "国家税务总局《调整消费税征收环节等有关事项即问即答（第1期）》小汽车零售环节税率示例",
+      "https://www.chinatax.gov.cn/chinatax/c102414/c5254277/content.html"
+    ],
+    [
+      "国家税务总局消费税征管配套解读第三、四问，制造或进口日期及超豪华车申报",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5254272/content.html"
+    ]
+  ],
+  "keywords": [
+    "车辆购置税",
+    "购车税",
+    "购置税",
+    "新能源车",
+    "新能源乘用车",
+    "纯电动",
+    "插电式混合动力",
+    "买车",
+    "卖车",
+    "购车",
+    "车船税",
+    "车船使用税",
+    "乘用车",
+    "大排量",
+    "摩托车",
+    "游艇",
+    "船舶",
+    "挂车",
+    "临时入境",
+    "外籍个人买车",
+    "超豪华小汽车",
+    "豪车税",
+    "消费税",
+    "汽车消费税",
+    "零售环节",
+    "二手车",
+    "4S店",
+    "90万元",
+    "减半征收"
+  ],
+  "symbol": "CN.Individual.Vehicle.taxFen",
+  "fields": {
+    "year": "Nat，公历年，2024 至 2027 年为本版核算窗口。购置看有效购置凭证开具日，持有看纳税年度，零售看法定纳税义务发生日。2027 年按已公布政策，使用前复核变动。",
+    "event": "Event，每次仅一个环节，.purchase kind baseFen、.holding status 或 .retail role。以下金额均用人民币整数分，未知值传 none 或 .unknown，禁止用 0、false、普通待遇代替未知。",
+    "kind": "Acquisition，境内取得并自用。已排除其他减免的 .standard，符合当期目录、技术要求、减免标识等的 .nevPassenger（含驾驶员不超过9座）或 .nevOther，符合货用无动力挂车条件及减税标识的 .freightTrailer，普通燃油摩托车 .fuelMotorcycle ml。另有 .exempt（已核实全免）、.alreadyTaxed（已征且无优惠追缴）、.outside（如电动摩托车、非自用购入）、.unknown。",
+    "baseFen": "Option Nat，正数，外部核定购置税计税价格。购买自用为凭证所载支付给销售者的全部价款扣除增值税。符合规定且分别核算、开票的换电车以不含电池的车辆发票不含税价为准。进口自用为关税完税价格加关税、消费税。自产按法定同类销售价，受赠获奖等按相关凭证不含增值税价。存疑、低价待核、币种未换算时传 none。",
+    "status": "Holding，仅针对车船税。.liable asset period energyHalf 为境内应税车船所有人或管理人。.exempt 已外部核实全免，包括符合规定的渔船、外交豁免或新能源减免等。.pureElectricOrFuelCellPassenger 纯电或燃料电池乘用车不征。.temporaryEntry 临时入境的外国或港澳台车船不征。.settledTransfer 当年已完税后过户不再另征。.notOwnerOrManager 不具有纳税人身份，其他传 .unknown。",
+    "asset": "Asset，.passenger ml provinceAnnualFen 使用证载正整数毫升及纳税地省级当年年基准税额 Option Nat。.otherVehicle assessedAnnualFen 仅其他车辆，须已按适用税表核定减免前全年每辆税额。.motorVessel netMilliTons 普通机动船舶净吨位乘1000，排除拖船、驳船。.yacht millimeters auxiliarySail 游艇艇长毫米，Bool 标明是否辅助动力帆艇。参数或分类未核实用 .unknown。",
+    "period": "Period，.fullYear 全年持有，.newlyAcquired m 购置新车船的凭证月份 1 至 12 且持续至年底，.unknown 未核定。不得把普通二手交易直接填为新购。",
+    "energyHalf": "Option Bool，some true 表示经单独核对当期车船税节能车型目录及过渡条件并适用减半，some false 表示全额。乘用车节能减半还要求不超过1600毫升。未确认传 none。",
+    "role": "Retail，.domesticBuyer 仅指境内普通消费者。.newSale monthDay product priceFen preReformStock 指境内非生产企业直销的普通经销商向消费者零售新车艇，2027 年起买方须依法办理首次登记。.usedCarSale monthDay 指已依法登记、未到强制报废标准的二手小汽车交易过户。.selfImport 为进口自用，须另行处理。.unknown 表示角色不明。",
+    "monthDay": "Nat，以月乘100加日表示，如7月20日填720。按窗口内公历校验。",
+    "product": "Product，已按发生时税目核定的有气缸乘用车 .passenger ml、有气缸中轻型商用客车 .lightBus、上述车型无气缸的 .withoutCylinder、.motorcycle ml、.yacht millimeters，排量单位毫升，艇长单位毫米。分类不明传 .unknown。车船税与消费税各有独立车型或船型定义。",
+    "priceFen": "Option Nat，每辆或每艘零售计税销售额，按有效规则含与购车艇相关的所有价款和价外费用，剔除增值税，含按规定应计入的精品、配饰、服务费。需与购置税价格分别核定。",
+    "preReformStock": "Option Bool，2027年零售须据凭证核实。some true 为公告第六条第四项改革前库存，some false 为改革后新制或新进口。国产看制造日期，进口看申报与进口日期孰晚等过渡口径，疑难情形传 none。2026年及以前不使用此字段。"
+  },
+  "result": "Option Nat，some n 是本项在指定环节的税额分。some 0 对应该条件下税额为零、不征、免税或无新增税款，须按输入分支解释。none 表示缺失、冲突、版本或范围不符、须另核金额。购置税及消费税出现不足分则暂停，车船税选用公告允许的四舍五入至分。不是扣除已代收税款后的待缴余额。",
+  "mapping": [
+    "车辆购置税法第一至九条对应 purchaseFen。境内购置自用一般按计税价10%一次征收，普通燃油摩托车仅排量超过150毫升应税。依法免税的使领馆等有关人员自用车走 exempt，外籍身份本身不自动免税。换用途或转让导致优惠消失须另核。",
+    "2023年第10号公告对应 passengerDue20。符合条件新能源乘用车在2024、2025年免税最多3万元，2026、2027年减半且减税最多1.5万元。两期分界计税价均为30万元。其他合格新能源车不套乘用车上限。2023年第47号公告规定的挂车减半。",
+    "车船税法第一至九条及实施条例对应 holdingFen。购置当月计入，新购年税额乘以13减月份所得的月数再除12。年报分月计算，已完税当年转让不另征。临时入境按车船身份判断。保险机构代收不改变车船税纳税人。已代收不得重复征收。",
+    "passengerRangeYuan 仅核验当地税额是否在全国七档范围。annual1000 按实施条例第四、五条对机动船按每净吨3、4、5、6元分档，对游艇按每米600、900、1300、2000元分档，辅助动力帆艇每米600元。保留计量尾数，最后按2013年第42号公告第三条四舍五入。",
+    "财税〔2018〕74号和技术公告区分不征、免征与减半。纯电或燃料电池乘用车不在车船税征税范围。插混、节能车等需核对当期目录及旧车过渡，不能从购置税优惠推断车船税待遇。",
+    "财税〔2016〕129号及2025年第3号公告对应 revised 和 retailPct。2025年7月20日前按已核实属于原税目且不含增值税零售价至少130万元的车计零售10%，当日起改为至少90万元并含无排量车。普通境内消费者不承担卖方零售环节消费税申报义务。",
+    "2026年第31号公告自2027年1月1日起替代旧规。新库存有排量乘用车零售税率按排量为1%、3%、5%、9%、12%、25%、40%，有排量中轻型商用客车5%，超豪华车再加10%，无排量超豪华车仅10%。新库存摩托车250毫升3%、超过250毫升10%，游艇满5米不足24米10%、满24米15%。旧库存普通车艇按过渡条款不在零售环节重复征收，旧库存有排量超豪华车不能直接适用普通库存免税，金额留待核定。"
+  ],
+  "boundary": "限2024至2027年中国大陆自然人，含外籍个人。适用资格、凭证、税目、地方标准和身份由外部核实，不以国籍、居民天数或牌照颜色推定。未处理购置优惠追缴退税、车船盗抢报废、地方特殊减征、拖船驳船、争议计价、生产企业直销、改装分类、跨境电商、进境物品、进口或经营者移送自用消费税、过渡疑难、2025年7月20日前二手及无排量车零售、2027年前摩托车游艇卖方消费税。车船税游艇仅核算5米至不足90米且符合登记及法定定义者。关税、进口增值税、船舶吨税及其他税费不在本模块计算。不得将零售商税负计入普通境内买方直接义务。未判定申报期限、优惠手续、欠税或实缴余额。仅 taxFen 检查适用年度。",
+  "tests": [
+    "CN.Individual.Vehicle.earlyExemption",
+    "CN.Individual.Vehicle.laterHalf",
+    "CN.Individual.Vehicle.laterCap",
+    "CN.Individual.Vehicle.noRepeat",
+    "CN.Individual.Vehicle.acquisitionMonthCounts",
+    "CN.Individual.Vehicle.buyerNotRetailTaxpayer",
+    "CN.Individual.Vehicle.standard",
+    "CN.Individual.Vehicle.earlyCap",
+    "CN.Individual.Vehicle.halfLimit",
+    "CN.Individual.Vehicle.aboveLimit",
+    "CN.Individual.Vehicle.unknownRelief",
+    "CN.Individual.Vehicle.nonIntegral",
+    "CN.Individual.Vehicle.motorcycleEdge",
+    "CN.Individual.Vehicle.largeEngine",
+    "CN.Individual.Vehicle.rateMissing",
+    "CN.Individual.Vehicle.decemberYacht",
+    "CN.Individual.Vehicle.paidTransfer",
+    "CN.Individual.Vehicle.oldThreshold",
+    "CN.Individual.Vehicle.newThreshold",
+    "CN.Individual.Vehicle.reform",
+    "CN.Individual.Vehicle.oldInventory",
+    "CN.Individual.Vehicle.oldOrdinaryInventory",
+    "CN.Individual.Vehicle.unknownInventory",
+    "CN.Individual.Vehicle.importedSelf",
+    "CN.Individual.Vehicle.outsideYears"
+  ]
+}

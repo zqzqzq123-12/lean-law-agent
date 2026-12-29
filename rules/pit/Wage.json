@@ -1,0 +1,126 @@
+{
+  "id": "cn.pit.wage",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民工资薪金按单位累计预扣及首次领薪、简便减除费用",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-27",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第一、二、六、十一条，居民身份和综合所得年度合并",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    ],
+    [
+      "《个人所得税扣缴申报管理办法（试行）》（国家税务总局公告2018年第61号）第六、七、二十一条及附件预扣率表一",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html"
+    ],
+    [
+      "《国家税务总局关于发布〈个人所得税扣缴申报管理办法（试行）〉的公告》解读，第二部分第一项预扣率表一及5月入职示例",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200946/content.html"
+    ],
+    [
+      "国家税务总局公告2020年第13号第一、三、四条及施行日期，首次取得工资薪金的选择和佐证",
+      "https://12366.chinatax.gov.cn/bzds/068/068-4-10.html"
+    ],
+    [
+      "国家税务总局关于2020年第13号公告的解读，首次取得的范围及7月入职示例",
+      "https://www.chinatax.gov.cn/chinatax/n810341/n810760/c5154947/content.html"
+    ],
+    [
+      "国家税务总局公告2020年第19号第一条及施行日期，上年工资不超过6万元的简便预扣办法",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194953/content.html"
+    ],
+    [
+      "国家税务总局关于2020年第19号公告的解读，简便预扣三个条件、选择原方法及算例",
+      "https://www.chinatax.gov.cn/chinatax/n810341/n810760/c5159451/content.html"
+    ],
+    [
+      "江苏税务《个人所得税计算案例》2019年工资薪金逐月表，仅作数值对照",
+      "https://jiangsu.chinatax.gov.cn/art/2019/2/14/art_8353_215639.html"
+    ],
+    [
+      "《个人所得税综合所得汇算清缴管理办法》第三条，自2025年2月26日起施行，现行年度汇总和补退口径",
+      "https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/grsds/202502/t475327.html"
+    ],
+    [
+      "《个人所得税专项附加扣除操作办法（试行）》（国家税务总局公告2022年第7号）第四至五条，自2022年起的多处任职、换单位扣除限制",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    ]
+  ],
+  "keywords": [
+    "工资薪金",
+    "工资预扣",
+    "工资个税",
+    "薪资预扣",
+    "工资条",
+    "到手工资",
+    "月薪",
+    "累计预扣",
+    "累计预缴",
+    "预扣预缴",
+    "本月个税",
+    "当月个税",
+    "代扣个税",
+    "预扣率表一",
+    "多处任职",
+    "换工作",
+    "入职",
+    "首次就业",
+    "首次领薪",
+    "累计减除费用",
+    "5000元",
+    "上年6万元",
+    "简便预扣"
+  ],
+  "symbol": "CN.PIT.Wage.assess",
+  "fields": {
+    "year": "Nat，工资薪金实际取得的公历年度，自2019年起。核对当年法规和各特殊办法的生效时间。",
+    "month": "Nat，工资所属预扣期的月份，1至12。按本月合并金额计算，非次月办理申报的月份。",
+    "start": "Nat，本年度在本单位连续任职的起始月份，1至month。跨年仍任职填1，年中换单位按新单位首月重算，不按发薪次数计月。",
+    "resident": "Option Bool，中国个税居民身份经核实为 some true 方可使用。外籍人员另核身份、所得来源和适用优惠。",
+    "method": "Method，.ordinary 已核定采用普通累计预扣，.unknown 未核清，.first 和 .simple 须核实以下条件及实际采用办法。不得以未取得特殊方法资料为由自动选择普通法。",
+    "Method.first": ".first priorWages priorCumulativeLabor declared，三个 Option Bool，分别表示当年入职前已领工资、曾按累计预扣法预扣连续性劳务报酬、已申明并提供佐证或承诺书且实际选用。须依次为 some false、some false、some true。",
+    "Method.simple": ".simple priorMonths priorGross sameFromJanuary。前两项为 Option Nat，上年1至12月在本单位任职且已办理工资扣缴申报的月份数、上年全年工资薪金总收入（分，含全年一次性奖金等，未扣减费用及免税收入）。末项为 Option Bool，本年从1月起继续在同一单位任职并取得工资且采用简便法。",
+    "totals": "Option Totals。some ⟨gross, exempt, special, additional, other, relief, paid⟩ 各项均为人民币分、Nat、同一单位本年度累计数。前六项截至本月，paid 截至上月。任一必要项未核实传 none，确定没有方可填零。",
+    "Totals": "gross 工资薪金累计收入（含其中免税收入，不含单独计税款项），exempt 其中免税收入，special 专项扣除，additional 本单位可在预扣环节扣除的专项附加扣除，other 其他依法可在本期扣除金额，relief 累计减免税额，paid 以前月份在本单位已依法预扣预缴的税额。均不另含基本减除费用。"
+  },
+  "result": "some (base, tax, due) 依次为非负累计预扣税基、累计减免前税额、本期应预扣额，单位分。最后一项为本月增量。none 表示资料不足、输入矛盾、适用范围或舍入待核，不表示免税。",
+  "mapping": [
+    "个税法第十一条与2018年第61号公告第六条。普通法的累计减除费用为本年度在本单位截至本月任职月数乘5000元。每家单位独立核算，跨年重新起算。同时从多单位领薪的同一项专项附加扣除须核定唯一扣缴单位，年中换工作不得重复使用已在原单位扣除的金额。年度汇算才可申报的项目不得提前扣除。",
+    "2020年第13号公告自2020年7月1日起施行。首次领薪已核实且采用该办法时，按当年截至本月的公历月份数乘5000元。入职前已有工资或按累计预扣法预扣过连续性劳务报酬者不适用。仅偶发按次劳务报酬、稿酬、特许权使用费不当然排除。",
+    "2020年第19号公告自2021年起施行。上年同一单位12个月均任职并申报、全年工资薪金不超过6万元、本年1月起继续在该单位任职取薪，采用简便法则从1月起直接减6万元。超过6万元后仍须计算其余扣除。确经双方在1月扣缴申报前确认按原方法的，核实选项后用 .ordinary。",
+    "taxable 减除免税收入、累计基本费用、专项、专项附加及其他扣除，负余额按计税零处理。tax100 按预扣率表一七档计算，分界为3.6、14.4、30、42、66、96万元，税率为3%、10%、20%、25%、30%、35%、45%，速算扣除数为0、2520、16920、31920、52920、85920、181920元。内部保留百分之一分，非整分交由外部核实舍入。",
+    "current 从累计减免前税额中减累计减免及以前月份已依法预扣额，负余额本期暂不退税，仍须保留实际累计预缴记录。不得用累计税额替换实际已预缴额。",
+    "与 cn.pit.employers 组合时，仅普通法单位可用任职月数比较基本减除费用。年末按人合并收入，全年基本费用仅扣一次。cn.pit.comprehensive 计算减免前年度税额，cn.pit.settlement 另取经核定的全年各单位及其他来源实际预缴合计和减免办理汇算。不得累加各月累计税额或从月度差额直接推定申报义务。"
+  ],
+  "boundary": "适用于居民个人普通工资薪金、同一单位当年连续任职至本月、按月汇总一次且资料已核实的情形。2020年7月前已入职的首次领薪过渡情形、离职后补发、同单位断续任职、同月多次支付的逐笔扣税、跨境特殊计税、全年一次性奖金单独计税、股权激励、实习或连续性劳务报酬本身均另核。资格、扣除分配、免税与减免限额、已预扣合法性由外部核实。未核实方法不得套用普通法。不确定实际扣缴、年度补退、申报义务或工资实发额。",
+  "tests": [
+    "CN.PIT.Wage.ordinaryMonths",
+    "CN.PIT.Wage.newUnit",
+    "CN.PIT.Wage.firstVerified",
+    "CN.PIT.Wage.simpleVerified",
+    "CN.PIT.Wage.firstRate",
+    "CN.PIT.Wage.secondRate",
+    "CN.PIT.Wage.noRefundNow",
+    "CN.PIT.Wage.morePaidNeverRaisesDue",
+    "CN.PIT.Wage.nonresident",
+    "CN.PIT.Wage.mayChange",
+    "CN.PIT.Wage.jiangsuJuly",
+    "CN.PIT.Wage.jiangsuDecember",
+    "CN.PIT.Wage.notMonthlyRate",
+    "CN.PIT.Wage.reliefAndPrior",
+    "CN.PIT.Wage.paidExceedsTarget",
+    "CN.PIT.Wage.firstJuly",
+    "CN.PIT.Wage.priorJobOrLabor",
+    "CN.PIT.Wage.simpleJanuary",
+    "CN.PIT.Wage.simpleNovember",
+    "CN.PIT.Wage.simpleBoundary",
+    "CN.PIT.Wage.simpleContinuity",
+    "CN.PIT.Wage.unconfirmedMethod",
+    "CN.PIT.Wage.invalidPeriod",
+    "CN.PIT.Wage.priorUnitRejected",
+    "CN.PIT.Wage.incompleteData",
+    "CN.PIT.Wage.fractionalTax"
+  ]
+}

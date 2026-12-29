@@ -1,0 +1,60 @@
+{
+  "id": "cn.pit.employers",
+  "version": "1",
+  "jurisdiction": "CN",
+  "title": "居民个人多处任职的预扣减除费用与年度合并税基",
+  "effective_from": "2019-01-01",
+  "effective_to": null,
+  "checked_on": "2026-12-26",
+  "law": [
+    [
+      "《中华人民共和国个人所得税法》第二条、第六条第一款第一项、第十一条",
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html"
+    ],
+    [
+      "《个人所得税扣缴申报管理办法（试行）》第六条，国家税务总局公告2018年第61号",
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html"
+    ]
+  ],
+  "keywords": [
+    "两家单位",
+    "两处任职",
+    "多处任职",
+    "两份工资",
+    "换工作",
+    "多家企业",
+    "多处工资",
+    "两处工资",
+    "重复扣除",
+    "基本减除费用",
+    "5000元",
+    "预扣预缴",
+    "多处收入",
+    "多单位"
+  ],
+  "symbol": "CN.PIT.Employers.gap",
+  "fields": {
+    "months": "Option (List Nat)，同一公历年的各单位普通累计预扣任职月数，各 1 至 12 月。不能只凭单位数推定月份。",
+    "salaryByEmployer": "annualBase 参数，List Nat，全年各单位应计工资分，不含免税、另行计税金额。",
+    "otherIncomeAmount": "annualBase 参数，Nat，已折算的其他综合所得收入额，分。",
+    "deductions": "annualBase 参数，Nat，除基本减除费用外已核实的扣除合计，分。"
+  },
+  "result": "gap 返回各单位普通预扣减除费用合计减年度基本费用的有符号差额，单位分。差额不等于税差。none 表示任职月份缺失、为空或错误。annualBase 计算年度应纳税所得额。",
+  "mapping": [
+    "61号公告第六条按每家单位的实际任职月数乘月标准。仅以已确认均按此法预扣为前提。",
+    "个税法第六条按同一居民个人合并全年应计收入，全年减除费用六万元只扣一次。",
+    "纳税人有多家单位并不必然重复减除，年度内换工作可能没有重叠。"
+  ],
+  "boundary": "仅适用已确认各单位执行普通累计预扣、居民个人全年综合所得；不处理首次就业、按6万元直接预扣等特殊预扣方法，不按减除费用差额推定补税数。未知收入和扣除应先补证。",
+  "tests": [
+    "CN.PIT.Employers.sameAnnualBase",
+    "CN.PIT.Employers.mergeTwo",
+    "CN.PIT.Employers.fullOverlap",
+    "CN.PIT.Employers.jobChange",
+    "CN.PIT.Employers.partOverlap",
+    "CN.PIT.Employers.impossibleMonth",
+    "CN.PIT.Employers.emptyMonths",
+    "CN.PIT.Employers.missingMonths",
+    "CN.PIT.Employers.belowAllowance"
+  ]
+}
