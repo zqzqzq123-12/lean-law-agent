@@ -1,84 +1,43 @@
-# Lean Law Agent
+# Lean Law Agent · 个人涉税法律分析助手
 
-面向中国大陆自然人涉税问题的 Agent Skill 与 Lean 4 规则库。给出一段案情，Agent 按所得年度和交易日期筛选规则，核对条文，把事实写成带单位的变量。Lean 检查个案命题，报告中的金额可以回查到计算函数、规则版本和引文。
+Lean Law Agent 帮助律师、法务和税务师处理中国大陆的个人涉税咨询。
 
-[使用 Skill](SKILL.md) · [查阅规则与法源](references/sources.md) · [扩充规则库](references/library.md) · [运行与排错](docs/operations.md)
+初次会谈后，把隐去身份信息的谈话记录交给助手，请它拟一份补充材料清单，写清每份凭证要核实什么。拿到税额测算表后，再请它对照凭证和当时适用的规定逐笔复算。两份测算对不上时，可以让它找出最先出现差额的那一行。
 
-## 一个问题，两种用法
+需要书面答复时，助手可以起草一份中文分析意见。开头先回答委托人的问题，再写明事实依据、具体条款和计算过程，附上官方原文链接。经办人复核后可导出 PDF。
 
-> 我在中国内地工作，和配偶共同卖掉了境外的一套公寓。当地已经收过所得税，在中国还需要申报或缴税吗？如果前一年有一次离境超过 30 天，会影响判断吗？
+[按事项查规定](references/sources.md) · [换购住房退税复核清单](docs/repurchase.md) · [配置与试用](docs/operations.md)
 
-**交给 Agent 办理。** 在支持本地 Skill、命令行和文件读写的 Agent 中打开仓库，按 [SKILL.md](SKILL.md) 处理问题。先核对税收住所、居住记录和所得来源，再查付款方、共有份额、成本及境外完税凭证。对仍缺材料的部分，说明哪项事实会改变判断。使用匿名争点查官方原文，业务材料留在私有目录。
+## 复核一笔换购住房退税
 
-**从命令行复现。** [模拟底稿](examples/foreign-sale/brief.json)与[个案命题](examples/foreign-sale/Claim.lean)提供一组完整输入。下面的命令可以在没有模型服务的环境里运行，覆盖检索、编译、重放和金额追溯。处理新案时，需要 Agent 或经办人根据实际材料重新编写这两个文件。
+当事人卖房时缴了 2 万元个税。半年后，他在同一城市买了另一套住房。两套房的总价相同，**他缴的个税能全退吗？**
 
-## 快速开始
+这笔交易取自[国家税务总局政策解读第三问的例 3](https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200918/content.html)。把两笔交易并排列出，值得留意的是最后一栏。
 
-使用 Python 3.9+ 和 [Lean 4](https://lean-lang.org/install/)。仓库通过 [lean-toolchain](lean-toolchain) 指定版本。建库和证明只依赖 Python 标准库与 Lean，生成 PDF 另需 ReportLab 和中文字体。
+| 交易 | 整套房价格（不含增值税） | 当事人的产权份额 |
+|---|---:|---:|
+| 2023 年 1 月出售原住房 | 200 万元 | 50% |
+| 2023 年 7 月购入另一套住房 | 200 万元 | 40% |
 
-### 1. 从规则源码建库
+试用时，将上面的案情和表格连同这段话发给助手。
 
-```sh
-git clone https://github.com/zqzqzq123-12/lean-law-agent.git
-cd lean-law-agent
-lean --version
-python3 tools/build_db.py
-```
+> 请按 2023 年适用的规定，复核当事人能否全额退税。先说明应该比较哪两个金额，再分别列出算式和条文依据。正式答复前还需要看哪些凭证，也请一并列明。
 
-每个模块包含一份 Lean 源码和一份 JSON 法源说明。构建工具先在临时库编译并检查所有模块，再写入本地 SQLite。重复运行会保留已有版本和本地新增的规则。
+**经办人怎么复核？** 先核对两份产权资料，再看完税凭证上的纳税人。假如把买入时的份额也填成 50%，即使每一步乘除都算对了，采用的份额仍然有误。助手用 Lean 4 检查给定数据和规则能否推出草稿中的金额。数据有没有证据支持、规定能否适用于本案，仍由经办人判断。
 
-### 2. 用业务日期筛选规则
+[打开复核清单，逐项登记两笔交易的凭证和页码](docs/repurchase.md)
 
-```sh
-printf '%s' '无住所个人出售境外公寓，如何抵免境外所得税' |
-  python3 scripts/tax_case.py plan --on 2025-12-15
+## 其他常见事项
 
-python3 scripts/theorems.py search --law '实施条例 第4条' --on 2025-12-15
-python3 scripts/lean_law.py show cn.ind.overseas_scope 1
-```
+| 办理事项 | 可以请助手核对的内容 |
+|---|---|
+| [工资、奖金和个税汇算](references/sources.md#工资奖金和年度汇算) | 两家单位各自预扣了多少税，合并计算全年收入后，补税差额从何而来。 |
+| [专项附加扣除](references/sources.md#专项附加扣除和个人养老金) | 夫妻双方各自申报了哪些项目，扣除月份和分摊比例能否与凭证对应。 |
+| [外籍人员在华工作和境外所得](references/sources.md#涉外和跨境事项) | 哪些天在境内居住，哪些天在境内工作，境外完税凭证对应哪笔收入。 |
+| [个人经营和其他交易](references/sources.md#个人经营和其他交易) | 谁是纳税人，营业流水中哪些项目计入经营所得，哪些成本费用还缺凭证。 |
 
-`plan` 列出候选模块及待核事项。用 `show` 阅读具体条件和例外，再核对法条的有效期间。需要浏览全部专题时，运行 `python3 tools/build_catalog.py`，从 `build/catalog/` 打开办案索引和定理库。
+## 如何开始使用
 
-### 3. 检查底稿并验证个案
+查规定、用清单无需安装软件。如需复算和起草意见，请在能读写本地文件、运行命令的 AI 助手中打开本项目，按[配置说明](docs/operations.md)准备好规则库。之后用中文交代任务即可。请把客户材料保存在私有目录，勿上传至公开仓库。
 
-```sh
-DRAFT=examples/foreign-sale
-CASE=build/cases/foreign-sale
-
-python3 scripts/tax_case.py lint "$DRAFT"
-python3 scripts/tax_case.py build "$DRAFT" --out "$CASE" --no-pdf
-python3 scripts/tax_case.py audit "$CASE"
-python3 scripts/tax_case.py trace "$CASE" --amount amountDue
-```
-
-`lint` 检查底稿、日期和引注。`build` 执行 Lean，`audit` 按固定版本重放，`trace` 追溯指定金额。再次运行 `build` 时，给 `CASE` 换一个尚不存在的目录。复核原卷可直接运行 `audit`。
-
-### 4. 按需生成中文报告
-
-```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/tax_case.py pdf "$CASE" --out build/foreign-sale.pdf
-```
-
-报告先列处理意见，再逐项对照条文要点、案件事实和计算过程。技术附件独立保留。字体设置和完整字段见[报告规范](references/pit.md)。
-
-## 系统分工
-
-| 组件 | 负责什么 | 入口 |
-|---|---|---|
-| Agent Skill | 明确争点、补齐事实、查官方原文、编写并修订命题 | [SKILL.md](SKILL.md) |
-| 规则库 | 按模块与版本管理适用期、字段、法源、Lean 定义和测试 | [个税](rules/pit) · [涉外及其他事项](rules/individual) |
-| 定理索引 | 由条号、中文释义或 Lean 名称找到声明与证明 | [检索方法](references/theorems.md) |
-| 个案工具 | 组装规则与个案命题，验证金额并保留复核材料 | [tax_case.py](scripts/tax_case.py) |
-| 场景测试 | 改动单项事实，检查边界、例外和资料不足的分支 | [测试输入](tests/scenarios) |
-
-税种索引用于筛查事项，各模块只覆盖其法源说明列出的条件。Lean 检验给定前提下的形式推论。原始证据、法律解释、协定待遇及本地政策的适用性仍需经办人核实。
-
-## 开发与复核
-
-```sh
-python3 tests/scenarios.py
-python3 -m unittest discover -s tests -v
-```
-
-完整测试包含 PDF 排版，运行前请配置字体。新增规则请阅读[贡献指南](CONTRIBUTING.md)，第三方代码和授权信息见[来源说明](THIRD_PARTY.md)。
+[助手工作指引](SKILL.md) · [定理检索](references/theorems.md) · [新增规则](references/library.md) · [参与开发](CONTRIBUTING.md) · [第三方来源](THIRD_PARTY.md)
